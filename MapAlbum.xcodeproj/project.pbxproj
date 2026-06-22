@@ -1,0 +1,404 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		101B2AA02C27A00100000001 /* MapAlbumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A902C27A00100000001 /* MapAlbumApp.swift */; };
+		101B2AA12C27A00100000001 /* PhotoAssetItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A912C27A00100000001 /* PhotoAssetItem.swift */; };
+		101B2AA22C27A00100000001 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A922C27A00100000001 /* PhotoLibraryService.swift */; };
+		101B2AA32C27A00100000001 /* PhotoMapViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A932C27A00100000001 /* PhotoMapViewModel.swift */; };
+		101B2AA42C27A00100000001 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A942C27A00100000001 /* OnboardingView.swift */; };
+		101B2AA52C27A00100000001 /* MapScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A952C27A00100000001 /* MapScreen.swift */; };
+		101B2AA62C27A00100000001 /* PhotoThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A962C27A00100000001 /* PhotoThumbnailView.swift */; };
+		101B2AA72C27A00100000001 /* PhotoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A972C27A00100000001 /* PhotoDetailView.swift */; };
+		101B2AA82C27A00100000001 /* LocationUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A982C27A00100000001 /* LocationUtils.swift */; };
+		101B2AAA2C27A00100000001 /* DesignConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9B2C27A00100000001 /* DesignConstants.swift */; };
+		101B2AAB2C27A00100000001 /* MockPhotoDataFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */; };
+		101B2AAC2C27A00100000001 /* UIDebugMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */; };
+		101B2AA92C27A00100000001 /* PhotoImageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9A2C27A00100000001 /* PhotoImageManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		101B2A802C27A00100000001 /* MapAlbum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapAlbum.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		101B2A902C27A00100000001 /* MapAlbumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapAlbumApp.swift; sourceTree = "<group>"; };
+		101B2A912C27A00100000001 /* PhotoAssetItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAssetItem.swift; sourceTree = "<group>"; };
+		101B2A922C27A00100000001 /* PhotoLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryService.swift; sourceTree = "<group>"; };
+		101B2A932C27A00100000001 /* PhotoMapViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMapViewModel.swift; sourceTree = "<group>"; };
+		101B2A942C27A00100000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		101B2A952C27A00100000001 /* MapScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapScreen.swift; sourceTree = "<group>"; };
+		101B2A962C27A00100000001 /* PhotoThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoThumbnailView.swift; sourceTree = "<group>"; };
+		101B2A972C27A00100000001 /* PhotoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailView.swift; sourceTree = "<group>"; };
+		101B2A982C27A00100000001 /* LocationUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationUtils.swift; sourceTree = "<group>"; };
+		101B2A992C27A00100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		101B2A9B2C27A00100000001 /* DesignConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignConstants.swift; sourceTree = "<group>"; };
+		101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPhotoDataFactory.swift; sourceTree = "<group>"; };
+		101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIDebugMenuView.swift; sourceTree = "<group>"; };
+		101B2A9A2C27A00100000001 /* PhotoImageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoImageManager.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		101B2A7D2C27A00100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		101B2A772C27A00100000001 = {
+			isa = PBXGroup;
+			children = (
+				101B2A892C27A00100000001 /* MapAlbum */,
+				101B2A812C27A00100000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		101B2A812C27A00100000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				101B2A802C27A00100000001 /* MapAlbum.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		101B2A892C27A00100000001 /* MapAlbum */ = {
+			isa = PBXGroup;
+			children = (
+				101B2A902C27A00100000001 /* MapAlbumApp.swift */,
+				101B2A8A2C27A00100000001 /* Models */,
+				101B2A8B2C27A00100000001 /* Services */,
+				101B2A8C2C27A00100000001 /* ViewModels */,
+				101B2A8D2C27A00100000001 /* Views */,
+				101B2A8E2C27A00100000001 /* Utilities */,
+				101B2A992C27A00100000001 /* Info.plist */,
+			);
+			path = MapAlbum;
+			sourceTree = "<group>";
+		};
+		101B2A8A2C27A00100000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				101B2A912C27A00100000001 /* PhotoAssetItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		101B2A8B2C27A00100000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				101B2A922C27A00100000001 /* PhotoLibraryService.swift */,
+				101B2A9A2C27A00100000001 /* PhotoImageManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		101B2A8C2C27A00100000001 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				101B2A932C27A00100000001 /* PhotoMapViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		101B2A8D2C27A00100000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				101B2A942C27A00100000001 /* OnboardingView.swift */,
+				101B2A952C27A00100000001 /* MapScreen.swift */,
+				101B2A962C27A00100000001 /* PhotoThumbnailView.swift */,
+				101B2A972C27A00100000001 /* PhotoDetailView.swift */,
+				101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		101B2A8E2C27A00100000001 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				101B2A982C27A00100000001 /* LocationUtils.swift */,
+				101B2A9B2C27A00100000001 /* DesignConstants.swift */,
+				101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		101B2A7F2C27A00100000001 /* MapAlbum */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 101B2A882C27A00100000001 /* Build configuration list for PBXNativeTarget "MapAlbum" */;
+			buildPhases = (
+				101B2A7C2C27A00100000001 /* Sources */,
+				101B2A7D2C27A00100000001 /* Frameworks */,
+				101B2A7E2C27A00100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MapAlbum;
+			productName = MapAlbum;
+			productReference = 101B2A802C27A00100000001 /* MapAlbum.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		101B2A782C27A00100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					101B2A7F2C27A00100000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 101B2A7B2C27A00100000001 /* Build configuration list for PBXProject "MapAlbum" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 101B2A772C27A00100000001;
+			productRefGroup = 101B2A812C27A00100000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				101B2A7F2C27A00100000001 /* MapAlbum */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		101B2A7E2C27A00100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		101B2A7C2C27A00100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				101B2AA02C27A00100000001 /* MapAlbumApp.swift in Sources */,
+				101B2AA12C27A00100000001 /* PhotoAssetItem.swift in Sources */,
+				101B2AA22C27A00100000001 /* PhotoLibraryService.swift in Sources */,
+				101B2AA92C27A00100000001 /* PhotoImageManager.swift in Sources */,
+				101B2AA32C27A00100000001 /* PhotoMapViewModel.swift in Sources */,
+				101B2AA42C27A00100000001 /* OnboardingView.swift in Sources */,
+				101B2AA52C27A00100000001 /* MapScreen.swift in Sources */,
+				101B2AA62C27A00100000001 /* PhotoThumbnailView.swift in Sources */,
+				101B2AA72C27A00100000001 /* PhotoDetailView.swift in Sources */,
+				101B2AA82C27A00100000001 /* LocationUtils.swift in Sources */,
+				101B2AAA2C27A00100000001 /* DesignConstants.swift in Sources */,
+				101B2AAB2C27A00100000001 /* MockPhotoDataFactory.swift in Sources */,
+				101B2AAC2C27A00100000001 /* UIDebugMenuView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		101B2A842C27A00100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 557T5YD66D;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_FILE = MapAlbum/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.MapAlbum;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		101B2A852C27A00100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 557T5YD66D;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_FILE = MapAlbum/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.MapAlbum;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		101B2A862C27A00100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		101B2A872C27A00100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		101B2A7B2C27A00100000001 /* Build configuration list for PBXProject "MapAlbum" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				101B2A862C27A00100000001 /* Debug */,
+				101B2A872C27A00100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		101B2A882C27A00100000001 /* Build configuration list for PBXNativeTarget "MapAlbum" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				101B2A842C27A00100000001 /* Debug */,
+				101B2A852C27A00100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 101B2A782C27A00100000001 /* Project object */;
+}

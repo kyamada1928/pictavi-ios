@@ -1,0 +1,55 @@
+#if DEBUG
+import SwiftUI
+
+struct UIDebugMenuView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                Section("Screens") {
+                    NavigationLink("OnboardingView") {
+                        OnboardingView()
+                            .environmentObject(PhotoMapViewModel())
+                    }
+
+                    NavigationLink("MapScreen 通常状態") {
+                        MapScreen()
+                            .environmentObject(MockPhotoDataFactory.viewModel())
+                    }
+
+                    NavigationLink("MapScreen 写真0枚") {
+                        MapScreen()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.empty,
+                                    visibleRegion: MockPhotoDataFactory.kansaiRegion
+                                )
+                            )
+                    }
+
+                    NavigationLink("MapScreen 写真大量") {
+                        MapScreen()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.many,
+                                    visibleRegion: MockPhotoDataFactory.kansaiRegion
+                                )
+                            )
+                    }
+
+                    NavigationLink("PhotoDetailView") {
+                        PhotoDetailView(photo: MockPhotoDataFactory.detailPhoto)
+                    }
+                }
+            }
+            .navigationTitle("UI Debug")
+        }
+    }
+}
+
+struct UIDebugMenuView_Previews: PreviewProvider {
+    static var previews: some View {
+        UIDebugMenuView()
+            .previewDisplayName("UI Debug Menu")
+    }
+}
+#endif

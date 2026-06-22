@@ -26,7 +26,7 @@ private struct RootView: View {
         Group {
             switch viewModel.authorizationState {
             case .authorized:
-                MapScreen()
+                MainTabView()
             case .notDetermined, .denied, .restricted:
                 OnboardingView()
             }
@@ -54,4 +54,33 @@ private struct RootView: View {
         }
         #endif
     }
+}
+
+private struct MainTabView: View {
+    @EnvironmentObject private var viewModel: PhotoMapViewModel
+    @State private var selectedTab: MainTab = .map
+
+    var body: some View {
+        TabView(selection: $selectedTab) {
+            MapScreen()
+                .tabItem {
+                    Label("地図", systemImage: "map")
+                }
+                .tag(MainTab.map)
+
+            PhotoListView { photo in
+                viewModel.focus(on: photo)
+                selectedTab = .map
+            }
+            .tabItem {
+                Label("写真一覧", systemImage: "photo.on.rectangle")
+            }
+            .tag(MainTab.photoList)
+        }
+    }
+}
+
+private enum MainTab: Hashable {
+    case map
+    case photoList
 }

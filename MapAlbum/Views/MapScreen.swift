@@ -18,7 +18,10 @@ struct MapScreen: View {
                             )
                                 .overlay {
                                     RoundedRectangle(cornerRadius: DesignConstants.Map.annotationCornerRadius)
-                                        .stroke(.white, lineWidth: DesignConstants.Map.annotationStrokeWidth)
+                                        .stroke(
+                                            viewModel.focusedPhoto?.id == photo.id ? .yellow : .white,
+                                            lineWidth: viewModel.focusedPhoto?.id == photo.id ? 3 : DesignConstants.Map.annotationStrokeWidth
+                                        )
                                 }
                                 .shadow(radius: 3, y: 2)
                                 .onTapGesture {
@@ -95,6 +98,12 @@ struct MapScreen: View {
                                     size: DesignConstants.Tray.thumbnailSize,
                                     cornerRadius: DesignConstants.Tray.thumbnailCornerRadius
                                 )
+                                .overlay {
+                                    if viewModel.focusedPhoto?.id == photo.id {
+                                        RoundedRectangle(cornerRadius: DesignConstants.Tray.thumbnailCornerRadius)
+                                            .stroke(.yellow, lineWidth: 3)
+                                    }
+                                }
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel("写真の詳細を開く")

@@ -20,6 +20,7 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
     @Published var cameraPosition: MapCameraPosition = .automatic
+    @Published private(set) var focusedPhoto: PhotoAssetItem?
 
     private let service: PhotoLibraryService
     private var visibleRegion: MKCoordinateRegion?
@@ -57,6 +58,11 @@ final class PhotoMapViewModel: ObservableObject {
 
     var annotationPhotos: [PhotoAssetItem] {
         let source = visibleRegion == nil ? photos : visiblePhotos
+        if let focusedPhoto, source.contains(where: { $0.id == focusedPhoto.id }) {
+            let remainingPhotos = source.filter { $0.id != focusedPhoto.id }
+            return [focusedPhoto] + Array(remainingPhotos.prefix(DesignConstants.Map.maxAnnotationCount - 1))
+        }
+
         return Array(source.prefix(DesignConstants.Map.maxAnnotationCount))
     }
 
@@ -99,6 +105,26 @@ final class PhotoMapViewModel: ObservableObject {
     func updateVisibleRegion(_ region: MKCoordinateRegion) {
         visibleRegion = region
         updateVisiblePhotos()
+
+        if let focusedPhoto, !LocationUtils.region(region, contains: focusedPhoto.coordinate) {
+            self.focusedPhoto = nil
+        }
+    }
+
+    func focus(on photo: PhotoAssetItem) {
+        focusedPhoto = photo
+
+        let region = MKCoordinateRegion(
+            center: photo.coordinate,
+            span: MKCoordinateSpan(latitudeDelta: 0.04, longitudeDelta: 0.04)
+        )
+
+        cameraPosition = .region(region)
+        visibleRegion = region
+        updateVisiblePhotos()
+
+        visiblePhotos.removeAll { $0.id == photo.id }
+        visiblePhotos.insert(photo, at: 0)
     }
 
     func openAppSettings() {

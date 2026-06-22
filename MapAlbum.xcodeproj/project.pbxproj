@@ -20,6 +20,7 @@
 		101B2AAB2C27A00100000001 /* MockPhotoDataFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */; };
 		101B2AAC2C27A00100000001 /* UIDebugMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */; };
 		101B2AA92C27A00100000001 /* PhotoImageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9A2C27A00100000001 /* PhotoImageManager.swift */; };
+		101B2AAD2C27A00100000001 /* PhotoListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9E2C27A00100000001 /* PhotoListView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +39,7 @@
 		101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPhotoDataFactory.swift; sourceTree = "<group>"; };
 		101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIDebugMenuView.swift; sourceTree = "<group>"; };
 		101B2A9A2C27A00100000001 /* PhotoImageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoImageManager.swift; sourceTree = "<group>"; };
+		101B2A9E2C27A00100000001 /* PhotoListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoListView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -111,6 +113,7 @@
 			children = (
 				101B2A942C27A00100000001 /* OnboardingView.swift */,
 				101B2A952C27A00100000001 /* MapScreen.swift */,
+				101B2A9E2C27A00100000001 /* PhotoListView.swift */,
 				101B2A962C27A00100000001 /* PhotoThumbnailView.swift */,
 				101B2A972C27A00100000001 /* PhotoDetailView.swift */,
 				101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */,
@@ -203,6 +206,7 @@
 				101B2AA32C27A00100000001 /* PhotoMapViewModel.swift in Sources */,
 				101B2AA42C27A00100000001 /* OnboardingView.swift in Sources */,
 				101B2AA52C27A00100000001 /* MapScreen.swift in Sources */,
+				101B2AAD2C27A00100000001 /* PhotoListView.swift in Sources */,
 				101B2AA62C27A00100000001 /* PhotoThumbnailView.swift in Sources */,
 				101B2AA72C27A00100000001 /* PhotoDetailView.swift in Sources */,
 				101B2AA82C27A00100000001 /* LocationUtils.swift in Sources */,

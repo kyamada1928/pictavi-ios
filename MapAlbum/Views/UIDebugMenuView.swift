@@ -36,6 +36,31 @@ struct UIDebugMenuView: View {
                             )
                     }
 
+                    NavigationLink("PhotoListView 通常状態") {
+                        PhotoListView()
+                            .environmentObject(MockPhotoDataFactory.viewModel())
+                    }
+
+                    NavigationLink("PhotoListView 写真0枚") {
+                        PhotoListView()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.empty,
+                                    visibleRegion: MockPhotoDataFactory.kansaiRegion
+                                )
+                            )
+                    }
+
+                    NavigationLink("PhotoListView 写真大量") {
+                        PhotoListView()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.many,
+                                    visibleRegion: MockPhotoDataFactory.kansaiRegion
+                                )
+                            )
+                    }
+
                     NavigationLink("PhotoDetailView") {
                         PhotoDetailView(photo: MockPhotoDataFactory.detailPhoto)
                     }

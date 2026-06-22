@@ -21,25 +21,38 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var errorMessage: String?
     @Published var cameraPosition: MapCameraPosition = .automatic
     @Published private(set) var focusedPhoto: PhotoAssetItem?
+    @Published private(set) var selectedPhoto: PhotoAssetItem?
+    @Published private(set) var locationErrorMessage: String?
+    @Published private(set) var isRequestingCurrentLocation = false
 
     private let service: PhotoLibraryService
+    private let locationService: LocationService
     private var visibleRegion: MKCoordinateRegion?
+    private var visibleMapRect: MKMapRect?
+    private var visibleCenter: CLLocationCoordinate2D?
 
-    init(service: PhotoLibraryService = PhotoLibraryService()) {
+    init(
+        service: PhotoLibraryService = PhotoLibraryService(),
+        locationService: LocationService? = nil
+    ) {
         self.service = service
+        self.locationService = locationService ?? LocationService()
     }
 
     init(
         service: PhotoLibraryService = PhotoLibraryService(),
+        locationService: LocationService? = nil,
         previewPhotos: [PhotoAssetItem],
         visibleRegion: MKCoordinateRegion?,
         errorMessage: String? = nil
     ) {
         self.service = service
+        self.locationService = locationService ?? LocationService()
         self.authorizationState = .authorized
         self.authorizationStatus = .authorized
         self.photos = previewPhotos
         self.visibleRegion = visibleRegion
+        self.visibleCenter = visibleRegion?.center
         self.errorMessage = errorMessage
 
         if let visibleRegion {
@@ -104,6 +117,8 @@ final class PhotoMapViewModel: ObservableObject {
 
     func updateVisibleRegion(_ region: MKCoordinateRegion) {
         visibleRegion = region
+        visibleMapRect = nil
+        visibleCenter = region.center
         updateVisiblePhotos()
 
         if let focusedPhoto, !LocationUtils.region(region, contains: focusedPhoto.coordinate) {
@@ -111,21 +126,83 @@ final class PhotoMapViewModel: ObservableObject {
         }
     }
 
+    func updateVisibleMapRect(_ mapRect: MKMapRect, region: MKCoordinateRegion) {
+        visibleMapRect = mapRect
+        visibleRegion = region
+        visibleCenter = region.center
+        updateVisiblePhotos()
+
+        if let focusedPhoto, !LocationUtils.mapRect(mapRect, contains: focusedPhoto.coordinate) {
+            self.focusedPhoto = nil
+        }
+    }
+
     func focus(on photo: PhotoAssetItem) {
+        focusOnPhotoLocation(photo)
+    }
+
+    func focusOnPhotoLocation(_ photo: PhotoAssetItem) {
         focusedPhoto = photo
+        selectedPhoto = photo
 
         let region = MKCoordinateRegion(
             center: photo.coordinate,
-            span: MKCoordinateSpan(latitudeDelta: 0.04, longitudeDelta: 0.04)
+            span: MKCoordinateSpan(
+                latitudeDelta: DesignConstants.Map.focusLatitudeDelta,
+                longitudeDelta: DesignConstants.Map.focusLongitudeDelta
+            )
         )
 
         cameraPosition = .region(region)
         visibleRegion = region
+        visibleMapRect = LocationUtils.mapRectFromRegion(region)
+        visibleCenter = region.center
         updateVisiblePhotos()
 
         visiblePhotos.removeAll { $0.id == photo.id }
         visiblePhotos.insert(photo, at: 0)
     }
+
+    func focusOnCurrentLocation() async {
+        guard !isRequestingCurrentLocation else { return }
+
+        isRequestingCurrentLocation = true
+        locationErrorMessage = nil
+
+        do {
+            let coordinate = try await locationService.requestCurrentLocation()
+            let region = MKCoordinateRegion(
+                center: coordinate,
+                span: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
+            )
+
+            focusedPhoto = nil
+            selectedPhoto = nil
+            cameraPosition = .region(region)
+            visibleRegion = region
+            visibleMapRect = LocationUtils.mapRectFromRegion(region)
+            visibleCenter = region.center
+            updateVisiblePhotos()
+        } catch {
+            locationErrorMessage = error.localizedDescription
+        }
+
+        isRequestingCurrentLocation = false
+    }
+
+    func clearLocationError() {
+        locationErrorMessage = nil
+    }
+
+    func openLocationSettings() {
+        locationService.openAppSettings()
+    }
+
+    #if DEBUG
+    func simulateLocationDeniedForPreview() {
+        locationErrorMessage = LocationService.LocationError.denied.localizedDescription
+    }
+    #endif
 
     func openAppSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
@@ -154,14 +231,13 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     private func updateVisiblePhotos() {
-        guard let visibleRegion else {
-            visiblePhotos = Array(photos.prefix(50))
-            return
-        }
-
-        visiblePhotos = photos.filter {
-            LocationUtils.region(visibleRegion, contains: $0.coordinate)
-        }
+        visiblePhotos = LocationUtils.visiblePhotos(
+            from: photos,
+            in: visibleMapRect,
+            fallbackRegion: visibleRegion,
+            center: visibleCenter,
+            limit: DesignConstants.Tray.maxVisiblePhotos
+        )
     }
 
     private func updateInitialCameraIfNeeded() {

@@ -20,6 +20,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>写真に保存されている撮影場所をもとに、写真を地図上に表示するために使用します。写真や位置情報は端末内で処理されます。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>現在地周辺の写真を探しやすくするために使用します。現在地は端末内でのみ使用され、サーバーには送信されません。</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIApplicationSceneManifest</key>

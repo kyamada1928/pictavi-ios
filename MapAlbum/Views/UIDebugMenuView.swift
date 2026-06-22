@@ -36,6 +36,10 @@ struct UIDebugMenuView: View {
                             )
                     }
 
+                    NavigationLink("MapScreen 現在地エラー") {
+                        LocationErrorDebugMapScreen()
+                    }
+
                     NavigationLink("PhotoListView 通常状態") {
                         PhotoListView()
                             .environmentObject(MockPhotoDataFactory.viewModel())
@@ -68,6 +72,18 @@ struct UIDebugMenuView: View {
             }
             .navigationTitle("UI Debug")
         }
+    }
+}
+
+private struct LocationErrorDebugMapScreen: View {
+    @StateObject private var viewModel = MockPhotoDataFactory.viewModel()
+
+    var body: some View {
+        MapScreen()
+            .environmentObject(viewModel)
+            .task {
+                viewModel.simulateLocationDeniedForPreview()
+            }
     }
 }
 

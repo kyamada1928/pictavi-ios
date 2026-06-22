@@ -1,0 +1,111 @@
+import CoreLocation
+import Foundation
+import UIKit
+
+@MainActor
+final class LocationService: NSObject, ObservableObject {
+    enum LocationError: LocalizedError {
+        case denied
+        case restricted
+        case unavailable
+
+        var errorDescription: String? {
+            switch self {
+            case .denied:
+                return "現在地の使用が許可されていません。設定アプリで位置情報の使用を許可してください。"
+            case .restricted:
+                return "この端末では現在地を使用できません。"
+            case .unavailable:
+                return "現在地を取得できませんでした。時間をおいてもう一度お試しください。"
+            }
+        }
+    }
+
+    private let manager = CLLocationManager()
+    private var continuation: CheckedContinuation<CLLocationCoordinate2D, Error>?
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+    }
+
+    var authorizationStatus: CLAuthorizationStatus {
+        manager.authorizationStatus
+    }
+
+    func requestCurrentLocation() async throws -> CLLocationCoordinate2D {
+        switch manager.authorizationStatus {
+        case .notDetermined:
+            manager.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse, .authorizedAlways:
+            return try await withCheckedThrowingContinuation { continuation in
+                self.continuation = continuation
+                manager.requestLocation()
+            }
+        case .denied:
+            throw LocationError.denied
+        case .restricted:
+            throw LocationError.restricted
+        @unknown default:
+            throw LocationError.unavailable
+        }
+
+        return try await withCheckedThrowingContinuation { continuation in
+            self.continuation = continuation
+        }
+    }
+
+    func openAppSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        UIApplication.shared.open(url)
+    }
+
+    private func finish(with result: Result<CLLocationCoordinate2D, Error>) {
+        guard let continuation else { return }
+        self.continuation = nil
+
+        switch result {
+        case let .success(coordinate):
+            continuation.resume(returning: coordinate)
+        case let .failure(error):
+            continuation.resume(throwing: error)
+        }
+    }
+}
+
+extension LocationService: CLLocationManagerDelegate {
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        Task { @MainActor in
+            switch manager.authorizationStatus {
+            case .denied:
+                finish(with: .failure(LocationError.denied))
+            case .restricted:
+                finish(with: .failure(LocationError.restricted))
+            case .authorizedWhenInUse, .authorizedAlways:
+                manager.requestLocation()
+            case .notDetermined:
+                break
+            @unknown default:
+                finish(with: .failure(LocationError.unavailable))
+            }
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        Task { @MainActor in
+            guard let location = locations.last else {
+                finish(with: .failure(LocationError.unavailable))
+                return
+            }
+
+            finish(with: .success(location.coordinate))
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        Task { @MainActor in
+            finish(with: .failure(error))
+        }
+    }
+}

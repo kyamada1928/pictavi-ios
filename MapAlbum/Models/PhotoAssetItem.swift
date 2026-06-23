@@ -21,17 +21,27 @@ struct PhotoAssetItem: Identifiable, Hashable {
 
     init(
         id: String,
+        asset: PHAsset? = nil,
         coordinate: CLLocationCoordinate2D,
         creationDate: Date?,
         mockTitle: String,
         mockHue: Double
     ) {
         self.id = id
-        self.asset = nil
+        self.asset = asset
         self.coordinate = coordinate
         self.creationDate = creationDate
         self.mockTitle = mockTitle
         self.mockHue = mockHue
+    }
+
+    init(indexRecord: PhotoIndexRecord, asset: PHAsset?) {
+        self.id = indexRecord.assetLocalIdentifier
+        self.asset = asset
+        self.coordinate = indexRecord.coordinate
+        self.creationDate = indexRecord.creationDate
+        self.mockTitle = nil
+        self.mockHue = 0
     }
 
     static func == (lhs: PhotoAssetItem, rhs: PhotoAssetItem) -> Bool {

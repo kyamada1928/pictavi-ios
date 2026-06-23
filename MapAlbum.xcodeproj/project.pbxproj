@@ -30,6 +30,14 @@
 		101B2AB42C27A00100000001 /* MapAnnotationItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA52C27A00100000002 /* MapAnnotationItem.swift */; };
 		101B2AB52C27A00100000001 /* PhotoClusterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA62C27A00100000002 /* PhotoClusterService.swift */; };
 		101B2AB62C27A00100000001 /* MapPhotoClusterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA72C27A00100000002 /* MapPhotoClusterView.swift */; };
+		101B2AB72C27A00100000001 /* PhotoLoadMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA82C27A00100000002 /* PhotoLoadMode.swift */; };
+		101B2AB82C27A00100000001 /* PhotoScanProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA92C27A00100000002 /* PhotoScanProgress.swift */; };
+		101B2AB92C27A00100000001 /* PhotoIndexRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAA2C27A00100000002 /* PhotoIndexRecord.swift */; };
+		101B2ABA2C27A00100000001 /* PhotoIndexStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAB2C27A00100000002 /* PhotoIndexStore.swift */; };
+		101B2ABB2C27A00100000001 /* PhotoLoadSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAC2C27A00100000002 /* PhotoLoadSettingsStore.swift */; };
+		101B2ABC2C27A00100000001 /* ScanAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAD2C27A00100000002 /* ScanAdView.swift */; };
+		101B2ABD2C27A00100000001 /* FullScanProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAE2C27A00100000002 /* FullScanProgressView.swift */; };
+		101B2ABE2C27A00100000001 /* PhotoLoadModeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAF2C27A00100000002 /* PhotoLoadModeSettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -58,6 +66,14 @@
 		101B2AA52C27A00100000002 /* MapAnnotationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapAnnotationItem.swift; sourceTree = "<group>"; };
 		101B2AA62C27A00100000002 /* PhotoClusterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoClusterService.swift; sourceTree = "<group>"; };
 		101B2AA72C27A00100000002 /* MapPhotoClusterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPhotoClusterView.swift; sourceTree = "<group>"; };
+		101B2AA82C27A00100000002 /* PhotoLoadMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLoadMode.swift; sourceTree = "<group>"; };
+		101B2AA92C27A00100000002 /* PhotoScanProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoScanProgress.swift; sourceTree = "<group>"; };
+		101B2AAA2C27A00100000002 /* PhotoIndexRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIndexRecord.swift; sourceTree = "<group>"; };
+		101B2AAB2C27A00100000002 /* PhotoIndexStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIndexStore.swift; sourceTree = "<group>"; };
+		101B2AAC2C27A00100000002 /* PhotoLoadSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLoadSettingsStore.swift; sourceTree = "<group>"; };
+		101B2AAD2C27A00100000002 /* ScanAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanAdView.swift; sourceTree = "<group>"; };
+		101B2AAE2C27A00100000002 /* FullScanProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScanProgressView.swift; sourceTree = "<group>"; };
+		101B2AAF2C27A00100000002 /* PhotoLoadModeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLoadModeSettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -107,6 +123,9 @@
 				101B2A912C27A00100000001 /* PhotoAssetItem.swift */,
 				101B2AA42C27A00100000002 /* PhotoCluster.swift */,
 				101B2AA52C27A00100000002 /* MapAnnotationItem.swift */,
+				101B2AA82C27A00100000002 /* PhotoLoadMode.swift */,
+				101B2AA92C27A00100000002 /* PhotoScanProgress.swift */,
+				101B2AAA2C27A00100000002 /* PhotoIndexRecord.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -118,6 +137,8 @@
 				101B2A9A2C27A00100000001 /* PhotoImageManager.swift */,
 				101B2A9F2C27A00100000001 /* LocationService.swift */,
 				101B2AA62C27A00100000002 /* PhotoClusterService.swift */,
+				101B2AAB2C27A00100000002 /* PhotoIndexStore.swift */,
+				101B2AAC2C27A00100000002 /* PhotoLoadSettingsStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -142,6 +163,9 @@
 				101B2A9E2C27A00100000001 /* PhotoListView.swift */,
 				101B2A962C27A00100000001 /* PhotoThumbnailView.swift */,
 				101B2A972C27A00100000001 /* PhotoDetailView.swift */,
+				101B2AAD2C27A00100000002 /* ScanAdView.swift */,
+				101B2AAE2C27A00100000002 /* FullScanProgressView.swift */,
+				101B2AAF2C27A00100000002 /* PhotoLoadModeSettingsView.swift */,
 				101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */,
 			);
 			path = Views;
@@ -230,10 +254,15 @@
 				101B2AA12C27A00100000001 /* PhotoAssetItem.swift in Sources */,
 				101B2AB32C27A00100000001 /* PhotoCluster.swift in Sources */,
 				101B2AB42C27A00100000001 /* MapAnnotationItem.swift in Sources */,
+				101B2AB72C27A00100000001 /* PhotoLoadMode.swift in Sources */,
+				101B2AB82C27A00100000001 /* PhotoScanProgress.swift in Sources */,
+				101B2AB92C27A00100000001 /* PhotoIndexRecord.swift in Sources */,
 				101B2AA22C27A00100000001 /* PhotoLibraryService.swift in Sources */,
 				101B2AA92C27A00100000001 /* PhotoImageManager.swift in Sources */,
 				101B2AAE2C27A00100000001 /* LocationService.swift in Sources */,
 				101B2AB52C27A00100000001 /* PhotoClusterService.swift in Sources */,
+				101B2ABA2C27A00100000001 /* PhotoIndexStore.swift in Sources */,
+				101B2ABB2C27A00100000001 /* PhotoLoadSettingsStore.swift in Sources */,
 				101B2AA32C27A00100000001 /* PhotoMapViewModel.swift in Sources */,
 				101B2AA42C27A00100000001 /* OnboardingView.swift in Sources */,
 				101B2AA52C27A00100000001 /* MapScreen.swift in Sources */,
@@ -244,6 +273,9 @@
 				101B2AAD2C27A00100000001 /* PhotoListView.swift in Sources */,
 				101B2AA62C27A00100000001 /* PhotoThumbnailView.swift in Sources */,
 				101B2AA72C27A00100000001 /* PhotoDetailView.swift in Sources */,
+				101B2ABC2C27A00100000001 /* ScanAdView.swift in Sources */,
+				101B2ABD2C27A00100000001 /* FullScanProgressView.swift in Sources */,
+				101B2ABE2C27A00100000001 /* PhotoLoadModeSettingsView.swift in Sources */,
 				101B2AA82C27A00100000001 /* LocationUtils.swift in Sources */,
 				101B2AAA2C27A00100000001 /* DesignConstants.swift in Sources */,
 				101B2AB12C27A00100000001 /* PerformanceLogger.swift in Sources */,

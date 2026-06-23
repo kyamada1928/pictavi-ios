@@ -1,6 +1,7 @@
 import Foundation
 import MapKit
 import Photos
+import PhotosUI
 import SwiftUI
 import UIKit
 
@@ -26,39 +27,59 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var locationErrorMessage: String?
     @Published private(set) var isRequestingCurrentLocation = false
     @Published private(set) var isPhotoFetchLimited = false
+    @Published private(set) var loadMode: PhotoLoadMode
+    @Published private(set) var scanProgress: PhotoScanProgress = .empty
+    @Published private(set) var isFullScanInProgress = false
+    @Published private(set) var didLoadFromIndexCache = false
 
     private let service: PhotoLibraryService
     private let locationService: LocationService
     private let clusterService: PhotoClusterService
+    private let indexStore: PhotoIndexStore
+    private var settingsStore: PhotoLoadSettingsStore
     private var visibleRegion: MKCoordinateRegion?
     private var visibleMapRect: MKMapRect?
     private var visibleCenter: CLLocationCoordinate2D?
     private var lastVisiblePhotoIDs: [String] = []
     private var lastAnnotationItemIDs: [String] = []
     private var lastCameraUpdateRegion: MKCoordinateRegion?
+    private var fullScanTask: Task<Void, Never>?
 
     init(
         service: PhotoLibraryService = PhotoLibraryService(),
         locationService: LocationService? = nil,
-        clusterService: PhotoClusterService = PhotoClusterService()
+        clusterService: PhotoClusterService = PhotoClusterService(),
+        indexStore: PhotoIndexStore = PhotoIndexStore(),
+        settingsStore: PhotoLoadSettingsStore = PhotoLoadSettingsStore()
     ) {
         self.service = service
         self.locationService = locationService ?? LocationService()
         self.clusterService = clusterService
+        self.indexStore = indexStore
+        self.settingsStore = settingsStore
+        self.loadMode = settingsStore.loadMode
     }
 
     init(
         service: PhotoLibraryService = PhotoLibraryService(),
         locationService: LocationService? = nil,
         clusterService: PhotoClusterService = PhotoClusterService(),
+        indexStore: PhotoIndexStore = PhotoIndexStore(),
+        settingsStore: PhotoLoadSettingsStore = PhotoLoadSettingsStore(),
         previewPhotos: [PhotoAssetItem],
         visibleRegion: MKCoordinateRegion?,
         errorMessage: String? = nil,
-        isPhotoFetchLimited: Bool = false
+        isPhotoFetchLimited: Bool = false,
+        loadMode: PhotoLoadMode = .quick1000,
+        scanProgress: PhotoScanProgress = .empty,
+        isFullScanInProgress: Bool = false
     ) {
         self.service = service
         self.locationService = locationService ?? LocationService()
         self.clusterService = clusterService
+        self.indexStore = indexStore
+        self.settingsStore = settingsStore
+        self.loadMode = loadMode
         self.authorizationState = .authorized
         self.authorizationStatus = .authorized
         self.photos = previewPhotos
@@ -66,6 +87,8 @@ final class PhotoMapViewModel: ObservableObject {
         self.visibleCenter = visibleRegion?.center
         self.errorMessage = errorMessage
         self.isPhotoFetchLimited = isPhotoFetchLimited
+        self.scanProgress = scanProgress
+        self.isFullScanInProgress = isFullScanInProgress
 
         if let visibleRegion {
             self.cameraPosition = .region(visibleRegion)
@@ -105,23 +128,108 @@ final class PhotoMapViewModel: ObservableObject {
         isLoading = true
         errorMessage = nil
 
-        let fetchedPhotos = await PerformanceLogger.measure("PhotoLibraryService.fetchLocationPhotos") {
-            await service.fetchLocationPhotos(limit: DesignConstants.Performance.photoFetchLimit)
-        }
-        photos = fetchedPhotos
-        isPhotoFetchLimited = fetchedPhotos.count >= DesignConstants.Performance.photoFetchLimit
-        updateVisiblePhotos()
-        updateInitialCameraIfNeeded()
+        switch loadMode {
+        case .quick1000:
+            await loadQuickPhotos()
+        case .fullScan:
+            let cachedPhotos = await PerformanceLogger.measure("PhotoIndexStore.loadPhotoItems") {
+                await indexStore.loadPhotoItems()
+            }
 
-        if fetchedPhotos.isEmpty {
-            errorMessage = "位置情報付きの写真が見つかりませんでした。"
-        }
-
-        if isPhotoFetchLimited {
-            PerformanceLogger.log("photo fetch reached limit=\(DesignConstants.Performance.photoFetchLimit); additional location photos may exist")
+            if cachedPhotos.isEmpty {
+                PerformanceLogger.log("full scan cache is empty; falling back to quick mode display")
+                settingsStore.loadMode = .quick1000
+                loadMode = .quick1000
+                await loadQuickPhotos()
+            } else {
+                applyLoadedPhotos(cachedPhotos, isLimited: false, loadedFromIndexCache: true)
+            }
         }
 
         isLoading = false
+    }
+
+    func setLoadMode(_ mode: PhotoLoadMode) {
+        guard mode != loadMode || mode == .fullScan else { return }
+
+        switch mode {
+        case .quick1000:
+            cancelFullScan()
+            settingsStore.loadMode = .quick1000
+            loadMode = .quick1000
+            Task {
+                await loadPhotos()
+            }
+        case .fullScan:
+            startFullScan()
+        }
+    }
+
+    func startFullScan() {
+        guard !isFullScanInProgress else { return }
+
+        fullScanTask?.cancel()
+        settingsStore.loadMode = .fullScan
+        loadMode = .fullScan
+        scanProgress = .empty
+        isFullScanInProgress = true
+        errorMessage = nil
+
+        fullScanTask = Task { [service, indexStore] in
+            do {
+                let records = try await service.scanLocationPhotoIndex { progress in
+                    Task { @MainActor in
+                        self.scanProgress = progress
+                    }
+                }
+
+                try await indexStore.save(records: records)
+                let indexedPhotos = await indexStore.loadPhotoItems()
+
+                await MainActor.run {
+                    self.applyLoadedPhotos(indexedPhotos, isLimited: false, loadedFromIndexCache: true)
+                    self.scanProgress = PhotoScanProgress(
+                        scannedCount: self.scanProgress.totalCount,
+                        totalCount: self.scanProgress.totalCount,
+                        locatedPhotoCount: indexedPhotos.count
+                    )
+                    self.isFullScanInProgress = false
+                    self.fullScanTask = nil
+                }
+            } catch is CancellationError {
+                await MainActor.run {
+                    self.isFullScanInProgress = false
+                    self.fullScanTask = nil
+                    self.scanProgress = .empty
+                    self.settingsStore.loadMode = .quick1000
+                    self.loadMode = .quick1000
+                }
+            } catch {
+                await MainActor.run {
+                    self.isFullScanInProgress = false
+                    self.fullScanTask = nil
+                    self.errorMessage = "全件スキャンに失敗しました。時間をおいて再度お試しください。"
+                }
+            }
+        }
+    }
+
+    func cancelFullScan() {
+        fullScanTask?.cancel()
+        fullScanTask = nil
+        isFullScanInProgress = false
+        scanProgress = .empty
+        settingsStore.loadMode = .quick1000
+        loadMode = .quick1000
+    }
+
+    func openLimitedPhotoPicker() {
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let rootViewController = scene.windows.first(where: \.isKeyWindow)?.rootViewController else {
+            return
+        }
+
+        PHPhotoLibrary.shared().presentLimitedLibraryPicker(from: rootViewController)
     }
 
     func updateVisibleRegion(_ region: MKCoordinateRegion) {
@@ -259,6 +367,34 @@ final class PhotoMapViewModel: ObservableObject {
 
     private func isPhotoAccessAllowed(_ status: PHAuthorizationStatus) -> Bool {
         status == .authorized || status == .limited
+    }
+
+    private func loadQuickPhotos() async {
+        let fetchedPhotos = await PerformanceLogger.measure("PhotoLibraryService.fetchLocationPhotos") {
+            await service.fetchLocationPhotos(limit: DesignConstants.Performance.photoFetchLimit)
+        }
+        let isLimited = fetchedPhotos.count >= DesignConstants.Performance.photoFetchLimit
+        applyLoadedPhotos(fetchedPhotos, isLimited: isLimited, loadedFromIndexCache: false)
+
+        if isLimited {
+            PerformanceLogger.log("photo fetch reached limit=\(DesignConstants.Performance.photoFetchLimit); additional location photos may exist")
+        }
+    }
+
+    private func applyLoadedPhotos(
+        _ loadedPhotos: [PhotoAssetItem],
+        isLimited: Bool,
+        loadedFromIndexCache: Bool
+    ) {
+        photos = loadedPhotos
+        isPhotoFetchLimited = isLimited
+        didLoadFromIndexCache = loadedFromIndexCache
+        updateVisiblePhotos()
+        updateInitialCameraIfNeeded()
+
+        if loadedPhotos.isEmpty {
+            errorMessage = "位置情報付きの写真が見つかりませんでした。"
+        }
     }
 
     private func updateVisiblePhotos() {

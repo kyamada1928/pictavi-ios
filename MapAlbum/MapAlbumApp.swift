@@ -33,6 +33,21 @@ private struct RootView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemBackground))
+        .sheet(
+            isPresented: Binding(
+                get: { viewModel.isFullScanInProgress },
+                set: { isPresented in
+                    if !isPresented, viewModel.isFullScanInProgress {
+                        viewModel.cancelFullScan()
+                    }
+                }
+            )
+        ) {
+            FullScanProgressView(progress: viewModel.scanProgress) {
+                viewModel.cancelFullScan()
+            }
+            .interactiveDismissDisabled()
+        }
         #if DEBUG
         .overlay(alignment: .topTrailing) {
             Button {
@@ -76,6 +91,12 @@ private struct MainTabView: View {
                 Label("写真一覧", systemImage: "photo.on.rectangle")
             }
             .tag(MainTab.photoList)
+
+            PhotoLoadModeSettingsView()
+                .tabItem {
+                    Label("設定", systemImage: "gearshape")
+                }
+                .tag(MainTab.settings)
         }
     }
 }
@@ -83,4 +104,5 @@ private struct MainTabView: View {
 private enum MainTab: Hashable {
     case map
     case photoList
+    case settings
 }

@@ -128,6 +128,21 @@ struct UIDebugMenuView: View {
                     NavigationLink("PhotoDetailView") {
                         PhotoDetailView(photo: MockPhotoDataFactory.detailPhoto)
                     }
+
+                    NavigationLink("PhotoLoadModeSettingsView") {
+                        PhotoLoadModeSettingsView()
+                            .environmentObject(MockPhotoDataFactory.viewModel())
+                    }
+
+                    NavigationLink("FullScanProgressView") {
+                        FullScanProgressView(
+                            progress: PhotoScanProgress(
+                                scannedCount: 4_200,
+                                totalCount: 12_430,
+                                locatedPhotoCount: 1_230
+                            )
+                        ) {}
+                    }
                 }
             }
             .navigationTitle("UI Debug")

@@ -71,10 +71,17 @@ enum DesignConstants {
 
     enum Performance {
         static let photoFetchLimit = 1_000
+        static let fullScanProgressUpdateInterval = 500
+        static let fullScanInitialRecordCapacity = 2_000
         static let mapUpdateCenterTolerance: CLLocationDegrees = 0.0008
         static let mapUpdateSpanToleranceRatio = 0.03
         static let thumbnailCacheCountLimit = 360
         static let thumbnailCacheTotalCostLimit = 24 * 1024 * 1024
+    }
+
+    enum LoadMode {
+        static let cardCornerRadius: CGFloat = 8
+        static let scanAdHeight: CGFloat = 120
     }
 
     enum Detail {

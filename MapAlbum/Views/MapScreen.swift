@@ -42,6 +42,9 @@ struct MapScreen: View {
 
                 VStack(spacing: 0) {
                     statusBar
+                    if viewModel.loadMode == .quick1000, !viewModel.photos.isEmpty {
+                        fullScanPrompt
+                    }
                     PhotoTrayView(
                         visiblePhotos: viewModel.visiblePhotos,
                         errorMessage: viewModel.errorMessage,
@@ -103,6 +106,19 @@ struct MapScreen: View {
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
+
+            if viewModel.authorizationStatus == .limited {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("現在選択されている写真だけを表示しています")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.secondary)
+
+                    Button("選択を変更") {
+                        viewModel.openLimitedPhotoPicker()
+                    }
+                    .font(.caption2.weight(.bold))
+                }
+            }
         }
         .font(.footnote.weight(.semibold))
         .foregroundStyle(.primary)
@@ -119,6 +135,30 @@ struct MapScreen: View {
         return "位置情報付き写真: \(viewModel.photos.count)枚"
     }
 
+    private var fullScanPrompt: some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("過去の写真も地図に表示しますか？")
+                    .font(.footnote.weight(.semibold))
+                Text("写真ライブラリ全体を端末内でスキャンします")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            Button("全件スキャンを実行") {
+                viewModel.startFullScan()
+            }
+            .font(.caption.weight(.bold))
+            .buttonStyle(.borderedProminent)
+            .disabled(viewModel.isFullScanInProgress)
+        }
+        .padding(.horizontal, DesignConstants.Surface.statusHorizontalPadding)
+        .padding(.vertical, 10)
+        .background(Color(.systemBackground).opacity(0.76))
+    }
+
     private var bottomPanelHeight: CGFloat {
         let limitedMessageHeight = viewModel.isPhotoFetchLimited
             ? DesignConstants.Surface.statusLimitedMessageExtraHeight
@@ -126,6 +166,7 @@ struct MapScreen: View {
 
         return DesignConstants.Tray.height
             + DesignConstants.Surface.statusEstimatedHeight
+            + (viewModel.loadMode == .quick1000 && !viewModel.photos.isEmpty ? 58 : 0)
             + limitedMessageHeight
     }
 

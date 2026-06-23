@@ -71,6 +71,31 @@ enum MockPhotoDataFactory {
         return result
     }
 
+    static var annotationStress: [PhotoAssetItem] {
+        var result: [PhotoAssetItem] = []
+        let center = (latitude: 34.6937, longitude: 135.5023)
+
+        for index in 0..<650 {
+            let row = Double(index / 26)
+            let column = Double(index % 26)
+            let latitudeOffset = (row - 12) * 0.004
+            let longitudeOffset = (column - 13) * 0.004
+
+            result.append(
+                mockItem(
+                    id: "mock-stress-\(index)",
+                    title: "Stress \(index + 1)",
+                    latitude: center.latitude + latitudeOffset,
+                    longitude: center.longitude + longitudeOffset,
+                    daysAgo: index % 365,
+                    hue: Double(index % 16) / 16
+                )
+            )
+        }
+
+        return result
+    }
+
     static var detailPhoto: PhotoAssetItem {
         normal.first ?? mockItem(
             id: "mock-detail",
@@ -86,14 +111,25 @@ enum MockPhotoDataFactory {
     static func viewModel(
         photos: [PhotoAssetItem] = normal,
         visibleRegion: MKCoordinateRegion? = kansaiRegion,
-        errorMessage: String? = nil
+        errorMessage: String? = nil,
+        isPhotoFetchLimited: Bool = false
     ) -> PhotoMapViewModel {
         PhotoMapViewModel(
             previewPhotos: photos,
             visibleRegion: visibleRegion,
-            errorMessage: errorMessage
+            errorMessage: errorMessage,
+            isPhotoFetchLimited: isPhotoFetchLimited
         )
     }
+
+    #if DEBUG
+    @MainActor
+    static func loadingLocationViewModel() -> PhotoMapViewModel {
+        let viewModel = self.viewModel()
+        viewModel.simulateCurrentLocationLoadingForPreview()
+        return viewModel
+    }
+    #endif
 
     private static func makeItems(points: [(String, Double, Double)]) -> [PhotoAssetItem] {
         points.enumerated().map { index, point in

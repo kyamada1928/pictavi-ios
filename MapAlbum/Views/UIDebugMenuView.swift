@@ -1,4 +1,5 @@
 #if DEBUG
+import MapKit
 import SwiftUI
 
 struct UIDebugMenuView: View {
@@ -36,8 +37,37 @@ struct UIDebugMenuView: View {
                             )
                     }
 
+                    NavigationLink("MapScreen Annotation上限確認") {
+                        MapScreen()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.annotationStress,
+                                    visibleRegion: MKCoordinateRegion(
+                                        center: CLLocationCoordinate2D(latitude: 34.6937, longitude: 135.5023),
+                                        span: MKCoordinateSpan(latitudeDelta: 0.18, longitudeDelta: 0.18)
+                                    )
+                                )
+                            )
+                    }
+
+                    NavigationLink("MapScreen 写真取得上限表示") {
+                        MapScreen()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.many,
+                                    visibleRegion: MockPhotoDataFactory.kansaiRegion,
+                                    isPhotoFetchLimited: true
+                                )
+                            )
+                    }
+
                     NavigationLink("MapScreen 現在地エラー") {
                         LocationErrorDebugMapScreen()
+                    }
+
+                    NavigationLink("MapScreen 現在地取得中") {
+                        MapScreen()
+                            .environmentObject(MockPhotoDataFactory.loadingLocationViewModel())
                     }
 
                     NavigationLink("PhotoListView 通常状態") {

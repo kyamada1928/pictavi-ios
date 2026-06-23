@@ -22,6 +22,10 @@
 		101B2AA92C27A00100000001 /* PhotoImageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9A2C27A00100000001 /* PhotoImageManager.swift */; };
 		101B2AAD2C27A00100000001 /* PhotoListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9E2C27A00100000001 /* PhotoListView.swift */; };
 		101B2AAE2C27A00100000001 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9F2C27A00100000001 /* LocationService.swift */; };
+		101B2AAF2C27A00100000001 /* MapPhotoAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA02C27A00100000002 /* MapPhotoAnnotationView.swift */; };
+		101B2AB02C27A00100000001 /* PhotoTrayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA12C27A00100000002 /* PhotoTrayView.swift */; };
+		101B2AB12C27A00100000001 /* PerformanceLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA22C27A00100000002 /* PerformanceLogger.swift */; };
+		101B2AB22C27A00100000001 /* CurrentLocationButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA32C27A00100000002 /* CurrentLocationButtonView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,6 +46,10 @@
 		101B2A9A2C27A00100000001 /* PhotoImageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoImageManager.swift; sourceTree = "<group>"; };
 		101B2A9E2C27A00100000001 /* PhotoListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoListView.swift; sourceTree = "<group>"; };
 		101B2A9F2C27A00100000001 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		101B2AA02C27A00100000002 /* MapPhotoAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPhotoAnnotationView.swift; sourceTree = "<group>"; };
+		101B2AA12C27A00100000002 /* PhotoTrayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTrayView.swift; sourceTree = "<group>"; };
+		101B2AA22C27A00100000002 /* PerformanceLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceLogger.swift; sourceTree = "<group>"; };
+		101B2AA32C27A00100000002 /* CurrentLocationButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentLocationButtonView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +124,9 @@
 			children = (
 				101B2A942C27A00100000001 /* OnboardingView.swift */,
 				101B2A952C27A00100000001 /* MapScreen.swift */,
+				101B2AA32C27A00100000002 /* CurrentLocationButtonView.swift */,
+				101B2AA02C27A00100000002 /* MapPhotoAnnotationView.swift */,
+				101B2AA12C27A00100000002 /* PhotoTrayView.swift */,
 				101B2A9E2C27A00100000001 /* PhotoListView.swift */,
 				101B2A962C27A00100000001 /* PhotoThumbnailView.swift */,
 				101B2A972C27A00100000001 /* PhotoDetailView.swift */,
@@ -129,6 +140,7 @@
 			children = (
 				101B2A982C27A00100000001 /* LocationUtils.swift */,
 				101B2A9B2C27A00100000001 /* DesignConstants.swift */,
+				101B2AA22C27A00100000002 /* PerformanceLogger.swift */,
 				101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */,
 			);
 			path = Utilities;
@@ -210,11 +222,15 @@
 				101B2AA32C27A00100000001 /* PhotoMapViewModel.swift in Sources */,
 				101B2AA42C27A00100000001 /* OnboardingView.swift in Sources */,
 				101B2AA52C27A00100000001 /* MapScreen.swift in Sources */,
+				101B2AAF2C27A00100000001 /* MapPhotoAnnotationView.swift in Sources */,
+				101B2AB22C27A00100000001 /* CurrentLocationButtonView.swift in Sources */,
+				101B2AB02C27A00100000001 /* PhotoTrayView.swift in Sources */,
 				101B2AAD2C27A00100000001 /* PhotoListView.swift in Sources */,
 				101B2AA62C27A00100000001 /* PhotoThumbnailView.swift in Sources */,
 				101B2AA72C27A00100000001 /* PhotoDetailView.swift in Sources */,
 				101B2AA82C27A00100000001 /* LocationUtils.swift in Sources */,
 				101B2AAA2C27A00100000001 /* DesignConstants.swift in Sources */,
+				101B2AB12C27A00100000001 /* PerformanceLogger.swift in Sources */,
 				101B2AAB2C27A00100000001 /* MockPhotoDataFactory.swift in Sources */,
 				101B2AAC2C27A00100000001 /* UIDebugMenuView.swift in Sources */,
 			);

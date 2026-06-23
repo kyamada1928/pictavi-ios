@@ -12,23 +12,12 @@ struct MapScreen: View {
                 Map(position: $viewModel.cameraPosition) {
                     ForEach(viewModel.annotationPhotos) { photo in
                         Annotation("", coordinate: photo.coordinate) {
-                            PhotoThumbnailView(
+                            MapPhotoAnnotationView(
                                 photo: photo,
-                                size: DesignConstants.Map.annotationThumbnailSize,
-                                cornerRadius: DesignConstants.Map.annotationCornerRadius
-                            )
-                                .overlay {
-                                    RoundedRectangle(cornerRadius: DesignConstants.Map.annotationCornerRadius)
-                                        .stroke(
-                                            isFocused(photo) ? .yellow : .white,
-                                            lineWidth: isFocused(photo) ? 3 : DesignConstants.Map.annotationStrokeWidth
-                                        )
-                                }
-                                .scaleEffect(isFocused(photo) ? DesignConstants.Map.focusedAnnotationScale : 1)
-                                .shadow(radius: 3, y: 2)
-                                .onTapGesture {
-                                    detailPhoto = photo
-                                }
+                                isFocused: viewModel.focusedPhoto?.id == photo.id
+                            ) {
+                                detailPhoto = photo
+                            }
                         }
                     }
                 }
@@ -43,11 +32,24 @@ struct MapScreen: View {
 
                 VStack(spacing: 0) {
                     statusBar
-                    photoTray
+                    PhotoTrayView(
+                        visiblePhotos: viewModel.visiblePhotos,
+                        errorMessage: viewModel.errorMessage,
+                        focusedPhotoID: viewModel.focusedPhoto?.id
+                    ) { photo in
+                        viewModel.focusOnPhotoLocation(photo)
+                    }
                 }
                 .background(.regularMaterial)
 
-                locationButton
+                CurrentLocationButtonView(
+                    isLoading: viewModel.isRequestingCurrentLocation,
+                    bottomPanelHeight: bottomPanelHeight
+                ) {
+                    Task {
+                        await viewModel.focusOnCurrentLocation()
+                    }
+                }
             }
             .navigationDestination(item: $detailPhoto) { photo in
                 PhotoDetailView(photo: photo)
@@ -79,10 +81,18 @@ struct MapScreen: View {
     }
 
     private var statusBar: some View {
-        HStack(spacing: 14) {
-            Label("位置情報付き写真: \(viewModel.photos.count)枚", systemImage: "photo.on.rectangle")
-            Label("この範囲: \(viewModel.visiblePhotos.count)枚", systemImage: "map")
-            Spacer()
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 14) {
+                Label(photoCountLabel, systemImage: "photo.on.rectangle")
+                Label("この範囲: \(viewModel.visiblePhotos.count)枚", systemImage: "map")
+                Spacer()
+            }
+
+            if viewModel.isPhotoFetchLimited {
+                Text("上限\(DesignConstants.Performance.photoFetchLimit)件まで表示中")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
         }
         .font(.footnote.weight(.semibold))
         .foregroundStyle(.primary)
@@ -91,90 +101,24 @@ struct MapScreen: View {
         .padding(.bottom, DesignConstants.Surface.statusBottomPadding)
     }
 
-    private var photoTray: some View {
-        Group {
-            if viewModel.visiblePhotos.isEmpty {
-                VStack(spacing: 6) {
-                    Text(viewModel.errorMessage ?? "この範囲に写真はありません")
-                        .font(.callout.weight(.semibold))
-                    Text("地図を移動すると、この場所周辺の写真に切り替わります。")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, DesignConstants.Tray.emptyVerticalPadding)
-            } else {
-                VStack(alignment: .leading, spacing: 8) {
-                    Label("写真をタップすると撮影地点へ移動", systemImage: "scope")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, DesignConstants.Tray.horizontalPadding)
-
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: DesignConstants.Tray.itemSpacing) {
-                            ForEach(viewModel.visiblePhotos) { photo in
-                                Button {
-                                    viewModel.focusOnPhotoLocation(photo)
-                                } label: {
-                                    PhotoThumbnailView(
-                                        photo: photo,
-                                        size: DesignConstants.Tray.thumbnailSize,
-                                        cornerRadius: DesignConstants.Tray.thumbnailCornerRadius
-                                    )
-                                    .overlay {
-                                        if isFocused(photo) {
-                                            RoundedRectangle(cornerRadius: DesignConstants.Tray.thumbnailCornerRadius)
-                                                .stroke(.yellow, lineWidth: 3)
-                                        }
-                                    }
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel("撮影地点へ移動")
-                            }
-                        }
-                        .padding(.horizontal, DesignConstants.Tray.horizontalPadding)
-                        .padding(.bottom, DesignConstants.Tray.bottomPadding)
-                    }
-                }
-                .frame(height: DesignConstants.Tray.height)
-            }
+    private var photoCountLabel: String {
+        if viewModel.isPhotoFetchLimited {
+            return "位置情報付き写真: \(viewModel.photos.count)枚+"
         }
+
+        return "位置情報付き写真: \(viewModel.photos.count)枚"
     }
 
-    private var locationButton: some View {
-        VStack {
-            Spacer()
+    private var bottomPanelHeight: CGFloat {
+        let limitedMessageHeight = viewModel.isPhotoFetchLimited
+            ? DesignConstants.Surface.statusLimitedMessageExtraHeight
+            : 0
 
-            HStack {
-                Spacer()
-
-                Button {
-                    Task {
-                        await viewModel.focusOnCurrentLocation()
-                    }
-                } label: {
-                    Image(systemName: viewModel.isRequestingCurrentLocation ? "location" : "location.fill")
-                        .font(.headline)
-                        .frame(width: DesignConstants.LocationButton.size, height: DesignConstants.LocationButton.size)
-                        .background(.regularMaterial)
-                        .clipShape(Circle())
-                        .shadow(
-                            radius: DesignConstants.LocationButton.shadowRadius,
-                            y: DesignConstants.LocationButton.shadowYOffset
-                        )
-                }
-                .buttonStyle(.plain)
-                .disabled(viewModel.isRequestingCurrentLocation)
-                .padding(.trailing, DesignConstants.LocationButton.trailingPadding)
-                .padding(.bottom, DesignConstants.Tray.height + DesignConstants.LocationButton.bottomPadding)
-                .accessibilityLabel("現在地へ移動")
-            }
-        }
+        return DesignConstants.Tray.height
+            + DesignConstants.Surface.statusEstimatedHeight
+            + limitedMessageHeight
     }
 
-    private func isFocused(_ photo: PhotoAssetItem) -> Bool {
-        viewModel.focusedPhoto?.id == photo.id
-    }
 }
 
 #if DEBUG
@@ -235,6 +179,11 @@ struct MapScreen_Previews: PreviewProvider {
                 )
                 .previewDevice("iPhone 15")
                 .previewDisplayName("下部トレイなし")
+
+            MapScreen()
+                .environmentObject(MockPhotoDataFactory.loadingLocationViewModel())
+                .previewDevice("iPhone 15")
+                .previewDisplayName("現在地取得中")
         }
     }
 }

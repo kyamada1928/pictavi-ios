@@ -69,17 +69,30 @@ enum LocationUtils {
         center: CLLocationCoordinate2D?,
         limit: Int
     ) -> [PhotoAssetItem] {
-        let filteredPhotos: [PhotoAssetItem]
+        var candidates: [(photo: PhotoAssetItem, distanceScore: Double)] = []
+        candidates.reserveCapacity(min(photos.count, limit * 4))
 
-        if let mapRect {
-            filteredPhotos = photos.filter { Self.mapRect(mapRect, contains: $0.coordinate) }
-        } else if let fallbackRegion {
-            filteredPhotos = photos.filter { region(fallbackRegion, contains: $0.coordinate) }
-        } else {
-            filteredPhotos = photos
+        for photo in photos {
+            if let mapRect, !Self.mapRect(mapRect, contains: photo.coordinate) {
+                continue
+            }
+
+            if mapRect == nil, let fallbackRegion, !region(fallbackRegion, contains: photo.coordinate) {
+                continue
+            }
+
+            candidates.append((photo, distanceScore(from: center, to: photo.coordinate)))
         }
 
-        return sortedByDistanceThenDate(filteredPhotos, from: center).prefixArray(limit)
+        candidates.sort { lhs, rhs in
+            if abs(lhs.distanceScore - rhs.distanceScore) > 0.0000001 {
+                return lhs.distanceScore < rhs.distanceScore
+            }
+
+            return newerFirst(lhs.photo.creationDate, rhs.photo.creationDate)
+        }
+
+        return candidates.prefixArray(limit).map(\.photo)
     }
 
     static func sortedByDistanceThenDate(
@@ -90,13 +103,11 @@ enum LocationUtils {
             return photos.sorted { newerFirst($0.creationDate, $1.creationDate) }
         }
 
-        let centerLocation = CLLocation(latitude: center.latitude, longitude: center.longitude)
-
         return photos.sorted { lhs, rhs in
-            let lhsDistance = centerLocation.distance(from: CLLocation(latitude: lhs.coordinate.latitude, longitude: lhs.coordinate.longitude))
-            let rhsDistance = centerLocation.distance(from: CLLocation(latitude: rhs.coordinate.latitude, longitude: rhs.coordinate.longitude))
+            let lhsDistance = distanceScore(from: center, to: lhs.coordinate)
+            let rhsDistance = distanceScore(from: center, to: rhs.coordinate)
 
-            if abs(lhsDistance - rhsDistance) > 0.5 {
+            if abs(lhsDistance - rhsDistance) > 0.0000001 {
                 return lhsDistance < rhsDistance
             }
 
@@ -149,6 +160,20 @@ enum LocationUtils {
         case (nil, nil):
             return false
         }
+    }
+
+    private static func distanceScore(
+        from center: CLLocationCoordinate2D?,
+        to coordinate: CLLocationCoordinate2D
+    ) -> Double {
+        guard let center else { return 0 }
+
+        let latitudeDelta = coordinate.latitude - center.latitude
+        let longitudeDelta = normalizedLongitude(coordinate.longitude - center.longitude)
+        let longitudeScale = cos(center.latitude * .pi / 180)
+        let scaledLongitudeDelta = longitudeDelta * longitudeScale
+
+        return latitudeDelta * latitudeDelta + scaledLongitudeDelta * scaledLongitudeDelta
     }
 
     private static func normalizedLongitude(_ longitude: CLLocationDegrees) -> CLLocationDegrees {

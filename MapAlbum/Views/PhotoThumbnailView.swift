@@ -10,8 +10,6 @@ struct PhotoThumbnailView: View {
     @State private var image: UIImage?
     @State private var requestID: PHImageRequestID?
 
-    private let imageManager = PhotoImageManager.shared
-
     var body: some View {
         Group {
             if let image {
@@ -32,41 +30,38 @@ struct PhotoThumbnailView: View {
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
         .contentShape(RoundedRectangle(cornerRadius: cornerRadius))
-        .task(id: photo.id) {
+        .task(id: thumbnailTaskID) {
             requestThumbnail()
         }
         .onDisappear {
-            if let requestID {
-                imageManager.cancelImageRequest(requestID)
-            }
+            PhotoImageManager.cancelImageRequest(requestID)
+            requestID = nil
         }
     }
 
     private func requestThumbnail() {
         guard let asset = photo.asset else { return }
 
-        if let requestID {
-            imageManager.cancelImageRequest(requestID)
-        }
-
         let scale = UIScreen.main.scale
         let targetSize = CGSize(width: size * scale, height: size * scale)
-        let options = PHImageRequestOptions()
-        options.deliveryMode = .opportunistic
-        options.resizeMode = .fast
-        options.isNetworkAccessAllowed = true
 
-        requestID = imageManager.requestImage(
-            for: asset,
-            targetSize: targetSize,
-            contentMode: .aspectFill,
-            options: options
-        ) { result, _ in
+        if let cachedImage = PhotoImageManager.cachedThumbnail(for: asset.localIdentifier, targetSize: targetSize) {
+            image = cachedImage
+            return
+        }
+
+        PhotoImageManager.cancelImageRequest(requestID)
+
+        requestID = PhotoImageManager.requestThumbnail(for: asset, targetSize: targetSize) { result in
             guard let result else { return }
             Task { @MainActor in
                 image = result
             }
         }
+    }
+
+    private var thumbnailTaskID: String {
+        "\(photo.id)-\(Int(size.rounded()))"
     }
 }
 

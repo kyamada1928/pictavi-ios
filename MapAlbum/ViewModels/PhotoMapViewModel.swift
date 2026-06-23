@@ -17,6 +17,7 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var authorizationStatus: PHAuthorizationStatus = .notDetermined
     @Published private(set) var photos: [PhotoAssetItem] = []
     @Published private(set) var visiblePhotos: [PhotoAssetItem] = []
+    @Published private(set) var annotationPhotos: [PhotoAssetItem] = []
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
     @Published var cameraPosition: MapCameraPosition = .automatic
@@ -24,12 +25,16 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var selectedPhoto: PhotoAssetItem?
     @Published private(set) var locationErrorMessage: String?
     @Published private(set) var isRequestingCurrentLocation = false
+    @Published private(set) var isPhotoFetchLimited = false
 
     private let service: PhotoLibraryService
     private let locationService: LocationService
     private var visibleRegion: MKCoordinateRegion?
     private var visibleMapRect: MKMapRect?
     private var visibleCenter: CLLocationCoordinate2D?
+    private var lastVisiblePhotoIDs: [String] = []
+    private var lastAnnotationPhotoIDs: [String] = []
+    private var lastCameraUpdateRegion: MKCoordinateRegion?
 
     init(
         service: PhotoLibraryService = PhotoLibraryService(),
@@ -44,7 +49,8 @@ final class PhotoMapViewModel: ObservableObject {
         locationService: LocationService? = nil,
         previewPhotos: [PhotoAssetItem],
         visibleRegion: MKCoordinateRegion?,
-        errorMessage: String? = nil
+        errorMessage: String? = nil,
+        isPhotoFetchLimited: Bool = false
     ) {
         self.service = service
         self.locationService = locationService ?? LocationService()
@@ -54,6 +60,7 @@ final class PhotoMapViewModel: ObservableObject {
         self.visibleRegion = visibleRegion
         self.visibleCenter = visibleRegion?.center
         self.errorMessage = errorMessage
+        self.isPhotoFetchLimited = isPhotoFetchLimited
 
         if let visibleRegion {
             self.cameraPosition = .region(visibleRegion)
@@ -67,16 +74,6 @@ final class PhotoMapViewModel: ObservableObject {
         if previewPhotos.isEmpty, errorMessage == nil {
             self.errorMessage = "位置情報付きの写真が見つかりませんでした。"
         }
-    }
-
-    var annotationPhotos: [PhotoAssetItem] {
-        let source = visibleRegion == nil ? photos : visiblePhotos
-        if let focusedPhoto, source.contains(where: { $0.id == focusedPhoto.id }) {
-            let remainingPhotos = source.filter { $0.id != focusedPhoto.id }
-            return [focusedPhoto] + Array(remainingPhotos.prefix(DesignConstants.Map.maxAnnotationCount - 1))
-        }
-
-        return Array(source.prefix(DesignConstants.Map.maxAnnotationCount))
     }
 
     func refreshAuthorizationStatus() async {
@@ -103,13 +100,20 @@ final class PhotoMapViewModel: ObservableObject {
         isLoading = true
         errorMessage = nil
 
-        let fetchedPhotos = await service.fetchLocationPhotos()
+        let fetchedPhotos = await PerformanceLogger.measure("PhotoLibraryService.fetchLocationPhotos") {
+            await service.fetchLocationPhotos(limit: DesignConstants.Performance.photoFetchLimit)
+        }
         photos = fetchedPhotos
+        isPhotoFetchLimited = fetchedPhotos.count >= DesignConstants.Performance.photoFetchLimit
         updateVisiblePhotos()
         updateInitialCameraIfNeeded()
 
         if fetchedPhotos.isEmpty {
             errorMessage = "位置情報付きの写真が見つかりませんでした。"
+        }
+
+        if isPhotoFetchLimited {
+            PerformanceLogger.log("photo fetch reached limit=\(DesignConstants.Performance.photoFetchLimit); additional location photos may exist")
         }
 
         isLoading = false
@@ -127,9 +131,12 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     func updateVisibleMapRect(_ mapRect: MKMapRect, region: MKCoordinateRegion) {
+        guard shouldApplyCameraUpdate(region) else { return }
+
         visibleMapRect = mapRect
         visibleRegion = region
         visibleCenter = region.center
+        lastCameraUpdateRegion = region
         updateVisiblePhotos()
 
         if let focusedPhoto, !LocationUtils.mapRect(mapRect, contains: focusedPhoto.coordinate) {
@@ -157,6 +164,7 @@ final class PhotoMapViewModel: ObservableObject {
         visibleRegion = region
         visibleMapRect = LocationUtils.mapRectFromRegion(region)
         visibleCenter = region.center
+        lastCameraUpdateRegion = region
         updateVisiblePhotos()
 
         visiblePhotos.removeAll { $0.id == photo.id }
@@ -182,6 +190,7 @@ final class PhotoMapViewModel: ObservableObject {
             visibleRegion = region
             visibleMapRect = LocationUtils.mapRectFromRegion(region)
             visibleCenter = region.center
+            lastCameraUpdateRegion = region
             updateVisiblePhotos()
         } catch {
             locationErrorMessage = error.localizedDescription
@@ -201,6 +210,10 @@ final class PhotoMapViewModel: ObservableObject {
     #if DEBUG
     func simulateLocationDeniedForPreview() {
         locationErrorMessage = LocationService.LocationError.denied.localizedDescription
+    }
+
+    func simulateCurrentLocationLoadingForPreview() {
+        isRequestingCurrentLocation = true
     }
     #endif
 
@@ -231,13 +244,24 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     private func updateVisiblePhotos() {
-        visiblePhotos = LocationUtils.visiblePhotos(
-            from: photos,
-            in: visibleMapRect,
-            fallbackRegion: visibleRegion,
-            center: visibleCenter,
-            limit: DesignConstants.Tray.maxVisiblePhotos
-        )
+        let updatedVisiblePhotos = PerformanceLogger.measure("visiblePhotos update candidates=\(photos.count)") {
+            LocationUtils.visiblePhotos(
+                from: photos,
+                in: visibleMapRect,
+                fallbackRegion: visibleRegion,
+                center: visibleCenter,
+                limit: DesignConstants.Tray.maxVisiblePhotos
+            )
+        }
+        let visibleIDs = updatedVisiblePhotos.map(\.id)
+
+        if visibleIDs != lastVisiblePhotoIDs {
+            visiblePhotos = updatedVisiblePhotos
+            lastVisiblePhotoIDs = visibleIDs
+            PerformanceLogger.log("visiblePhotos count=\(updatedVisiblePhotos.count)")
+        }
+
+        updateAnnotationPhotos(visiblePhotos: updatedVisiblePhotos)
     }
 
     private func updateInitialCameraIfNeeded() {
@@ -247,6 +271,42 @@ final class PhotoMapViewModel: ObservableObject {
 
         cameraPosition = .region(region)
         visibleRegion = region
+        visibleCenter = region.center
+        lastCameraUpdateRegion = region
         updateVisiblePhotos()
+    }
+
+    private func updateAnnotationPhotos(visiblePhotos: [PhotoAssetItem]) {
+        let source = visibleRegion == nil ? photos : visiblePhotos
+        let updatedAnnotationPhotos: [PhotoAssetItem]
+
+        if let focusedPhoto, source.contains(where: { $0.id == focusedPhoto.id }) {
+            let remainingPhotos = source.filter { $0.id != focusedPhoto.id }
+            updatedAnnotationPhotos = [focusedPhoto] + Array(remainingPhotos.prefix(DesignConstants.Map.maxAnnotations - 1))
+        } else {
+            updatedAnnotationPhotos = Array(source.prefix(DesignConstants.Map.maxAnnotations))
+        }
+
+        let annotationIDs = updatedAnnotationPhotos.map(\.id)
+        guard annotationIDs != lastAnnotationPhotoIDs else { return }
+
+        annotationPhotos = updatedAnnotationPhotos
+        lastAnnotationPhotoIDs = annotationIDs
+        PerformanceLogger.log("annotationPhotos count=\(updatedAnnotationPhotos.count)")
+    }
+
+    private func shouldApplyCameraUpdate(_ region: MKCoordinateRegion) -> Bool {
+        guard let lastCameraUpdateRegion else { return true }
+
+        let centerDelta = abs(region.center.latitude - lastCameraUpdateRegion.center.latitude)
+            + abs(region.center.longitude - lastCameraUpdateRegion.center.longitude)
+        let latitudeSpanDeltaRatio = abs(region.span.latitudeDelta - lastCameraUpdateRegion.span.latitudeDelta)
+            / max(lastCameraUpdateRegion.span.latitudeDelta, 0.000001)
+        let longitudeSpanDeltaRatio = abs(region.span.longitudeDelta - lastCameraUpdateRegion.span.longitudeDelta)
+            / max(lastCameraUpdateRegion.span.longitudeDelta, 0.000001)
+
+        return centerDelta > DesignConstants.Performance.mapUpdateCenterTolerance
+            || latitudeSpanDeltaRatio > DesignConstants.Performance.mapUpdateSpanToleranceRatio
+            || longitudeSpanDeltaRatio > DesignConstants.Performance.mapUpdateSpanToleranceRatio
     }
 }

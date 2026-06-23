@@ -10,7 +10,7 @@ struct PhotoLibraryService {
         await PHPhotoLibrary.requestAuthorization(for: .readWrite)
     }
 
-    func fetchLocationPhotos(limit: Int = 1_000) async -> [PhotoAssetItem] {
+    func fetchLocationPhotos(limit: Int = DesignConstants.Performance.photoFetchLimit) async -> [PhotoAssetItem] {
         await Task.detached(priority: .userInitiated) {
             let options = PHFetchOptions()
             options.sortDescriptors = [

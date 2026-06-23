@@ -18,6 +18,11 @@ enum MockPhotoDataFactory {
         span: MKCoordinateSpan(latitudeDelta: 0.6, longitudeDelta: 0.6)
     )
 
+    static let clusterStressRegion = MKCoordinateRegion(
+        center: CLLocationCoordinate2D(latitude: 34.6937, longitude: 135.5023),
+        span: MKCoordinateSpan(latitudeDelta: 0.18, longitudeDelta: 0.18)
+    )
+
     static var normal: [PhotoAssetItem] {
         makeItems(points: [
             ("Osaka Castle", 34.6873, 135.5262),

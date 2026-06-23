@@ -10,13 +10,23 @@ struct MapScreen: View {
         NavigationStack {
             ZStack(alignment: .bottom) {
                 Map(position: $viewModel.cameraPosition) {
-                    ForEach(viewModel.annotationPhotos) { photo in
-                        Annotation("", coordinate: photo.coordinate) {
-                            MapPhotoAnnotationView(
-                                photo: photo,
-                                isFocused: viewModel.focusedPhoto?.id == photo.id
-                            ) {
-                                detailPhoto = photo
+                    ForEach(viewModel.annotationItems) { item in
+                        Annotation("", coordinate: item.coordinate) {
+                            switch item {
+                            case let .photo(photo):
+                                MapPhotoAnnotationView(
+                                    photo: photo,
+                                    isFocused: viewModel.focusedPhoto?.id == photo.id
+                                ) {
+                                    detailPhoto = photo
+                                }
+                            case let .cluster(cluster):
+                                MapPhotoClusterView(
+                                    cluster: cluster,
+                                    isFocused: cluster.contains(photoID: viewModel.focusedPhoto?.id)
+                                ) {
+                                    viewModel.focusOnCluster(cluster)
+                                }
                             }
                         }
                     }
@@ -158,7 +168,17 @@ struct MapScreen_Previews: PreviewProvider {
                     )
                 )
                 .previewDevice("iPhone 15")
-                .previewDisplayName("写真大量")
+                .previewDisplayName("クラスタ通常")
+
+            MapScreen()
+                .environmentObject(
+                    MockPhotoDataFactory.viewModel(
+                        photos: MockPhotoDataFactory.annotationStress,
+                        visibleRegion: MockPhotoDataFactory.clusterStressRegion
+                    )
+                )
+                .previewDevice("iPhone 15")
+                .previewDisplayName("クラスタ大量")
 
             MapScreen()
                 .environmentObject(

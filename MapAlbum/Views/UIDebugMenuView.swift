@@ -17,6 +17,16 @@ struct UIDebugMenuView: View {
                             .environmentObject(MockPhotoDataFactory.viewModel())
                     }
 
+                    NavigationLink("MapScreen クラスタ通常") {
+                        MapScreen()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.many,
+                                    visibleRegion: MockPhotoDataFactory.kansaiRegion
+                                )
+                            )
+                    }
+
                     NavigationLink("MapScreen 写真0枚") {
                         MapScreen()
                             .environmentObject(
@@ -42,9 +52,29 @@ struct UIDebugMenuView: View {
                             .environmentObject(
                                 MockPhotoDataFactory.viewModel(
                                     photos: MockPhotoDataFactory.annotationStress,
+                                    visibleRegion: MockPhotoDataFactory.clusterStressRegion
+                                )
+                            )
+                    }
+
+                    NavigationLink("MapScreen クラスタ大量") {
+                        MapScreen()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.annotationStress,
+                                    visibleRegion: MockPhotoDataFactory.clusterStressRegion
+                                )
+                            )
+                    }
+
+                    NavigationLink("MapScreen クラスタズーム確認") {
+                        MapScreen()
+                            .environmentObject(
+                                MockPhotoDataFactory.viewModel(
+                                    photos: MockPhotoDataFactory.annotationStress,
                                     visibleRegion: MKCoordinateRegion(
-                                        center: CLLocationCoordinate2D(latitude: 34.6937, longitude: 135.5023),
-                                        span: MKCoordinateSpan(latitudeDelta: 0.18, longitudeDelta: 0.18)
+                                        center: MockPhotoDataFactory.clusterStressRegion.center,
+                                        span: MKCoordinateSpan(latitudeDelta: 1.0, longitudeDelta: 1.0)
                                     )
                                 )
                             )

@@ -17,7 +17,7 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var authorizationStatus: PHAuthorizationStatus = .notDetermined
     @Published private(set) var photos: [PhotoAssetItem] = []
     @Published private(set) var visiblePhotos: [PhotoAssetItem] = []
-    @Published private(set) var annotationPhotos: [PhotoAssetItem] = []
+    @Published private(set) var annotationItems: [MapAnnotationItem] = []
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
     @Published var cameraPosition: MapCameraPosition = .automatic
@@ -29,24 +29,28 @@ final class PhotoMapViewModel: ObservableObject {
 
     private let service: PhotoLibraryService
     private let locationService: LocationService
+    private let clusterService: PhotoClusterService
     private var visibleRegion: MKCoordinateRegion?
     private var visibleMapRect: MKMapRect?
     private var visibleCenter: CLLocationCoordinate2D?
     private var lastVisiblePhotoIDs: [String] = []
-    private var lastAnnotationPhotoIDs: [String] = []
+    private var lastAnnotationItemIDs: [String] = []
     private var lastCameraUpdateRegion: MKCoordinateRegion?
 
     init(
         service: PhotoLibraryService = PhotoLibraryService(),
-        locationService: LocationService? = nil
+        locationService: LocationService? = nil,
+        clusterService: PhotoClusterService = PhotoClusterService()
     ) {
         self.service = service
         self.locationService = locationService ?? LocationService()
+        self.clusterService = clusterService
     }
 
     init(
         service: PhotoLibraryService = PhotoLibraryService(),
         locationService: LocationService? = nil,
+        clusterService: PhotoClusterService = PhotoClusterService(),
         previewPhotos: [PhotoAssetItem],
         visibleRegion: MKCoordinateRegion?,
         errorMessage: String? = nil,
@@ -54,6 +58,7 @@ final class PhotoMapViewModel: ObservableObject {
     ) {
         self.service = service
         self.locationService = locationService ?? LocationService()
+        self.clusterService = clusterService
         self.authorizationState = .authorized
         self.authorizationStatus = .authorized
         self.photos = previewPhotos
@@ -171,6 +176,19 @@ final class PhotoMapViewModel: ObservableObject {
         visiblePhotos.insert(photo, at: 0)
     }
 
+    func focusOnCluster(_ cluster: PhotoCluster) {
+        focusedPhoto = nil
+        selectedPhoto = nil
+
+        let region = paddedFocusRegion(for: cluster.boundingRegion)
+        cameraPosition = .region(region)
+        visibleRegion = region
+        visibleMapRect = LocationUtils.mapRectFromRegion(region)
+        visibleCenter = region.center
+        lastCameraUpdateRegion = region
+        updateVisiblePhotos()
+    }
+
     func focusOnCurrentLocation() async {
         guard !isRequestingCurrentLocation else { return }
 
@@ -244,15 +262,16 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     private func updateVisiblePhotos() {
-        let updatedVisiblePhotos = PerformanceLogger.measure("visiblePhotos update candidates=\(photos.count)") {
+        let annotationCandidatePhotos = PerformanceLogger.measure("annotation candidates update photos=\(photos.count)") {
             LocationUtils.visiblePhotos(
                 from: photos,
                 in: visibleMapRect,
                 fallbackRegion: visibleRegion,
                 center: visibleCenter,
-                limit: DesignConstants.Tray.maxVisiblePhotos
+                limit: DesignConstants.Map.Cluster.maxInputPhotos
             )
         }
+        let updatedVisiblePhotos = Array(annotationCandidatePhotos.prefix(DesignConstants.Tray.maxVisiblePhotos))
         let visibleIDs = updatedVisiblePhotos.map(\.id)
 
         if visibleIDs != lastVisiblePhotoIDs {
@@ -261,7 +280,7 @@ final class PhotoMapViewModel: ObservableObject {
             PerformanceLogger.log("visiblePhotos count=\(updatedVisiblePhotos.count)")
         }
 
-        updateAnnotationPhotos(visiblePhotos: updatedVisiblePhotos)
+        updateAnnotationItems(candidatePhotos: annotationCandidatePhotos)
     }
 
     private func updateInitialCameraIfNeeded() {
@@ -276,23 +295,35 @@ final class PhotoMapViewModel: ObservableObject {
         updateVisiblePhotos()
     }
 
-    private func updateAnnotationPhotos(visiblePhotos: [PhotoAssetItem]) {
-        let source = visibleRegion == nil ? photos : visiblePhotos
-        let updatedAnnotationPhotos: [PhotoAssetItem]
+    private func updateAnnotationItems(candidatePhotos: [PhotoAssetItem]) {
+        let updatedAnnotationItems = clusterService.makeAnnotationItems(
+            from: candidatePhotos,
+            region: visibleRegion,
+            focusedPhotoID: focusedPhoto?.id
+        )
 
-        if let focusedPhoto, source.contains(where: { $0.id == focusedPhoto.id }) {
-            let remainingPhotos = source.filter { $0.id != focusedPhoto.id }
-            updatedAnnotationPhotos = [focusedPhoto] + Array(remainingPhotos.prefix(DesignConstants.Map.maxAnnotations - 1))
-        } else {
-            updatedAnnotationPhotos = Array(source.prefix(DesignConstants.Map.maxAnnotations))
-        }
+        let annotationIDs = updatedAnnotationItems.map(\.updateSignature)
+        guard annotationIDs != lastAnnotationItemIDs else { return }
 
-        let annotationIDs = updatedAnnotationPhotos.map(\.id)
-        guard annotationIDs != lastAnnotationPhotoIDs else { return }
+        annotationItems = updatedAnnotationItems
+        lastAnnotationItemIDs = annotationIDs
+        PerformanceLogger.log("annotationItems count=\(updatedAnnotationItems.count)")
+    }
 
-        annotationPhotos = updatedAnnotationPhotos
-        lastAnnotationPhotoIDs = annotationIDs
-        PerformanceLogger.log("annotationPhotos count=\(updatedAnnotationPhotos.count)")
+    private func paddedFocusRegion(for region: MKCoordinateRegion) -> MKCoordinateRegion {
+        MKCoordinateRegion(
+            center: region.center,
+            span: MKCoordinateSpan(
+                latitudeDelta: max(
+                    region.span.latitudeDelta,
+                    DesignConstants.Map.Cluster.minZoomLatitudeDelta
+                ),
+                longitudeDelta: max(
+                    region.span.longitudeDelta,
+                    DesignConstants.Map.Cluster.minZoomLongitudeDelta
+                )
+            )
+        )
     }
 
     private func shouldApplyCameraUpdate(_ region: MKCoordinateRegion) -> Bool {

@@ -38,24 +38,22 @@ enum DesignConstants {
             static let badgeHorizontalPadding: CGFloat = 5
             static let badgeStrokeWidth: CGFloat = 2
             static let badgeOffset: CGFloat = 7
+            static let badgeBackgroundColor = Color(red: 0.23, green: 0.55, blue: 0.58)
         }
     }
 
     enum LocationButton {
-        static let size: CGFloat = 46
-        static let iconSize: CGFloat = 18
+        static let size: CGFloat = 58
+        static let iconSize: CGFloat = 25
         static let trailingPadding: CGFloat = 16
         static let bottomOffsetAboveTray: CGFloat = 16
-        static let labelSpacing: CGFloat = 8
-        static let labelHorizontalPadding: CGFloat = 10
-        static let labelVerticalPadding: CGFloat = 7
-        static let labelCornerRadius: CGFloat = 14
-        static let borderOpacity: CGFloat = 0.22
-        static let borderWidth: CGFloat = 1
-        static let shadowRadius: CGFloat = 8
-        static let shadowYOffset: CGFloat = 3
-        static let progressScale: CGFloat = 0.82
-        static let showsLabel = true
+        static let backgroundOpacity: CGFloat = 0.96
+        static let innerAccentOpacity: CGFloat = 0.12
+        static let borderOpacity: CGFloat = 0.55
+        static let borderWidth: CGFloat = 2
+        static let shadowRadius: CGFloat = 12
+        static let shadowYOffset: CGFloat = 5
+        static let progressScale: CGFloat = 0.9
     }
 
     enum Tray {
@@ -67,6 +65,30 @@ enum DesignConstants {
         static let height: CGFloat = 104
         static let emptyVerticalPadding: CGFloat = 24
         static let maxVisiblePhotos = 30
+    }
+
+    enum PhotoList {
+        static let thumbnailSize: CGFloat = 96
+        static let gridSpacing: CGFloat = 12
+        static let horizontalPadding: CGFloat = 16
+        static let verticalPadding: CGFloat = 16
+        static let quickScrollThreshold = 30
+        static let scrubberWidth: CGFloat = 18
+        static let scrubberTrackWidth: CGFloat = 5
+        static let scrubberThumbHeight: CGFloat = 44
+        static let scrubberVerticalPadding: CGFloat = 26
+        static let scrubberTrailingPadding: CGFloat = 6
+        static let scrubberMinimumHeight: CGFloat = 160
+        static let scrubberShadowRadius: CGFloat = 6
+    }
+
+    enum Launch {
+        static let displayNanoseconds: UInt64 = 850_000_000
+        static let contentSpacing: CGFloat = 18
+        static let iconSize: CGFloat = 76
+        static let symbolSize: CGFloat = 34
+        static let iconCornerRadius: CGFloat = 20
+        static let iconBackgroundOpacity: CGFloat = 0.14
     }
 
     enum Performance {

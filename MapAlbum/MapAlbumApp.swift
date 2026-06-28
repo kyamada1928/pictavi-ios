@@ -7,11 +7,33 @@ struct MapAlbumApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            AppEntryView()
                 .environmentObject(viewModel)
                 .task {
                     await viewModel.refreshAuthorizationStatus()
                 }
+        }
+    }
+}
+
+private struct AppEntryView: View {
+    @State private var isShowingLaunchScreen = true
+
+    var body: some View {
+        ZStack {
+            RootView()
+
+            if isShowingLaunchScreen {
+                LaunchScreenView()
+                    .transition(.opacity)
+                    .zIndex(1)
+            }
+        }
+        .task {
+            try? await Task.sleep(nanoseconds: DesignConstants.Launch.displayNanoseconds)
+            withAnimation(.easeOut(duration: 0.24)) {
+                isShowingLaunchScreen = false
+            }
         }
     }
 }

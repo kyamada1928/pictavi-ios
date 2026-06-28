@@ -5,6 +5,21 @@ struct PhotoTrayView: View {
     let errorMessage: String?
     let focusedPhotoID: String?
     let onSelectPhotoLocation: (PhotoAssetItem) -> Void
+    let onShowPhotoDetail: (PhotoAssetItem) -> Void
+
+    init(
+        visiblePhotos: [PhotoAssetItem],
+        errorMessage: String?,
+        focusedPhotoID: String?,
+        onSelectPhotoLocation: @escaping (PhotoAssetItem) -> Void,
+        onShowPhotoDetail: @escaping (PhotoAssetItem) -> Void = { _ in }
+    ) {
+        self.visiblePhotos = visiblePhotos
+        self.errorMessage = errorMessage
+        self.focusedPhotoID = focusedPhotoID
+        self.onSelectPhotoLocation = onSelectPhotoLocation
+        self.onShowPhotoDetail = onShowPhotoDetail
+    }
 
     var body: some View {
         Group {
@@ -30,31 +45,33 @@ struct PhotoTrayView: View {
 
     private var trayContent: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("写真をタップすると撮影地点へ移動", systemImage: "scope")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, DesignConstants.Tray.horizontalPadding)
-
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: DesignConstants.Tray.itemSpacing) {
                     ForEach(visiblePhotos) { photo in
-                        Button {
-                            onSelectPhotoLocation(photo)
-                        } label: {
-                            PhotoThumbnailView(
-                                photo: photo,
-                                size: DesignConstants.Tray.thumbnailSize,
-                                cornerRadius: DesignConstants.Tray.thumbnailCornerRadius
-                            )
-                            .overlay {
-                                if focusedPhotoID == photo.id {
-                                    RoundedRectangle(cornerRadius: DesignConstants.Tray.thumbnailCornerRadius)
-                                        .stroke(.yellow, lineWidth: 3)
-                                }
+                        PhotoThumbnailView(
+                            photo: photo,
+                            size: DesignConstants.Tray.thumbnailSize,
+                            cornerRadius: DesignConstants.Tray.thumbnailCornerRadius
+                        )
+                        .overlay {
+                            if focusedPhotoID == photo.id {
+                                RoundedRectangle(cornerRadius: DesignConstants.Tray.thumbnailCornerRadius)
+                                    .stroke(.yellow, lineWidth: 3)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .contentShape(RoundedRectangle(cornerRadius: DesignConstants.Tray.thumbnailCornerRadius))
+                        .onTapGesture {
+                            onSelectPhotoLocation(photo)
+                        }
+                        .onLongPressGesture {
+                            onShowPhotoDetail(photo)
+                        }
+                        .accessibilityAddTraits(.isButton)
                         .accessibilityLabel("撮影地点へ移動")
+                        .accessibilityHint("長押しすると写真詳細を表示します")
+                        .accessibilityAction(named: "写真詳細を表示") {
+                            onShowPhotoDetail(photo)
+                        }
                     }
                 }
                 .padding(.horizontal, DesignConstants.Tray.horizontalPadding)

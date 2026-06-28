@@ -1,0 +1,68 @@
+# ROADMAP
+
+## MVP Goal
+
+Deliver an iOS app where users can open their photo library as a map:
+
+1. Grant photo access
+2. Load geotagged photos
+3. See photo thumbnails on a map
+4. Move the map and see the bottom tray update
+5. Tap a photo to view details
+
+## MVP Status
+
+Current status: MVP core is implemented.
+
+Implemented:
+
+- Photo access onboarding
+- PhotoKit geotagged photo loading
+- Fast mode with recent 1000 geotagged photos
+- Optional full library scan
+- Local metadata index
+- Map annotations
+- Annotation clustering
+- Bottom tray
+- Photo details
+- Photo list
+- Current location map movement
+- Mock preview and UI debug menu
+
+## Remaining MVP Hardening
+
+1. Real-device QA with large photo libraries
+2. Limited photo access UX verification
+3. Full scan cancellation and resume behavior review
+4. JSON index size/performance measurement
+5. Privacy wording review
+6. Basic unit tests for:
+   - `LocationUtils`
+   - `PhotoClusterService`
+   - `PhotoIndexStore`
+   - `PhotoLoadSettingsStore`
+
+## Post-MVP Improvement Candidates
+
+1. Incremental photo index updates
+2. SQLite or SwiftData based metadata index
+3. Year/month filtering
+4. Trip detection
+5. Map cluster tuning by screen density
+6. Cluster detail sheet
+7. Ad SDK integration behind `ScanAdView`
+8. More robust CI with build and test jobs
+9. App Store privacy and permission copy polish
+10. OpenClaw ChatOps expansion beyond PR-created notifications
+
+## Explicitly Out Of Scope For Current MVP
+
+- Login
+- Server sync
+- Cloud account
+- Social sharing
+- Subscription
+- AI travel diary generation
+- Android support
+- Automatic merge/approve via bots
+

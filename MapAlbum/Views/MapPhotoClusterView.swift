@@ -65,7 +65,7 @@ struct MapPhotoClusterView: View, Equatable {
                     minHeight: DesignConstants.Map.Cluster.badgeMinSize
                 )
                 .padding(.horizontal, DesignConstants.Map.Cluster.badgeHorizontalPadding)
-                .background(.red)
+                .background(DesignConstants.Map.Cluster.badgeBackgroundColor)
                 .clipShape(Capsule())
                 .overlay {
                     Capsule()

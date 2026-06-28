@@ -12,63 +12,44 @@ struct CurrentLocationButtonView: View {
             HStack {
                 Spacer()
 
-                HStack(spacing: DesignConstants.LocationButton.labelSpacing) {
-                    if DesignConstants.LocationButton.showsLabel {
-                        Text("現在地")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.primary)
-                            .padding(.horizontal, DesignConstants.LocationButton.labelHorizontalPadding)
-                            .padding(.vertical, DesignConstants.LocationButton.labelVerticalPadding)
-                            .background(.regularMaterial)
-                            .clipShape(Capsule())
-                            .overlay {
-                                Capsule()
-                                    .stroke(
-                                        .primary.opacity(DesignConstants.LocationButton.borderOpacity),
-                                        lineWidth: DesignConstants.LocationButton.borderWidth
-                                    )
-                            }
-                            .shadow(
-                                radius: DesignConstants.LocationButton.shadowRadius,
-                                y: DesignConstants.LocationButton.shadowYOffset
+                Button(action: action) {
+                    ZStack {
+                        Circle()
+                            .fill(Color(.systemBackground).opacity(DesignConstants.LocationButton.backgroundOpacity))
+
+                        Circle()
+                            .fill(Color.accentColor.opacity(DesignConstants.LocationButton.innerAccentOpacity))
+                            .padding(6)
+
+                        Circle()
+                            .stroke(
+                                Color.accentColor.opacity(DesignConstants.LocationButton.borderOpacity),
+                                lineWidth: DesignConstants.LocationButton.borderWidth
                             )
-                    }
 
-                    Button(action: action) {
-                        ZStack {
-                            Circle()
-                                .fill(.regularMaterial)
-
-                            Circle()
-                                .stroke(
-                                    .primary.opacity(DesignConstants.LocationButton.borderOpacity),
-                                    lineWidth: DesignConstants.LocationButton.borderWidth
-                                )
-
-                            if isLoading {
-                                ProgressView()
-                                    .controlSize(.small)
-                                    .scaleEffect(DesignConstants.LocationButton.progressScale)
-                            } else {
-                                Image(systemName: "location.fill")
-                                    .font(.system(size: DesignConstants.LocationButton.iconSize, weight: .semibold))
-                                    .foregroundStyle(.primary)
-                            }
+                        if isLoading {
+                            ProgressView()
+                                .controlSize(.small)
+                                .scaleEffect(DesignConstants.LocationButton.progressScale)
+                        } else {
+                            Image(systemName: "location.fill")
+                                .font(.system(size: DesignConstants.LocationButton.iconSize, weight: .bold))
+                                .foregroundStyle(Color.accentColor)
                         }
-                        .frame(
-                            width: DesignConstants.LocationButton.size,
-                            height: DesignConstants.LocationButton.size
-                        )
-                        .shadow(
-                            radius: DesignConstants.LocationButton.shadowRadius,
-                            y: DesignConstants.LocationButton.shadowYOffset
-                        )
                     }
-                    .buttonStyle(.plain)
-                    .disabled(isLoading)
-                    .accessibilityLabel("現在地へ移動")
-                    .accessibilityHint("現在地を取得して地図を移動します")
+                    .frame(
+                        width: DesignConstants.LocationButton.size,
+                        height: DesignConstants.LocationButton.size
+                    )
+                    .shadow(
+                        radius: DesignConstants.LocationButton.shadowRadius,
+                        y: DesignConstants.LocationButton.shadowYOffset
+                    )
                 }
+                .buttonStyle(.plain)
+                .disabled(isLoading)
+                .accessibilityLabel("現在地へ移動")
+                .accessibilityHint("現在地を取得して地図を移動します")
                 .padding(.trailing, DesignConstants.LocationButton.trailingPadding)
                 .padding(.bottom, bottomPadding)
             }

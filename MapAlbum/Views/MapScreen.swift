@@ -4,6 +4,7 @@ import SwiftUI
 struct MapScreen: View {
     @EnvironmentObject private var viewModel: PhotoMapViewModel
     @State private var detailPhoto: PhotoAssetItem?
+    @State private var trayDetailPhoto: PhotoAssetItem?
     @State private var isShowingLocationError = false
 
     var body: some View {
@@ -48,10 +49,14 @@ struct MapScreen: View {
                     PhotoTrayView(
                         visiblePhotos: viewModel.visiblePhotos,
                         errorMessage: viewModel.errorMessage,
-                        focusedPhotoID: viewModel.focusedPhoto?.id
-                    ) { photo in
-                        viewModel.focusOnPhotoLocation(photo)
-                    }
+                        focusedPhotoID: viewModel.focusedPhoto?.id,
+                        onSelectPhotoLocation: { photo in
+                            viewModel.focusOnPhotoLocation(photo)
+                        },
+                        onShowPhotoDetail: { photo in
+                            trayDetailPhoto = photo
+                        }
+                    )
                 }
                 .background(.regularMaterial)
 
@@ -66,6 +71,13 @@ struct MapScreen: View {
             }
             .navigationDestination(item: $detailPhoto) { photo in
                 PhotoDetailView(photo: photo)
+            }
+            .sheet(item: $trayDetailPhoto) { photo in
+                NavigationStack {
+                    PhotoDetailView(photo: photo)
+                }
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
             }
             .overlay {
                 if viewModel.isLoading {

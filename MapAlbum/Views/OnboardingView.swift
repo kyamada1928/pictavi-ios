@@ -9,7 +9,7 @@ struct OnboardingView: View {
             Spacer()
 
             VStack(spacing: 12) {
-                Text("MapAlbum")
+                Text("MemoryMap")
                     .font(.largeTitle.bold())
 
                 Text("地図で開く、あなたの写真フォルダ。")

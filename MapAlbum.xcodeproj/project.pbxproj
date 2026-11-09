@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		201B2A022C27A00100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 201B2A012C27A00100000001 /* PrivacyInfo.xcprivacy */; };
+		201B2A302C27A00100000001 /* TestDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A202C27A00100000001 /* TestDoubles.swift */; };
+		201B2A312C27A00100000001 /* PhotoMapViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */; };
+		201B2A322C27A00100000001 /* PhotoIndexStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */; };
+		201B2A332C27A00100000001 /* PhotoIndexReconcilerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */; };
 		101B2AA02C27A00100000001 /* MapAlbumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A902C27A00100000001 /* MapAlbumApp.swift */; };
 		101B2AA12C27A00100000001 /* PhotoAssetItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A912C27A00100000001 /* PhotoAssetItem.swift */; };
 		101B2AA22C27A00100000001 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A922C27A00100000001 /* PhotoLibraryService.swift */; };
@@ -42,7 +47,23 @@
 		101B2AC02C27A00100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 101B2AC12C27A00100000001 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		201B2A602C27A00100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 101B2A782C27A00100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 101B2A7F2C27A00100000001;
+			remoteInfo = MapAlbum;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		201B2A012C27A00100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		201B2A102C27A00100000001 /* MapAlbumTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MapAlbumTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		201B2A202C27A00100000001 /* TestDoubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestDoubles.swift; sourceTree = "<group>"; };
+		201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMapViewModelTests.swift; sourceTree = "<group>"; };
+		201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIndexStoreTests.swift; sourceTree = "<group>"; };
+		201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIndexReconcilerTests.swift; sourceTree = "<group>"; };
 		101B2A802C27A00100000001 /* MapAlbum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapAlbum.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		101B2A902C27A00100000001 /* MapAlbumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapAlbumApp.swift; sourceTree = "<group>"; };
 		101B2A912C27A00100000001 /* PhotoAssetItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAssetItem.swift; sourceTree = "<group>"; };
@@ -88,6 +109,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		201B2A412C27A00100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -95,6 +123,7 @@
 			isa = PBXGroup;
 			children = (
 				101B2A892C27A00100000001 /* MapAlbum */,
+				201B2A112C27A00100000001 /* MapAlbumTests */,
 				101B2A812C27A00100000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -103,6 +132,7 @@
 			isa = PBXGroup;
 			children = (
 				101B2A802C27A00100000001 /* MapAlbum.app */,
+				201B2A102C27A00100000001 /* MapAlbumTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -118,6 +148,7 @@
 				101B2A8E2C27A00100000001 /* Utilities */,
 				101B2AC12C27A00100000001 /* Assets.xcassets */,
 				101B2A992C27A00100000001 /* Info.plist */,
+				201B2A012C27A00100000001 /* PrivacyInfo.xcprivacy */,
 			);
 			path = MapAlbum;
 			sourceTree = "<group>";
@@ -188,6 +219,17 @@
 			path = Utilities;
 			sourceTree = "<group>";
 		};
+		201B2A112C27A00100000001 /* MapAlbumTests */ = {
+			isa = PBXGroup;
+			children = (
+				201B2A202C27A00100000001 /* TestDoubles.swift */,
+				201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */,
+				201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */,
+				201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */,
+			);
+			path = MapAlbumTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -208,6 +250,24 @@
 			productReference = 101B2A802C27A00100000001 /* MapAlbum.app */;
 			productType = "com.apple.product-type.application";
 		};
+		201B2A502C27A00100000001 /* MapAlbumTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 201B2A512C27A00100000001 /* Build configuration list for PBXNativeTarget "MapAlbumTests" */;
+			buildPhases = (
+				201B2A402C27A00100000001 /* Sources */,
+				201B2A412C27A00100000001 /* Frameworks */,
+				201B2A422C27A00100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				201B2A612C27A00100000001 /* PBXTargetDependency */,
+			);
+			name = MapAlbumTests;
+			productName = MapAlbumTests;
+			productReference = 201B2A102C27A00100000001 /* MapAlbumTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -220,6 +280,10 @@
 				TargetAttributes = {
 					101B2A7F2C27A00100000001 = {
 						CreatedOnToolsVersion = 16.0;
+					};
+					201B2A502C27A00100000001 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 101B2A7F2C27A00100000001;
 					};
 				};
 			};
@@ -237,6 +301,7 @@
 			projectRoot = "";
 			targets = (
 				101B2A7F2C27A00100000001 /* MapAlbum */,
+				201B2A502C27A00100000001 /* MapAlbumTests */,
 			);
 		};
 /* End PBXProject section */
@@ -247,6 +312,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				101B2AC02C27A00100000001 /* Assets.xcassets in Resources */,
+				201B2A022C27A00100000001 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		201B2A422C27A00100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -292,7 +365,26 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		201B2A402C27A00100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				201B2A302C27A00100000001 /* TestDoubles.swift in Sources */,
+				201B2A312C27A00100000001 /* PhotoMapViewModelTests.swift in Sources */,
+				201B2A322C27A00100000001 /* PhotoIndexStoreTests.swift in Sources */,
+				201B2A332C27A00100000001 /* PhotoIndexReconcilerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		201B2A612C27A00100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 101B2A7F2C27A00100000001 /* MapAlbum */;
+			targetProxy = 201B2A602C27A00100000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		101B2A842C27A00100000001 /* Debug */ = {
@@ -300,7 +392,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 557T5YD66D;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MapAlbum/Info.plist;
@@ -311,7 +403,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -325,7 +417,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 557T5YD66D;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MapAlbum/Info.plist;
@@ -336,7 +428,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -461,6 +553,44 @@
 			};
 			name = Release;
 		};
+		201B2A522C27A00100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 557T5YD66D;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrailTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MapAlbum.app/MapAlbum";
+			};
+			name = Debug;
+		};
+		201B2A532C27A00100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 557T5YD66D;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrailTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MapAlbum.app/MapAlbum";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -478,6 +608,15 @@
 			buildConfigurations = (
 				101B2A842C27A00100000001 /* Debug */,
 				101B2A852C27A00100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		201B2A512C27A00100000001 /* Build configuration list for PBXNativeTarget "MapAlbumTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				201B2A522C27A00100000001 /* Debug */,
+				201B2A532C27A00100000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -123,3 +123,8 @@ enum DesignConstants {
         static let statusLimitedMessageExtraHeight: CGFloat = 18
     }
 }
+
+enum AppLinks {
+    // Force unwrap is safe: the literal is a valid URL.
+    static let privacyPolicy = URL(string: "https://kyamada1928.github.io/pictrail-legal/privacy.html")!
+}

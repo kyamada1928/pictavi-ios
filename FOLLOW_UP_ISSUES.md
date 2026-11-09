@@ -75,7 +75,7 @@ Move items into GitHub Issues when they are ready for planning.
 
 ### FUP-20260712-001 - Resubmit After App Review Rejection
 
-- Status: In Progress
+- Status: Done (`1.0 (2)` approved and released; see FUP-20261110-001 for the re-release track)
 - Source: TestFlight go-live WBS update
 - Description: Internal TestFlight go-live, basic QA, local index restart QA, privacy wording fixes, App Privacy, Privacy Policy URL, Support URL, App Store listing metadata, screenshots, age rating, and App Store Review submission are complete. PicTrail v1.0 (1) was rejected under Guideline 5.1.1(iv) because the custom photo permission pre-prompt button used direct permission wording. The local fix changes the button to `続ける` and prepares Build `1.0 (2)`.
 - Suggested next step: Upload/select Build `1.0 (2)` in App Store Connect and resubmit. Then check App Store Connect status, Apple emails, Resolution Center, TestFlight feedback, and crash reports. If approved, confirm release method and run final public-release check.
@@ -97,3 +97,56 @@ Move items into GitHub Issues when they are ready for planning.
   - `DECISIONS.md`
   - `PROJECT_STATE.md`
 - Needs human decision: Yes
+
+### FUP-20261110-001 - Re-Release 1.0.1 (3)
+
+- Status: In Progress
+- Source: 2026-11-10 republication audit and 1.0.1 fixes
+- Description: `1.0.1 (3)` fixes F01–F09. Unit tests pass and the Archive is built. Real-device QA, privacy policy update, App Store review, and the human Go/No-Go are pending.
+- Suggested next step: Run `NEXT_TASK_PROPOSAL.md` Candidate 1.
+- Related files:
+  - `docs/GO_LIVE_WBS.md`
+  - `DECISIONS.md`
+- Needs human decision: Yes
+
+### FUP-20261110-002 - Reflect Photos Library Changes While Running (v1.1)
+
+- Status: Open
+- Source: Audit F03 / quality check
+- Description: Under full access, photos added, deleted, or GPS-edited in the Photos app while PicTrail stays running are reflected only on the next load or relaunch. Deleted photos may show a placeholder thumbnail and the detail screen may keep loading.
+- Suggested next step: Register a `PHPhotoLibraryChangeObserver` with debounced reload (skip while a full scan runs).
+- Related files:
+  - `MapAlbum/ViewModels/PhotoMapViewModel.swift`
+- Needs human decision: No
+
+### FUP-20261110-003 - Detail Image Failure State (v1.1)
+
+- Status: Open
+- Source: Audit F10
+- Description: `PhotoDetailView` keeps showing a spinner when PhotoKit returns no image (e.g. iCloud-only photo while offline).
+- Suggested next step: Track loading/failed states and offer retry.
+- Related files:
+  - `MapAlbum/Views/PhotoDetailView.swift`
+- Needs human decision: No
+
+### FUP-20261110-004 - Large Library Performance Measurement (v1.1)
+
+- Status: Open
+- Source: Audit F11 / GL-023
+- Description: Visible-photo filtering sorts all candidates on the main actor on every map move, and the full index is held in memory several times during load. Not measured on devices.
+- Suggested next step: Measure on 10k / 100k photo libraries in Release, then decide on background filtering or top-K selection.
+- Related files:
+  - `MapAlbum/Utilities/LocationUtils.swift`
+  - `MapAlbum/ViewModels/PhotoMapViewModel.swift`
+- Needs human decision: Yes (acceptable thresholds)
+
+### FUP-20261110-005 - Privacy Wording And Policy Access Before Permission (v1.1)
+
+- Status: Open
+- Source: Audit F13 / F04
+- Description: `Info.plist` and onboarding say current location is used only on device; MapKit loads map data from Apple for the visible area. The privacy policy link is only in the Settings tab, which is reachable after photo access is granted.
+- Suggested next step: Distinguish "not sent to the developer's server" from Apple map services, and consider a policy link on the onboarding screen.
+- Related files:
+  - `MapAlbum/Info.plist`
+  - `MapAlbum/Views/OnboardingView.swift`
+- Needs human decision: Yes (wording)

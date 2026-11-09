@@ -1,35 +1,24 @@
 # PicTrail Go-Live WBS
 
-Last updated: 2026-07-20
+Last updated: 2026-11-10
 
-このドキュメントは、PicTrail v1.0 の内部TestFlight go-live完了状態、App Store Reviewリジェクト対応状態、再提出前の残タスクをAI/人間が素早く把握するための圧縮版WBSです。
+このドキュメントは、PicTrail v1.0 の公開までの経緯と、配信一時停止後の再公開（v1.0.1）トラック、v1.1候補をAI/人間が素早く把握するための圧縮版WBSです。
 
 ## Current Status
 
 - App name: `PicTrail`
 - Bundle Identifier: `com.kokiyamada.PicTrail`
 - SKU: `PICTRAIL-IOS-001`
-- Version / Build: `1.0 (2)` ローカル対応済み。App Store Connect再提出は未実施
 - Xcode project / target / scheme / folder: `MapAlbum` のまま維持
-- App Store Connect app record: 作成済み
-- Build upload / TestFlight processing / Export Compliance: 完了
-- Internal Testing group / 内部テスター1名 / TestFlight招待: 完了
-- What to Test: App Store Connect / TestFlight に入力済み
-- iPhone実機インストール / 基本QA / ローカルインデックスQA: 完了
-- Privacy Policy URL: `https://kyamada1928.github.io/pictrail-legal/privacy.html`
-- Support URL: `https://kyamada1928.github.io/pictrail-legal/support.html`
-- App Privacy回答: 完了
-- App Privacy表示: データの収集なし
-- 年齢レーティング回答 / App Store掲載情報入力 / スクリーンショット登録: 完了
-- App Store Review審査提出: `1.0 (1)` で完了後、Guideline 5.1.1(iv) の指摘あり
-- App Reviewリジェクト対応: 写真権限リクエスト前ボタンを中立文言 `続ける` へ修正済み
-- 内部TestFlight go-live: DONE
-- 内部TestFlight Go/No-Go: GO
-- App Store本番公開Go/No-Go: WAITING
-- 現在フェーズ: App Reviewリジェクト対応済み / Build `1.0 (2)` 再提出準備
-- 重大クラッシュ: 現時点で確認なし
-- 新規実装タスク: 現時点では不要。今回の対応は権限前カスタム画面の文言修正とBuild number更新のみ
-- 審査再提出: 必要。人間がApp Store ConnectでBuild `1.0 (2)` をアップロード/選択し、再提出する
+- `1.0 (1)`: App Store Review で Guideline 5.1.1(iv) リジェクト
+- `1.0 (2)`: Apple審査通過済み、App Store公開済み
+- その後、ユーザー（開発者）操作により配信一時停止中
+- 配信停止の理由・日付の詳細: 未確認（リポジトリに記録なし）
+- `1.0 (2)` のソース: `release/1.0.1` ブランチのコミット `a59fcf0`、タグ `v1.0-build2` で固定（2026-11-10）。配布バイナリとの完全一致はmtime推定のみで未証明
+- 再公開前監査（2026-11-10）: CRITICAL 0 / HIGH 4（F01〜F04）/ MEDIUM 8 / LOW 2。現行 `1.0 (2)` のままの配信再開は No-Go
+- 現在フェーズ: `1.0.1 (3)` 修正実装済み・自動テスト成功・Archive作成済み。**実機QA待ち**
+- 再公開Go/No-Go: WAITING（実機QA・ポリシー更新・再審査の結果待ち）
+- App Store Connect操作: このリポジトリ作業では実施しない（人間が実施）
 
 ## Immutable Constraints
 
@@ -104,28 +93,66 @@ Last updated: 2026-07-20
 | PROD-004 | 年齢レーティング回答 | App Store Connectで回答済み |
 | PROD-005 | 審査提出 | App Store Reviewへ提出済み |
 | REV-001 | 写真権限前ボタン文言修正 | Guideline 5.1.1(iv) 指摘に対応し、権限リクエスト前ボタンを `写真へのアクセスを許可する` から `続ける` へ修正済み |
+| PROD-006 | 審査結果対応 | `1.0 (2)` がApple審査通過 |
+| PROD-001 | App Store本番公開 | `1.0 (2)` をApp Store公開（公開日の記録は未確認） |
+| REPUB-001 | 公開済みソースの基準点固定 | `v1.0-build2` タグ、`build/` を `.gitignore` に追加 |
+| REPUB-002 | 再公開前監査 | `~/workplaces/_reports/PicTrail/20261110-003844-republication-audit.md`（F01〜F14） |
 
 ### PARTIAL
 
 | タスクID | タスク名 | 残り作業 |
 |---|---|---|
-| GL-024 | Limited Access 文言確認 | 挙動は破綻なし。OS権限とアプリ内モードを混同させない文言レビューが必要 |
-| GL-029 | 広告スタブ方針確認 | 広告SDK未導入と広告スタブ方針は整理済み。実コード確認と本番公開前の再判断が必要 |
+| GL-024 | Limited Access 文言確認 | 1.0.1で選択変更の反映を修正（REPUB-012）。文言レビューと実機確認が必要 |
+| GL-029 | 広告スタブ方針確認 | 1.0.1でReleaseから広告プレースホルダーを非表示（REPUB-017）。収益化の再判断は `DEC-20260712-001` のまま |
 | GL-034 | 初回フィードバック回収 | 内部TestFlight基本QAは完了。追加フィードバック/クラッシュ監視は継続 |
-| PROD-001 | App Store本番公開Go/No-Goレビュー | `1.0 (1)` はリジェクト。`1.0 (2)` 再提出後のApple審査結果を待って最終公開判断する |
 
-### WAITING / TODO
+### 再公開トラック（v1.0.1）
+
+| タスクID | ステータス | タスク名 | 内容 / 次の作業 | 優先度 |
+|---|---|---|---|---|
+| REPUB-010 | DONE (自動テスト) | F01 全件スキャンのキャンセル | 取消伝播、世代IDで古い結果・進捗を破棄、書込トークンでキャンセル後の保存を拒否 | High |
+| REPUB-011 | DONE (自動テスト) | F02 GPS変更への追従 | インデックス読込時に現在のPHAssetの位置・日時を優先、位置削除写真を除外し保存も更新 | High |
+| REPUB-012 | DONE (自動テスト) | F03 写真アクセス変更への追従 | バックグラウンドからの復帰時の再確認（Limited時もスキャン中は中断しない）、Limited picker完了後の再読込、拒否時のメモリ・インデックス消去、Limited縮小時の範囲外記録削除 | High |
+| REPUB-013 | DONE (実機未確認) | F04 プライバシーポリシー導線 | 設定タブにリンク追加。URLはHTTP 200を確認。アプリ内で開く動作は実機確認待ち | High |
+| REPUB-014 | DONE (自動テスト) | F05 バックアップ除外 | 保存毎・既存ファイル読込時に `isExcludedFromBackup`、ファイル保護クラス明示 | Medium |
+| REPUB-015 | DONE (実機未確認) | F06 不要な測位の防止 | 現在地ボタン待ちのときだけ `requestLocation()` | Medium |
+| REPUB-016 | DONE | F07 Privacy Manifest | `PrivacyInfo.xcprivacy`（UserDefaults / CA92.1）をArchiveに同梱確認 | Medium |
+| REPUB-017 | DONE | F08 広告プレースホルダー | Releaseでは非表示（`#if DEBUG`） | Medium |
+| REPUB-018 | DONE (自動テスト) | F09 読込モード競合 | 世代IDで古いロード結果を破棄 | Medium |
+| REPUB-019 | DONE | テスト基盤 | `MapAlbumTests` 23件 | Medium |
+| REPUB-020 | DONE | バージョン更新・Archive | `1.0.1 (3)`、`build/PicTrail-1.0.1-3.xcarchive` | High |
+| REPUB-030 | TODO (人間) | 実機QA | `NEXT_TASK_PROPOSAL.md` Candidate 1 の手順 | High |
+| REPUB-031 | TODO (人間) | プライバシーポリシー更新 | 保存項目・保持・削除（権限撤回時の削除）・バックアップ除外・Apple地図サービスとの区別を追記 | High |
+| REPUB-032 | TODO (人間) | App Privacy再確認 | 「データの収集なし」のままでよいか、1.0.1 バイナリと照合 | Medium |
+| REPUB-033 | TODO (人間) | 変更のレビュー・コミット・main反映 | `release/1.0.1` の差分レビュー。approve/mergeは人間 | High |
+| REPUB-034 | TODO (人間) | 1.0.1 アップロード・審査提出 | App Store Connectで実施 | High |
+| REPUB-035 | TODO (人間) | 再公開Go/No-Go判断・配信再開 | 審査通過・実機QA合格後に判断 | High |
+| REPUB-036 | TODO (人間) | 配信停止理由の記録 | 停止日・理由・判断者を `DECISIONS.md` に記録 | Medium |
+
+### v1.1 候補
+
+| タスクID | 内容 | 由来 |
+|---|---|---|
+| V11-001 | `PHPhotoLibraryChangeObserver` による写真追加・削除の差分反映 | 監査F03残り・品質確認 |
+| V11-002 | 詳細画像の取得失敗・iCloud取得中の表示と再試行 | F10 |
+| V11-003 | 大量写真の実機計測とメインスレッド負荷軽減 | F11 / GL-023 |
+| V11-004 | 地図・現在地のプライバシー文言の精緻化（開発者サーバーとApple地図の区別） | F13 |
+| V11-005 | 保存済みインデックスをユーザーが削除する設定項目 | F05関連 |
+| V11-006 | オンボーディング（権限前）からのプライバシーポリシー導線 | F04関連 |
+| V11-007 | ビルド・テストCI | FUP-20260624-001 |
+| V11-008 | iPadレイアウト / ネイティブ対応の検討 | 品質確認 |
+
+### 既存 TODO（継続）
 
 | タスクID | ステータス | タスク名 | 次の作業 | 優先度 |
 |---|---|---|---|---|
-| PROD-006 | IN_PROGRESS | 審査結果対応 | Guideline 5.1.1(iv) 指摘のローカル修正は完了。Build `1.0 (2)` のアップロード/再提出後、審査結果を再確認する | High |
-| GL-020 | TODO | iPhone SE レイアウト確認 | 必要に応じて追加実機QA | High |
-| GL-021 | TODO | 標準 iPhone レイアウト確認 | 必要に応じて追加実機QA | High |
+| GL-020 | TODO | iPhone SE レイアウト確認 | REPUB-030 に含める | High |
+| GL-021 | TODO | 標準 iPhone レイアウト確認 | REPUB-030 に含める | High |
 | GL-022 | TODO | Pro Max レイアウト確認 | 必要に応じて追加実機QA | Medium |
-| GL-023 | TODO | 大量写真端末 QA | 可能な場合に継続確認 | High |
-| GL-030 | TODO | クラッシュログ確認方針 | 審査待ち中もTestFlight/クラッシュ情報を確認 | Medium |
-| GL-031 | TODO | 既知の制約整理 | 審査結果/初回公開判断に反映 | Medium |
-| ASC-008 | TODO | 外部テスター方針確認 | 初回公開後の必要性を判断 | Medium |
+| GL-023 | TODO | 大量写真端末 QA | REPUB-030 で最低1回、詳細はV11-003 | High |
+| GL-030 | TODO | クラッシュログ確認方針 | 再公開後にクラッシュ情報を確認 | Medium |
+| GL-031 | TODO | 既知の制約整理 | 再公開判断に反映 | Medium |
+| ASC-008 | TODO | 外部テスター方針確認 | 1.0.1 実機QAでTestFlight外部配布を使うか判断 | Medium |
 
 ## Production Go/No-Go Criteria
 
@@ -164,10 +191,10 @@ No-Go条件:
 
 ## Next Human Actions
 
-1. Build `1.0 (2)` をApp Store Connectへアップロードする
-2. App Store ConnectでBuild `1.0 (2)` を選択する
-3. Review Notesに、写真権限前ボタン文言を中立的な `続ける` に修正したことを必要に応じて記載する
-4. App Store Reviewへ再提出する
-5. 再提出後、App Store Connectのステータス/Appleメール/Resolution Centerを確認する
-6. TestFlightでの軽い継続利用とクラッシュ/フィードバック確認を続ける
-7. 承認時は公開方法を確認し、公開前最終確認を行う
+1. `release/1.0.1` ブランチの差分（コード・テスト・ドキュメント）をレビューし、コミット・main反映を判断する
+2. `1.0.1 (3)` を実機にインストールし、`NEXT_TASK_PROPOSAL.md` Candidate 1 の実機QAを実施する
+3. 公開中のプライバシーポリシーを更新する（REPUB-031）
+4. App Privacy（データの収集なし）を 1.0.1 で再確認する
+5. App Store Connectで 1.0.1 (3) をアップロード・審査提出する
+6. 審査通過・実機QA合格後に再公開Go/No-Goを判断し、配信を再開する
+7. 配信停止の理由・日付を `DECISIONS.md` に記録する

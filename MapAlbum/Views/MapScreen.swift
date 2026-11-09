@@ -87,6 +87,16 @@ struct MapScreen: View {
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
             }
+            .onChange(of: viewModel.photos) { _, photos in
+                // Close details of photos that are no longer accessible (e.g. removed from a Limited selection).
+                let photoIDs = Set(photos.map(\.id))
+                if let detailPhoto, !photoIDs.contains(detailPhoto.id) {
+                    self.detailPhoto = nil
+                }
+                if let trayDetailPhoto, !photoIDs.contains(trayDetailPhoto.id) {
+                    self.trayDetailPhoto = nil
+                }
+            }
             .onChange(of: viewModel.locationErrorMessage) { _, message in
                 isShowingLocationError = message != nil
             }

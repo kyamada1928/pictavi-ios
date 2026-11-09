@@ -83,6 +83,9 @@ extension LocationService: CLLocationManagerDelegate {
             case .restricted:
                 finish(with: .failure(LocationError.restricted))
             case .authorizedWhenInUse, .authorizedAlways:
+                // The delegate also reports the initial status at launch.
+                // Only locate when the user is waiting on the current location button.
+                guard continuation != nil else { return }
                 manager.requestLocation()
             case .notDetermined:
                 break

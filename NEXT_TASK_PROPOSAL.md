@@ -1,35 +1,44 @@
 # NEXT_TASK_PROPOSAL
 
-Last updated: 2026-07-20
+Last updated: 2026-11-10
 
-## Candidate 1: Upload And Resubmit Build 1.0 (2)
+## Candidate 1: Real-Device QA And Re-Release Of 1.0.1 (3)
 
 Goal:
 
-- Upload PicTrail Build `1.0 (2)` and resubmit it to App Store Review after the Guideline 5.1.1(iv) rejection fix.
+- Confirm on real devices that `1.0.1 (3)` fixes the 2026-11-10 audit findings, then submit it for review and decide re-release.
 
 Why next:
 
-- Internal TestFlight go-live, basic QA, privacy wording fixes, App Privacy, Privacy Policy URL, Support URL, App Store listing metadata, screenshots, age rating, and initial App Store Review submission are complete.
-- Apple rejected Build `1.0 (1)` under Guideline 5.1.1(iv) because the custom photo permission pre-prompt button directly asked users to allow photo access.
-- The local fix changes the pre-prompt button to the neutral label `続ける` and increments the build number to `1.0 (2)`.
-- No additional implementation task is currently required.
+- `1.0 (2)` was approved and released, then distribution was paused. The audit judged re-release of `1.0 (2)` as No-Go (HIGH F01–F04).
+- `1.0.1 (3)` implements F01–F09 fixes, 23 unit tests pass, and the Archive is built. Real PhotoKit / CoreLocation behavior is not covered by automated tests.
 
-Suggested scope:
+Real-device QA (human, use a test device/library; do not share real photos or locations):
 
-- Upload/archive-submit Build `1.0 (2)` from Xcode or Transporter
-- Select Build `1.0 (2)` in App Store Connect
-- Add Review Notes if useful: photo permission pre-prompt button wording was changed to a neutral `続ける`
-- Resubmit to App Store Review
-- Monitor App Store Connect status, Apple emails, and Resolution Center
-- If approved, confirm manual/automatic release method and run final pre-release check
+1. Full scan: start, cancel mid-scan, restart immediately. The sheet must close on cancel, the new scan must finish, and the result must match the second scan. Repeat cancel → cancel.
+2. Full scan, then remove GPS from a photo and change another photo's location in the Photos app. Relaunch: the GPS-removed photo is gone, the moved photo is at its new location.
+3. Limited access: in-app 「選択を変更」, add and remove photos. Changes appear without relaunch; a removed photo's detail screen closes.
+4. Settings app: full → Limited, Limited selection change, → None (denied). Return to PicTrail each time. Denied shows onboarding and no photo data remains; re-allow and confirm the app recovers.
+5. Current location: with location already allowed, relaunch and do NOT tap the button — no location indicator. Tap the button — map moves.
+6. Settings tab → 「プライバシーポリシー」 opens the policy in Safari.
+7. Full scan screen shows no ad placeholder in the Release/TestFlight build.
+8. Layout on iPhone SE size, a standard iPhone, and an iPad (iPhone compatibility mode).
+9. At least one full scan on a large library (record photo count, time, and whether the app stayed responsive).
+
+Then (human):
+
+- Update the public privacy policy (retention, deletion on access revocation, backup exclusion, Apple Maps vs developer server).
+- Re-check App Privacy against `1.0.1`.
+- Review/commit the `release/1.0.1` changes, upload `1.0.1 (3)`, submit for review.
+- Decide re-release Go/No-Go after review approval and QA.
 
 Risk:
 
-- Apple review may request additional metadata clarification, privacy clarification, or another new build.
-- If a new SDK is added later, App Privacy / Privacy Policy / ATT must be rechecked.
+- If the simulator-only verification missed OS behavior (e.g. scenePhase timing with the Limited picker), QA item 3/4 will show it.
 
 ## Candidate 2: Add Unit Tests For Core Pure Logic
+
+Status note (2026-11-10): `MapAlbumTests` now exists with 23 tests for scan cancellation, index reconciliation/storage, and access changes. `LocationUtils` / `PhotoClusterService` tests remain.
 
 Goal:
 

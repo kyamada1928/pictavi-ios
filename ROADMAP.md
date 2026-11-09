@@ -42,6 +42,20 @@ Implemented:
    - `PhotoIndexStore`
    - `PhotoLoadSettingsStore`
 
+## Release Status
+
+- `1.0 (2)`: approved and released, then distribution paused (reason 未確認)
+- `1.0.1 (3)`: audit fixes (scan cancel, GPS changes, access changes, privacy link, backup exclusion, privacy manifest). Real-device QA and review pending. See `docs/GO_LIVE_WBS.md`.
+
+## v1.1 Candidates
+
+1. Reflect Photos library changes while running (`PHPhotoLibraryChangeObserver`)
+2. Detail image failure / iCloud loading state with retry
+3. Large library performance measurement and main-thread load reduction
+4. Privacy wording refinement and policy link before permission
+5. User-facing "delete saved index" setting
+6. Build/test CI
+
 ## Post-MVP Improvement Candidates
 
 1. Incremental photo index updates

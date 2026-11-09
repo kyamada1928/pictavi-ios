@@ -1579,3 +1579,79 @@ Results:
 #### Follow-up Issues
 
 - Continue `FUP-20260712-001 - Resubmit After App Review Rejection`.
+
+### 2026-11-10 - 1.0.1 (3) Republication Fixes (Audit F01–F09)
+
+#### Summary
+
+- Phase 0: committed the App Store-approved `1.0 (2)` source as `a59fcf0` on branch `release/1.0.1` and tagged it `v1.0-build2`. Added `build/` and `*.xcarchive` to `.gitignore`. Identity with the shipped binary is inferred from file mtimes (no source newer than the 1.0 (2) archive), not proven.
+- F01 / F09: full scan cancellation now reaches the detached worker (`CancellableWork.run`). A content generation ID discards stale scan results, progress, and loads. Index writes carry a token; cancel, restart, and access revocation invalidate pending writes. A deferred reload after cancel no longer invalidates a scan started right after it (found by a new test).
+- F02: index records are reconciled with current PhotoKit location/date (`PhotoIndexReconciler`). GPS-removed or inaccessible photos are dropped and the saved index is updated.
+- F03: photo access is re-checked when the app becomes active, and the Limited picker completion reloads photos. Denied/restricted access clears memory, thumbnail caches, and the saved index. A narrowed Limited selection prunes the index. Details of removed photos close.
+- F04: Settings tab links to the privacy policy (URL returned HTTP 200).
+- F05: index excluded from backups after every write and when a 1.0 index is loaded; file protection set explicitly.
+- F06: location is requested only while the current location button is waiting.
+- F07: `PrivacyInfo.xcprivacy` (UserDefaults, CA92.1) added to app resources.
+- F08: `ScanAdView` shown only in Debug builds.
+- Version: `1.0.1 (3)`. Bundle ID and display name unchanged.
+
+#### Files
+
+- `.gitignore`
+- `MapAlbum/MapAlbumApp.swift`
+- `MapAlbum/Models/PhotoIndexRecord.swift`
+- `MapAlbum/Services/PhotoLibraryService.swift`
+- `MapAlbum/Services/PhotoIndexStore.swift`
+- `MapAlbum/Services/PhotoImageManager.swift`
+- `MapAlbum/Services/LocationService.swift`
+- `MapAlbum/ViewModels/PhotoMapViewModel.swift`
+- `MapAlbum/Views/MapScreen.swift`
+- `MapAlbum/Views/FullScanProgressView.swift`
+- `MapAlbum/Views/PhotoLoadModeSettingsView.swift`
+- `MapAlbum/Utilities/DesignConstants.swift`
+- `MapAlbum/PrivacyInfo.xcprivacy` (new)
+- `MapAlbumTests/*.swift` (new, 4 files)
+- `MapAlbum.xcodeproj/project.pbxproj`, `MapAlbum.xcodeproj/xcshareddata/xcschemes/MapAlbum.xcscheme`
+
+#### Verification
+
+- Debug simulator build: passed.
+- Release simulator build: passed.
+- Unit tests: 21 tests, 21 passed on iPhone 17 Simulator. Some runs failed before executing tests because the simulator refused to launch the host app ("Busy"); after `xcrun simctl shutdown all` two consecutive runs passed.
+- iOS Archive: passed at `build/PicTrail-1.0.1-3.xcarchive`. Bundle ID `com.kokiyamada.PicTrail`, Version `1.0.1`, Build `3`, display name `PicTrail`, `PrivacyInfo.xcprivacy` present, no `[Perf]` / Debug menu / ad placeholder strings.
+- Real-device QA: not done.
+
+#### Risks
+
+- PhotoKit / CoreLocation / scenePhase behavior is verified only with mocks and builds, not on devices.
+- Photos library changes while running under full access are not reflected until the next load (v1.1).
+- If a scan finishes saving before the cancel is processed, that completed index stays on disk (not shown in quick mode).
+- Privacy policy text does not yet describe retention, deletion, or backup exclusion.
+
+#### Needs Human Decision
+
+- DEC-20261110-001 (re-release with 1.0.1), DEC-20261110-002 (data handling policy).
+
+### 2026-11-10 - 1.0.1 Final Review Fixes
+
+#### Summary
+
+- Final diff review found two issues and fixed them minimally:
+  - Access re-check ran on every inactive -> active transition (Notification Center, Control Center). Under Limited access this reloaded photos each time and cancelled a running full scan. Now it runs only after the app returned from the background (`handleScenePhaseChange`), and an unchanged Limited status no longer stops a running scan (the scan resolves against the current selection before saving).
+  - `clearPhotoData()` called PhotoKit (`PHCachingImageManager`) at launch even before photo authorization, which could show the system prompt before the explanation screen. It now purges PhotoKit caches only if photos had been shown.
+- Added 2 tests: `testOnlyReturningFromBackgroundRechecksAccess`, `testLimitedForegroundDuringScanKeepsScanAndSavesOnlySelectedPhotos`.
+
+#### Files
+
+- `MapAlbum/MapAlbumApp.swift`
+- `MapAlbum/ViewModels/PhotoMapViewModel.swift`
+- `MapAlbumTests/PhotoMapViewModelTests.swift`
+
+#### Verification
+
+- Unit tests: 23 tests, 23 passed, two consecutive runs on iPhone 17 Simulator.
+- Release build and Archive: see the commit's Archive verification in the 1.0.1 report.
+
+#### Risks
+
+- Whether the Limited picker or Settings round trip produces the expected scene phases is verified only by tests; real-device QA remains required.

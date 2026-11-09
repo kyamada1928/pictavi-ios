@@ -32,7 +32,10 @@ struct FullScanProgressView: View {
                 .background(.thinMaterial)
                 .clipShape(RoundedRectangle(cornerRadius: DesignConstants.LoadMode.cardCornerRadius))
 
+                #if DEBUG
+                // Placeholder for a future monetization phase; no ad SDK is integrated, so it is hidden in Release.
                 ScanAdView()
+                #endif
 
                 Spacer()
 

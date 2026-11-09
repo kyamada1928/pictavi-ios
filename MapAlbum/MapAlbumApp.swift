@@ -4,6 +4,7 @@ import Photos
 @main
 struct MapAlbumApp: App {
     @StateObject private var viewModel = PhotoMapViewModel()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -12,6 +13,11 @@ struct MapAlbumApp: App {
                 .task {
                     await viewModel.refreshAuthorizationStatus()
                 }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            Task {
+                await viewModel.handleScenePhaseChange(phase)
+            }
         }
     }
 }

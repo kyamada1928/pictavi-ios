@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Last updated: 2026-07-20
+Last updated: 2026-11-10
 
 ## Repository Overview
 
@@ -36,6 +36,7 @@ The app processes photos and location metadata on device. There is no server log
   - `denied`
   - `restricted`
 - Limited photo access explanation and selected-photo picker entry point
+- Photo access re-check when the app returns from the background (not on plain inactive -> active); Limited picker changes are reloaded; denied/restricted access clears in-memory photos and deletes the saved index (1.0.1)
 - Fast photo loading mode:
   - UI label: `高速モード`
   - Loads recent geotagged photos up to `DesignConstants.Performance.photoFetchLimit`
@@ -46,7 +47,10 @@ The app processes photos and location metadata on device. There is no server log
   - Reports progress with `PhotoScanProgress`
   - Can be cancelled
   - Stores only metadata through `PhotoIndexStore`
-  - Uses a replaceable ad placeholder `ScanAdView`
+  - Cancellation reaches the scan worker; cancelled, restarted, or access-revoked scans never save or show results (1.0.1)
+  - Saved index is reconciled with current PhotoKit location/date on load (GPS-removed photos dropped) (1.0.1)
+  - Saved index is excluded from device backups (1.0.1)
+  - Ad placeholder `ScanAdView` is shown only in Debug builds (1.0.1)
 - Full scan monetization, ad SDK, and IAP are deferred to a later monetization phase unless `PROD-001` or `MON-014` explicitly decides to include them before App Store production release
 - Local metadata index fields:
   - `assetLocalIdentifier`
@@ -105,6 +109,13 @@ The app processes photos and location metadata on device. There is no server log
   - `MapAlbum/Views/PhotoLoadModeSettingsView.swift`
   - `MapAlbum/Views/LaunchScreenView.swift`
   - `MapAlbum/Views/UIDebugMenuView.swift`
+- Privacy manifest:
+  - `MapAlbum/PrivacyInfo.xcprivacy`
+- Unit tests:
+  - `MapAlbumTests/TestDoubles.swift`
+  - `MapAlbumTests/PhotoMapViewModelTests.swift`
+  - `MapAlbumTests/PhotoIndexStoreTests.swift`
+  - `MapAlbumTests/PhotoIndexReconcilerTests.swift`
 
 ## Implemented AI Development Workflow Files
 
@@ -172,20 +183,29 @@ Current known result:
 - Age rating: completed
 - App Store Review submission: completed for `1.0 (1)`
 - App Review result: Guideline 5.1.1(iv) rejection for non-neutral photo permission pre-prompt button wording
-- Current local version/build: `1.0 (2)`
+- `1.0 (2)`: approved by App Review and released on the App Store
+- After release, distribution was paused by the developer. The pause reason and date are 未確認.
+- `1.0 (2)` source baseline: tag `v1.0-build2` (commit `a59fcf0` on branch `release/1.0.1`). Identity with the shipped binary is inferred from file mtimes only.
+- Republication audit (2026-11-10): HIGH 4 (F01–F04), MEDIUM 8, LOW 2. Report: `~/workplaces/_reports/PicTrail/20261110-003844-republication-audit.md`
+- Current local version/build: `1.0.1 (3)` with F01–F09 fixes
 - Rejection fix: completed locally by changing the photo permission pre-prompt button from `写真へのアクセスを許可する` to `続ける`
 - Debug simulator build for `1.0 (2)`: passed
 - Release simulator build for `1.0 (2)`: passed
 - iOS Archive for `1.0 (2)`: passed at `build/PicTrail-ReviewFix-1.0.2.xcarchive`
 - Archive metadata verified: display name `PicTrail`, Bundle Identifier `com.kokiyamada.PicTrail`, Version `1.0`, Build `2`
-- Current phase: Build `1.0 (2)` upload / App Store Review resubmission preparation
-- New implementation task: none currently required beyond the completed wording fix
+- `1.0.1 (3)` Debug / Release simulator builds: passed (2026-11-10)
+- `1.0.1 (3)` iOS Archive: passed at `build/PicTrail-1.0.1-3.xcarchive` (Development-signed archive; distribution signing happens at export/upload)
+- Archive verified: Bundle ID `com.kokiyamada.PicTrail`, Version `1.0.1`, Build `3`, display name `PicTrail`, `PrivacyInfo.xcprivacy` included, no Debug UI / perf log strings
+- Current phase: `1.0.1 (3)` real-device QA pending, then privacy policy update, App Review submission, and human re-release Go/No-Go
+- Re-release Go/No-Go: WAITING (not decided by fixes alone)
 - App Store production Go/No-Go is tracked separately as `PROD-001` in `docs/GO_LIVE_WBS.md`
 
 Automated test suite:
 
-- 未確認
-- No dedicated unit/UI test target has been confirmed in the repository.
+- `MapAlbumTests` unit test target (hosted in the app), 23 tests
+- Command: `xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -destination 'platform=iOS Simulator,name=iPhone 17' test`
+- 2026-11-10 result: 23/23 passed on iPhone 17 Simulator (some runs failed before executing tests because the simulator refused to launch the host app with "Busy"; rerun after `xcrun simctl shutdown all` passed)
+- PhotoKit is abstracted behind `PhotoLibraryProviding`; tests use an in-memory mock. Real PhotoKit / CoreLocation behavior is not covered by automated tests.
 
 Lint command:
 
@@ -195,12 +215,12 @@ Lint command:
 ## Known Issues And Constraints
 
 - Full scan index is stored as JSON. This is simple and reviewable, but SQLite or SwiftData may be better for larger indexes.
-- Full scan cache invalidation is basic. Deleted/changed assets are filtered when resolving `PHAsset`, but incremental update strategy is未確認.
+- Full scan index is reconciled with PhotoKit on load and on access changes. Photos added or deleted in the Photos app while PicTrail is running under full access are not reflected until the next load (no `PHPhotoLibraryChangeObserver`; v1.1 candidate).
 - Clustering is geographic-grid based, not screen-distance based.
-- No production ad SDK is integrated. `ScanAdView` is a placeholder only.
+- No production ad SDK is integrated. `ScanAdView` is a Debug-only placeholder.
 - No IAP / StoreKit implementation is integrated.
 - The previous onboarding wording issue about current location has been corrected. The app now explains that current location is used to move the map near the user's current location and is not sent to a server.
-- Initial TestFlight go-live is complete. App Store Review submission for `1.0 (1)` is complete, and Apple returned a Guideline 5.1.1(iv) rejection about custom photo permission pre-prompt button wording. Current work should prioritize uploading/resubmitting Build `1.0 (2)`, then monitoring review status, Resolution Center, crash/feedback, and release-method confirmation if approved.
+- `1.0 (1)` was rejected under Guideline 5.1.1(iv); `1.0 (2)` was approved and released, then distribution was paused. Current work is the `1.0.1 (3)` re-release track in `docs/GO_LIVE_WBS.md`.
 - Future full scan monetization must be re-evaluated before App Store production release:
   - Free version may show ads in the full scan flow.
   - Paid one-time purchase, if adopted, should remove ads only and must not imply faster scanning.
@@ -212,9 +232,9 @@ Lint command:
   - `OPENCLAW_HOOK_URL`
   - `OPENCLAW_HOOK_TOKEN`
 - CI status at PR creation may be `pending` or `unknown`; final CI completion notification is not implemented.
-- Remaining human tasks during Apple review include App Store Connect status checks, Apple email checks, Resolution Center checks, light TestFlight continued use, crash/feedback monitoring, release-method confirmation if approved, and response planning if rejected.
+- Remaining human tasks: real-device QA of `1.0.1 (3)`, privacy policy update (retention/deletion/backup exclusion), App Privacy re-check, App Store Connect upload and review, re-release Go/No-Go, and recording the distribution pause reason.
 - App Store privacy wording and final permission copy were updated before submission.
-- App Privacy is currently published as no data collected for v1.0 (1). Re-check App Privacy / Privacy Policy / ATT if an ad SDK, analytics SDK, IAP, or other third-party SDK is added later.
+- App Privacy is currently published as no data collected (recorded for v1.0; re-check for 1.0.1). Re-check App Privacy / Privacy Policy / ATT if an ad SDK, analytics SDK, IAP, or other third-party SDK is added later.
 - Privacy Policy and Support pages are published on GitHub Pages.
 - Launch screen visual details are provisional and require later design review.
 - No new implementation task is currently planned; return to implementation only if Apple review, QA, or release preparation finds another bug or release-blocking issue.

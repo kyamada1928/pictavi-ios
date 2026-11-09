@@ -51,6 +51,10 @@ struct PhotoLoadModeSettingsView: View {
                         LabeledContent("表示元", value: "保存済みインデックス")
                     }
                 }
+
+                Section("プライバシー") {
+                    Link("プライバシーポリシー", destination: AppLinks.privacyPolicy)
+                }
             }
             .navigationTitle("設定")
         }

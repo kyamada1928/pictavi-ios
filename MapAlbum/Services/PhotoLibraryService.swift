@@ -1,9 +1,23 @@
 import Foundation
 import Photos
 
-struct PhotoLibraryService {
+/// Photos resolved from saved index records against the current photo library.
+struct ResolvedPhotoIndex {
+    let items: [PhotoAssetItem]
+    let records: [PhotoIndexRecord]
+}
+
+protocol PhotoLibraryProviding: Sendable {
     typealias ScanProgressHandler = @Sendable (PhotoScanProgress) -> Void
 
+    func currentAuthorizationStatus() -> PHAuthorizationStatus
+    func requestAuthorization() async -> PHAuthorizationStatus
+    func fetchLocationPhotos(limit: Int) async -> [PhotoAssetItem]
+    func scanLocationPhotoIndex(progressHandler: @escaping ScanProgressHandler) async throws -> [PhotoIndexRecord]
+    func resolveIndexRecords(_ records: [PhotoIndexRecord]) async -> ResolvedPhotoIndex
+}
+
+struct PhotoLibraryService: PhotoLibraryProviding {
     func currentAuthorizationStatus() -> PHAuthorizationStatus {
         PHPhotoLibrary.authorizationStatus(for: .readWrite)
     }
@@ -38,7 +52,7 @@ struct PhotoLibraryService {
     func scanLocationPhotoIndex(
         progressHandler: @escaping ScanProgressHandler
     ) async throws -> [PhotoIndexRecord] {
-        try await Task.detached(priority: .userInitiated) {
+        try await CancellableWork.run(priority: .userInitiated) {
             let options = PHFetchOptions()
             options.sortDescriptors = [
                 NSSortDescriptor(key: "creationDate", ascending: false)
@@ -98,6 +112,52 @@ struct PhotoLibraryService {
             )
 
             return records
+        }
+    }
+
+    func resolveIndexRecords(_ records: [PhotoIndexRecord]) async -> ResolvedPhotoIndex {
+        guard !records.isEmpty else { return ResolvedPhotoIndex(items: [], records: []) }
+
+        return await Task.detached(priority: .userInitiated) {
+            let identifiers = records.map(\.assetLocalIdentifier)
+            // Only assets the app can currently access are returned (Limited access included).
+            let assets = PHAsset.fetchAssets(withLocalIdentifiers: identifiers, options: nil)
+            var assetByID: [String: PHAsset] = [:]
+            var snapshots: [String: PhotoAssetSnapshot] = [:]
+            assetByID.reserveCapacity(assets.count)
+            snapshots.reserveCapacity(assets.count)
+
+            assets.enumerateObjects { asset, _, _ in
+                assetByID[asset.localIdentifier] = asset
+                snapshots[asset.localIdentifier] = PhotoAssetSnapshot(
+                    localIdentifier: asset.localIdentifier,
+                    coordinate: asset.location?.coordinate,
+                    creationDate: asset.creationDate
+                )
+            }
+
+            let reconciledRecords = PhotoIndexReconciler.reconcile(records, with: snapshots)
+            let items = reconciledRecords.compactMap { record in
+                assetByID[record.assetLocalIdentifier].map { PhotoAssetItem(asset: $0) }
+            }
+
+            return ResolvedPhotoIndex(items: items, records: reconciledRecords)
         }.value
+    }
+}
+
+enum CancellableWork {
+    /// Runs `operation` off the caller's actor while forwarding the caller's cancellation to it.
+    /// A plain `Task.detached { }.value` does not propagate cancellation to the detached task.
+    static func run<T: Sendable>(
+        priority: TaskPriority,
+        operation: @escaping @Sendable () async throws -> T
+    ) async throws -> T {
+        let worker = Task.detached(priority: priority, operation: operation)
+        return try await withTaskCancellationHandler {
+            try await worker.value
+        } onCancel: {
+            worker.cancel()
+        }
     }
 }

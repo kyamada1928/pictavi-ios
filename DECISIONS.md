@@ -220,3 +220,33 @@ Do not silently decide product, privacy, monetization, or automation policy when
 - Decision: Apply the proposed onboarding and Info.plist wording changes before production submission.
 - Consequences: GL-025 and GL-026 can be marked DONE after verification. App Privacy and Privacy Policy final confirmation remain separate tasks.
 - Follow-up: Verify old current-location wording is removed, confirm Info.plist final strings, and run Debug / Release builds.
+
+### DEC-20261110-001 - Re-Release PicTrail With 1.0.1 Instead Of 1.0 (2)
+
+- Status: Proposed
+- Owner: Human
+- Date: 2026-11-10
+- Context: `1.0 (2)` was approved and released on the App Store, then distribution was paused by the developer. The pause reason and date are 未確認. The 2026-11-10 republication audit found HIGH issues in `1.0 (2)`: full scan cancel still saved/showed results (F01), GPS removed in Photos was still shown from the saved index (F02), Limited/denied access changes were not reflected and the index was not deleted (F03), and no in-app privacy policy link (F04).
+- Options:
+  - Resume distribution of `1.0 (2)` as is (no review needed, but HIGH issues remain; no external data leak was found)
+  - Submit `1.0.1 (3)` with F01–F09 fixes and resume distribution after review and real-device QA
+- Decision: 未確認. Recommendation: submit `1.0.1 (3)`.
+- Consequences: `1.0.1 (3)` requires real-device QA, a privacy policy update, App Store review, and a human Go/No-Go before distribution resumes.
+- Follow-up: Record the distribution pause reason and date here when known.
+
+### DEC-20261110-002 - Photo Data Handling On Access Changes And Scan Cancel (1.0.1)
+
+- Status: Proposed
+- Owner: Human
+- Date: 2026-11-10
+- Context: The audit required consistent data handling when photo access changes or a full scan is cancelled. 1.0.1 implements the behavior below; it should be confirmed as product policy and reflected in the privacy policy.
+- Options:
+  - Keep the implemented behavior
+  - Keep the index on denial so a later re-grant does not require a rescan
+- Decision: Implemented in 1.0.1, pending human confirmation:
+  - Denied / restricted / not determined: in-memory photos and the saved index are deleted, load mode returns to quick mode.
+  - Limited narrowed: index records outside the selection are deleted; accessible records are kept.
+  - Full scan cancel: nothing from the cancelled scan is saved or shown; the app returns to quick mode. If the scan had already finished saving before the cancel was processed, that completed index stays on disk but is not used in quick mode.
+  - Saved index is excluded from device backups.
+- Consequences: Re-allowing access after denial requires a new full scan. The public privacy policy must describe retention and deletion.
+- Follow-up: Update `https://kyamada1928.github.io/pictrail-legal/privacy.html` (REPUB-031).

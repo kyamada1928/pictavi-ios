@@ -54,10 +54,46 @@ Move items into GitHub Issues when they are ready for planning.
 
 - Status: Open
 - Source: Launch screen and photo navigation tweaks
-- Description: A provisional launch screen and photo list top/bottom quick-scroll controls are implemented, but final visual direction and large-library ergonomics need real-device validation.
+- Description: A provisional launch screen and photo list right-edge draggable scrubber are implemented, but final visual direction and large-library ergonomics need real-device validation.
 - Suggested next step: Test on iPhone SE, standard iPhone, and Pro Max with a large photo library; decide whether to add year/month jump navigation.
 - Related files:
   - `MapAlbum/Views/LaunchScreenView.swift`
   - `MapAlbum/Views/PhotoListView.swift`
   - `MapAlbum/Utilities/DesignConstants.swift`
+- Needs human decision: Yes
+
+### FUP-20260709-001 - Create PicTrail Provisioning Profile
+
+- Status: Done
+- Source: PicTrail rename archive verification
+- Description: Signed Archive and App Store Connect upload have since completed for `com.kokiyamada.PicTrail`.
+- Suggested next step: No action remains for this issue.
+- Related files:
+  - `MapAlbum.xcodeproj/project.pbxproj`
+  - `docs/GO_LIVE_WBS.md`
+- Needs human decision: No
+
+### FUP-20260712-001 - Resubmit After App Review Rejection
+
+- Status: In Progress
+- Source: TestFlight go-live WBS update
+- Description: Internal TestFlight go-live, basic QA, local index restart QA, privacy wording fixes, App Privacy, Privacy Policy URL, Support URL, App Store listing metadata, screenshots, age rating, and App Store Review submission are complete. PicTrail v1.0 (1) was rejected under Guideline 5.1.1(iv) because the custom photo permission pre-prompt button used direct permission wording. The local fix changes the button to `続ける` and prepares Build `1.0 (2)`.
+- Suggested next step: Upload/select Build `1.0 (2)` in App Store Connect and resubmit. Then check App Store Connect status, Apple emails, Resolution Center, TestFlight feedback, and crash reports. If approved, confirm release method and run final public-release check.
+- Related files:
+  - `docs/GO_LIVE_WBS.md`
+  - `MapAlbum/Views/OnboardingView.swift`
+  - `MapAlbum.xcodeproj/project.pbxproj`
+  - `NEXT_TASK_PROPOSAL.md`
+- Needs human decision: Yes
+
+### FUP-20260712-002 - Plan Full Scan Monetization Phase
+
+- Status: Open
+- Source: Full scan monetization WBS update
+- Description: Future full scan monetization may include ads for free users and one-time paid ad removal, but submitted v1.0 (1) has no ad SDK and no IAP / StoreKit. Apple review, IAP, ATT, App Privacy, Privacy Policy, and ad SDK data collection need review before any future implementation.
+- Suggested next step: In a later monetization phase, run MON-001 through MON-014 in `docs/GO_LIVE_WBS.md` and decide whether ads/IAP belong in a future release.
+- Related files:
+  - `docs/GO_LIVE_WBS.md`
+  - `DECISIONS.md`
+  - `PROJECT_STATE.md`
 - Needs human decision: Yes

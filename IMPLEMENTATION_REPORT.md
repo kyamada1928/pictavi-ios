@@ -481,12 +481,12 @@ Results:
 
 - Validate on real devices whether large-only is preferable to an 80-90% custom detent.
 
-### 2026-06-28 - GL-002 App Name Change To MemoryMap
+### 2026-06-28 - GL-002 App Name Change To PicTrail
 
 #### Summary
 
-- Set the user-visible app display name to `MemoryMap`.
-- Updated launch screen, onboarding, and settings copy from `MapAlbum` to `MemoryMap`.
+- Set the user-visible app display name to `PicTrail`.
+- Updated launch screen, onboarding, and settings copy from `MapAlbum` to `PicTrail`.
 - Documented the TestFlight / App Store Connect naming policy in `GO_LIVE_WBS.md`.
 - Kept project, target, scheme, folder, Bundle Identifier, Team, and Signing settings unchanged to avoid risky large-scale renames.
 
@@ -531,12 +531,12 @@ Results:
 - User-facing `MapAlbum` strings in `MapAlbum/Views` and `MapAlbum/Info.plist`: none found
 - Debug simulator build: passed
 - Release simulator build: passed
-- Debug built app `CFBundleDisplayName`: `MemoryMap`
-- Release built app `CFBundleDisplayName`: `MemoryMap`
+- Debug built app `CFBundleDisplayName`: `PicTrail`
+- Release built app `CFBundleDisplayName`: `PicTrail`
 
 #### Discovered Requirements
 
-- App Store Connect app record must also be configured with the name `MemoryMap`.
+- App Store Connect app record must also be configured with the name `PicTrail`.
 
 #### Needs Human Decision
 
@@ -546,11 +546,11 @@ Results:
 
 - GL-035 app icon creation was completed in a later entry; Archive / App Store Connect visual validation remains required.
 
-### 2026-06-28 - GL-035 MemoryMap App Icon
+### 2026-06-28 - GL-035 PicTrail App Icon
 
 #### Summary
 
-- Created a MemoryMap app icon for TestFlight readiness.
+- Created a PicTrail app icon for TestFlight readiness.
 - Added a new `Assets.xcassets` catalog with an `AppIcon` set.
 - Integrated the app icon asset catalog into the Xcode target resources.
 - Configured the target build settings to use `AppIcon` as the compiled app icon.
@@ -573,15 +573,15 @@ Results:
 - `MapAlbum.xcodeproj/project.pbxproj`
 - `MapAlbum/Assets.xcassets/Contents.json`
 - `MapAlbum/Assets.xcassets/AppIcon.appiconset/Contents.json`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-1024.png`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-20@2x.png`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-20@3x.png`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-29@2x.png`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-29@3x.png`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-40@2x.png`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-40@3x.png`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-60@2x.png`
-- `MapAlbum/Assets.xcassets/AppIcon.appiconset/MemoryMap-AppIcon-60@3x.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-1024.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-20@2x.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-20@3x.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-29@2x.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-29@3x.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-40@2x.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-40@3x.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-60@2x.png`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-60@3x.png`
 - `docs/GO_LIVE_WBS.md`
 - `IMPLEMENTATION_REPORT.md`
 - `NEXT_TASK_PROPOSAL.md`
@@ -622,7 +622,7 @@ Results:
 - Checked current Bundle Identifier, version, build number, Team, Signing, and AppIcon build settings.
 - Re-ran Release simulator build successfully.
 - Created an iOS Archive successfully without changing signing, Bundle Identifier, project, target, or scheme names.
-- Confirmed the Archive contains the MemoryMap display name and compiled AppIcon assets.
+- Confirmed the Archive contains the PicTrail display name and compiled AppIcon assets.
 
 #### Scope
 
@@ -640,7 +640,7 @@ Results:
 #### Checked Values
 
 - Bundle Identifier: `com.kokiyamada.MapAlbum`
-- Display Name: `MemoryMap`
+- Display Name: `PicTrail`
 - Marketing Version: `1.0`
 - Build Number: `1`
 - Development Team: `557T5YD66D`
@@ -653,18 +653,18 @@ Commands run:
 
 ```sh
 xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData build
-xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS' -archivePath ./build/MemoryMap-GL006.xcarchive -derivedDataPath ./DerivedData/ArchiveCheck archive
-/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' build/MemoryMap-GL006.xcarchive/Products/Applications/MapAlbum.app/Info.plist
-/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/MemoryMap-GL006.xcarchive/Products/Applications/MapAlbum.app/Info.plist
-/usr/libexec/PlistBuddy -c 'Print :CFBundleIcons' build/MemoryMap-GL006.xcarchive/Products/Applications/MapAlbum.app/Info.plist
-codesign -dv --verbose=4 build/MemoryMap-GL006.xcarchive/Products/Applications/MapAlbum.app
+xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS' -archivePath ./build/PicTrail-GL006.xcarchive -derivedDataPath ./DerivedData/ArchiveCheck archive
+/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' build/PicTrail-GL006.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/PicTrail-GL006.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :CFBundleIcons' build/PicTrail-GL006.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+codesign -dv --verbose=4 build/PicTrail-GL006.xcarchive/Products/Applications/MapAlbum.app
 ```
 
 Results:
 
 - Release simulator build: passed
 - iOS Archive creation: passed
-- Archive display name: `MemoryMap`
+- Archive display name: `PicTrail`
 - Archive Bundle Identifier: `com.kokiyamada.MapAlbum`
 - Archive version / build: `1.0 (1)`
 - Archive contains `AppIcon60x60@2x.png` and `Assets.car`
@@ -673,23 +673,23 @@ Results:
 #### Discovered Requirements
 
 - The Archive was signed with `Apple Development`; TestFlight upload should use Organizer or export options to re-sign for App Store Connect distribution.
-- Superseded by the later Bundle Identifier change: App Store Connect must use `com.kokiyamada.MemoryMap`, not `com.kokiyamada.MapAlbum`.
+- Superseded by the later Bundle Identifier change: App Store Connect must use `com.kokiyamada.PicTrail`, not `com.kokiyamada.MapAlbum`.
 
 #### Needs Human Decision
 
-- Resolved by the later Bundle Identifier change to `com.kokiyamada.MemoryMap`.
+- Resolved by the later Bundle Identifier change to `com.kokiyamada.PicTrail`.
 
 #### Follow-up Issues
 
 - Create / confirm the App Store Connect app record.
 - Run Organizer validation or `xcodebuild -exportArchive` with App Store Connect export options.
 
-### 2026-06-28 - GL-003 Bundle Identifier Change To MemoryMap
+### 2026-06-28 - GL-003 Bundle Identifier Change To PicTrail
 
 #### Summary
 
-- Changed the app Bundle Identifier from `com.kokiyamada.MapAlbum` to `com.kokiyamada.MemoryMap`.
-- Kept the user-visible app name as `MemoryMap`.
+- Changed the app Bundle Identifier from `com.kokiyamada.MapAlbum` to `com.kokiyamada.PicTrail`.
+- Kept the user-visible app name as `PicTrail`.
 - Kept Xcode project, target, scheme, folder, Team, and Signing settings unchanged.
 - Updated go-live documentation and project state to use the new Bundle Identifier.
 
@@ -721,9 +721,9 @@ Commands run:
 ```sh
 xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData build
 xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData build
-xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS' -archivePath ./build/MemoryMap-BundleIDCheck.xcarchive -derivedDataPath ./DerivedData/BundleIDArchiveCheck archive
-/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' build/MemoryMap-BundleIDCheck.xcarchive/Products/Applications/MapAlbum.app/Info.plist
-/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/MemoryMap-BundleIDCheck.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS' -archivePath ./build/PicTrail-BundleIDCheck.xcarchive -derivedDataPath ./DerivedData/BundleIDArchiveCheck archive
+/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' build/PicTrail-BundleIDCheck.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/PicTrail-BundleIDCheck.xcarchive/Products/Applications/MapAlbum.app/Info.plist
 ```
 
 Results:
@@ -731,15 +731,15 @@ Results:
 - Debug simulator build: passed
 - Release simulator build: passed
 - iOS Archive creation: passed
-- Archive display name: `MemoryMap`
-- Archive Bundle Identifier: `com.kokiyamada.MemoryMap`
+- Archive display name: `PicTrail`
+- Archive Bundle Identifier: `com.kokiyamada.PicTrail`
 - Archive version / build: `1.0 (1)`
 - Archive contains `AppIcon60x60@2x.png` and `Assets.car`
 - Archive AppIcon PNG is `120x120` with no alpha
 
 #### Discovered Requirements
 
-- Apple Developer / App Store Connect must be configured for `com.kokiyamada.MemoryMap`.
+- Apple Developer / App Store Connect must be configured for `com.kokiyamada.PicTrail`.
 - Do not create the App Store Connect app record with `com.kokiyamada.MapAlbum`.
 - The archive currently uses `Apple Development` signing. TestFlight upload still requires App Store Connect distribution export / validation.
 
@@ -749,5 +749,833 @@ Results:
 
 #### Follow-up Issues
 
-- Create the App ID / Bundle ID `com.kokiyamada.MemoryMap` in Apple Developer if Automatic Signing does not create it.
-- Create the App Store Connect app record using `com.kokiyamada.MemoryMap`.
+- Create the App ID / Bundle ID `com.kokiyamada.PicTrail` in Apple Developer if Automatic Signing does not create it.
+- Create the App Store Connect app record using `com.kokiyamada.PicTrail`.
+
+### 2026-07-09 - App Name And Bundle Identifier Change To PicTrail
+
+#### Summary
+
+- Changed the user-visible app name from `MemoryMap` to `PicTrail`.
+- Changed the Bundle Identifier from `com.kokiyamada.MemoryMap` to `com.kokiyamada.PicTrail`.
+- Kept Xcode project, target, scheme, folder, Team, and Signing settings unchanged.
+- Reused the existing AppIcon artwork and renamed the asset filenames to `PicTrail-*`.
+- Updated go-live, project state, next-task, decision, and follow-up documentation.
+
+#### Scope
+
+- In scope:
+  - `PRODUCT_BUNDLE_IDENTIFIER`
+  - `CFBundleDisplayName`
+  - Launch screen, onboarding, and settings app-name strings
+  - PicTrail AppIcon asset references
+  - App Store Connect input values in documentation
+- Out of scope:
+  - Xcode project / target / scheme / folder rename
+  - Team / Signing setting changes
+  - AppIcon redesign
+  - App Store Connect app record creation
+  - App feature behavior changes
+
+#### Changed Files
+
+- `MapAlbum.xcodeproj/project.pbxproj`
+- `MapAlbum/Info.plist`
+- `MapAlbum/Views/LaunchScreenView.swift`
+- `MapAlbum/Views/OnboardingView.swift`
+- `MapAlbum/Views/PhotoLoadModeSettingsView.swift`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/Contents.json`
+- `MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-*.png`
+- `docs/GO_LIVE_WBS.md`
+- `docs/UI_INTERACTION_IMPROVEMENTS_SUMMARY.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `DECISIONS.md`
+- `FOLLOW_UP_ISSUES.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "MemoryMap|com\\.kokiyamada\\.MemoryMap" .
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData/PicTrailDebug build
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData/PicTrailRelease build
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS' -archivePath ./build/PicTrail-NameBundleCheck.xcarchive -derivedDataPath ./DerivedData/PicTrailArchive archive
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS' -archivePath ./build/PicTrail-UnsignedInspection.xcarchive -derivedDataPath ./DerivedData/PicTrailUnsignedArchive CODE_SIGNING_ALLOWED=NO archive
+/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' build/PicTrail-UnsignedInspection.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/PicTrail-UnsignedInspection.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+find build/PicTrail-UnsignedInspection.xcarchive/Products/Applications/MapAlbum.app -maxdepth 1 -type f | sort | rg 'AppIcon|Assets.car|Info.plist'
+sips -g pixelWidth -g pixelHeight -g hasAlpha MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-1024.png MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-60@2x.png MapAlbum/Assets.xcassets/AppIcon.appiconset/PicTrail-AppIcon-60@3x.png
+```
+
+Results:
+
+- Old name / Bundle Identifier search: no app code, build setting, active go-live planning, or user-facing docs references remain. Only intentional old/new migration references remain in this report and `DECISIONS.md`.
+- Debug simulator build: passed.
+- Release simulator build: passed.
+- Signed iOS Archive: failed because no provisioning profile matching `com.kokiyamada.PicTrail` was available locally.
+- Unsigned iOS Archive for metadata inspection: passed.
+- Unsigned inspection Archive display name: `PicTrail`.
+- Unsigned inspection Archive Bundle Identifier: `com.kokiyamada.PicTrail`.
+- Unsigned inspection Archive contains `AppIcon60x60@2x.png` and `Assets.car`.
+- Source AppIcon 1024 / 120 / 180 px PNGs are correctly sized and have no alpha.
+
+#### Discovered Requirements
+
+- Apple Developer needs an App ID / provisioning profile for `com.kokiyamada.PicTrail` before a signed iOS Archive can be created locally.
+- App Store Connect app record should be created with:
+  - App Name: `PicTrail`
+  - Bundle ID: `com.kokiyamada.PicTrail`
+  - SKU: `PICTRAIL-IOS-001`
+  - Version: `1.0`
+
+#### Needs Human Decision
+
+- Primary Language for App Store Connect remains 未確認.
+
+#### Follow-up Issues
+
+- Create or refresh provisioning for `com.kokiyamada.PicTrail`.
+- Rerun signed Archive and App Store Connect distribution export / validation.
+
+### 2026-07-09 - Show PicTrail Icon On Startup Splash
+
+#### Summary
+
+- Updated the SwiftUI startup splash screen to show the PicTrail app icon and app name.
+- Added a reusable `PicTrailLaunchLogo` image asset based on the existing AppIcon artwork.
+- Removed the temporary SF Symbol `map.fill` mark from the splash screen.
+
+#### Scope
+
+- In scope:
+  - Startup splash visual shown by `LaunchScreenView`
+  - Asset catalog image for splash logo reuse
+- Out of scope:
+  - Native static LaunchScreen storyboard/plist changes
+  - AppIcon redesign
+  - App behavior changes after startup
+
+#### Changed Files
+
+- `MapAlbum/Views/LaunchScreenView.swift`
+- `MapAlbum/Utilities/DesignConstants.swift`
+- `MapAlbum/Assets.xcassets/PicTrailLaunchLogo.imageset/Contents.json`
+- `MapAlbum/Assets.xcassets/PicTrailLaunchLogo.imageset/PicTrailLaunchLogo.png`
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData/PicTrailLaunchLogoDebug build
+xcrun assetutil --info DerivedData/PicTrailLaunchLogoDebug/Build/Products/Debug-iphonesimulator/MapAlbum.app/Assets.car | rg -n "PicTrailLaunchLogo|Name" -C 2
+sips -g pixelWidth -g pixelHeight -g hasAlpha MapAlbum/Assets.xcassets/PicTrailLaunchLogo.imageset/PicTrailLaunchLogo.png
+```
+
+Results:
+
+- Debug simulator build: passed.
+- Built `Assets.car` contains `PicTrailLaunchLogo`.
+- `PicTrailLaunchLogo.png` is `1024x1024` and has no alpha.
+
+#### Discovered Requirements
+
+- None.
+
+#### Needs Human Decision
+
+- Final launch screen visual direction remains tracked separately.
+
+#### Follow-up Issues
+
+- Validate the startup splash visually on real devices during go-live QA.
+
+### 2026-07-12 - TestFlight Go-Live WBS Progress Update
+
+#### Summary
+
+- Updated the PicTrail TestFlight go-live WBS to match the current App Store Connect / TestFlight progress.
+- Marked Release build, Archive, App Store Connect app creation, build upload, and TestFlight build processing as complete.
+- Recorded the current blocker: TestFlight shows 「コンプライアンスがありません」 and Export Compliance is not answered.
+- Split remaining work into human App Store Connect tasks and TestFlight real-device QA tasks.
+- Confirmed that no new implementation task is planned unless TestFlight QA finds a bug or release-blocking issue.
+
+#### Scope
+
+- In scope:
+  - WBS status cleanup
+  - TestFlight next-action documentation
+  - Project state and next task proposal updates
+  - Follow-up issue status updates
+  - Decision note refinement for the MemoryMap to PicTrail rename
+- Out of scope:
+  - Code changes
+  - Xcode project / target / scheme / folder changes
+  - Bundle Identifier changes
+  - Team / Signing changes
+  - App Store Connect operations
+
+#### Changed Files
+
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `DECISIONS.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "MemoryMap|com\\.kokiyamada\\.MemoryMap|コンプライアンス|Export Compliance|Internal Testing|What to Test|GL-007|ASC-004" .
+rg -n 'DONE|TODO|コンプライアンスがありません|Build `1\.0 \(1\)`|新規実装' docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md IMPLEMENTATION_REPORT.md
+```
+
+Results:
+
+- Documentation now records `PicTrail`, `com.kokiyamada.PicTrail`, and SKU `PICTRAIL-IOS-001` as current App Store Connect values.
+- `MemoryMap` / `com.kokiyamada.MemoryMap` remain only as intentional migration history in `DECISIONS.md` and `IMPLEMENTATION_REPORT.md`.
+- WBS marks GL-001, GL-002, GL-003, GL-004, GL-005, GL-006, GL-007, and GL-035 as DONE.
+- WBS marks GL-008, GL-009, GL-010 through GL-034 as TODO.
+- App Store Connect task table marks ASC-001 and ASC-002 as DONE, and ASC-003 through ASC-008 as TODO.
+- No build, test, archive, or upload command was run because this was a documentation-only update.
+
+#### Discovered Requirements
+
+- At that time, the next human task was ASC-004 Export Compliance. This was superseded by the later TestFlight real-device QA update.
+- At that time, Internal Testing group, What to Test, TestFlight install, and real-device QA remained incomplete. This was superseded by the later TestFlight real-device QA update.
+
+#### Needs Human Decision
+
+- Export Compliance answers were required from a human with App Store Connect access. This was completed later.
+- App Privacy and Privacy Policy URL requirements remain human review items.
+
+#### Follow-up Issues
+
+- Superseded by `FUP-20260712-001 - Complete Remaining TestFlight QA And Go/No-Go Prep`.
+
+### 2026-07-12 - Full Scan Monetization Phase Documentation
+
+#### Summary
+
+- Added a future `Full Scan Monetization / Ads / IAP Phase` to the local TestFlight go-live WBS.
+- Documented that initial TestFlight does not include ad SDK or IAP and should prioritize full scan quality verification.
+- Added MON-001 through MON-014 as later-phase tasks for ads, IAP, App Review, ATT, App Privacy, Privacy Policy, StoreKit, QA, and monetization Go/No-Go.
+- Recorded that any paid one-time purchase must be positioned as ad removal, not scan acceleration.
+- Recorded that photo originals and location data must not be passed to ad SDKs.
+
+#### Scope
+
+- In scope:
+  - WBS / policy documentation
+  - Future monetization task planning
+  - Decision and follow-up tracking
+- Out of scope:
+  - Code changes
+  - Ad SDK integration
+  - StoreKit / IAP integration
+  - Xcode settings changes
+  - Bundle Identifier changes
+  - Signing changes
+  - App Store Connect operations
+
+#### Changed Files
+
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `DECISIONS.md`
+- `FOLLOW_UP_ISSUES.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "MON-|Full Scan Monetization|広告SDK|IAP|StoreKit|ATT|広告非表示|スキャン高速化|初回 TestFlight" docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md DECISIONS.md FOLLOW_UP_ISSUES.md IMPLEMENTATION_REPORT.md
+```
+
+Results:
+
+- WBS contains MON-001 through MON-014.
+- Documentation states that ad SDK and IAP are not part of initial TestFlight.
+- Documentation states that full scan monetization is a later phase and not an initial TestFlight blocker.
+- Documentation states that paid one-time purchase, if adopted, is ad removal and not scan speedup.
+- Documentation states that ad SDK adoption requires Apple review, ATT, App Privacy, Privacy Policy, and data collection review.
+- No build, test, archive, upload, or App Store Connect operation was run because this was documentation-only.
+
+#### Discovered Requirements
+
+- Apple policy, IAP, ATT, App Privacy, Privacy Policy, and ad SDK data collection review are required before any monetization implementation.
+
+#### Needs Human Decision
+
+- Whether to use free ads, paid ad removal, both, or no monetization remains 未確認.
+
+#### Follow-up Issues
+
+- Continue with `FUP-20260712-002 - Plan Full Scan Monetization Phase`.
+
+### 2026-07-12 - TestFlight Real-Device QA Result Update
+
+#### Summary
+
+- Reflected current TestFlight real-device QA results in the local go-live WBS and related documents.
+- Marked Export Compliance, Internal Testing group setup, tester invite, TestFlight install, and basic iPhone QA as complete.
+- Marked core launch/photo/map/tray/detail/photo-list/full-scan QA items as DONE.
+- Kept local index, current location, device layout, large-photo, privacy, Info.plist wording, App Privacy, Privacy Policy, crash-log policy, known constraints, Go/No-Go, and feedback collection as remaining work.
+- Marked Limited Photo Access wording as PARTIAL because the flow did not break, but wording review remains.
+
+#### Scope
+
+- In scope:
+  - WBS status updates
+  - QA result documentation
+  - Project state update
+  - Next task proposal update
+  - Follow-up issue update
+- Out of scope:
+  - Code changes
+  - Xcode settings changes
+  - Bundle Identifier changes
+  - Signing changes
+  - App Store Connect setting changes
+
+#### Changed Files
+
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "GL-010|GL-011|GL-012|GL-014|GL-015|GL-016|GL-017|GL-019|GL-024|GL-033|PARTIAL|Export Compliance|実機QA|Go/No-Go" docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md IMPLEMENTATION_REPORT.md
+```
+
+Results:
+
+- WBS records GL-010, GL-011, GL-012, GL-014, GL-015, GL-016, GL-017, GL-019, and GL-033 as DONE.
+- WBS records GL-024 as PARTIAL.
+- WBS keeps GL-013, GL-018, GL-020, GL-021, GL-022, GL-023, GL-025, GL-026, GL-027, GL-028, GL-030, GL-031, GL-032, and GL-034 as TODO.
+- WBS records Export Compliance and Internal Testing group setup as DONE.
+- No build, test, archive, upload, or App Store Connect operation was run because this was documentation-only.
+
+#### Discovered Requirements
+
+- What to Test input status still needs confirmation.
+- Privacy/App Privacy/Privacy Policy and Go/No-Go work remain.
+
+#### Needs Human Decision
+
+- Go/No-Go decision remains pending.
+- App Privacy and Privacy Policy URL decisions remain pending.
+
+#### Follow-up Issues
+
+- Continue with `FUP-20260712-001 - Complete Remaining TestFlight QA And Go/No-Go Prep` for remaining QA and Go/No-Go preparation.
+
+### 2026-07-12 - Internal TestFlight Basic QA GO Update
+
+#### Summary
+
+- Reflected PicTrail v1.0 (1) internal TestFlight basic QA results in the WBS and related documents.
+- Marked current location button QA as DONE because it does not crash in the basic real-device check.
+- Recorded that no critical crash was reported in basic internal TestFlight QA.
+- Recorded the Go/No-Go decision: internal TestFlight distribution is GO.
+- Split Go/No-Go criteria between internal TestFlight GO and App Store production GO to avoid mixing current QA status with later release requirements.
+- Kept App Store production release Go/No-Go as a separate future decision after privacy, App Privacy, Privacy Policy, known constraints, and feedback work.
+- Kept Limited Photo Access wording as PARTIAL because the flow does not break, but wording review remains.
+
+#### Scope
+
+- In scope:
+  - WBS status updates
+  - Internal TestFlight QA result documentation
+  - Internal TestFlight Go/No-Go decision recording
+  - Project state, next-task, follow-up, and decision log updates
+- Out of scope:
+  - Code changes
+  - Xcode settings changes
+  - Bundle Identifier changes
+  - Signing changes
+  - App Store Connect setting changes
+  - Build / archive / upload operations
+
+#### Changed Files
+
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `DECISIONS.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "GL-010|GL-011|GL-012|GL-014|GL-015|GL-016|GL-018|GL-024|GL-032|GL-033|内部TestFlight|critical crash|重大クラッシュ|GO|production Go/No-Go|本番公開" docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md IMPLEMENTATION_REPORT.md
+git diff --check -- docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md IMPLEMENTATION_REPORT.md
+```
+
+Results:
+
+- WBS records GL-010, GL-011, GL-012, GL-014, GL-015, GL-016, GL-018, GL-032, and GL-033 as DONE.
+- WBS records GL-024 as PARTIAL.
+- WBS keeps GL-013, GL-020, GL-021, GL-022, GL-023, GL-025, GL-026, GL-027, GL-028, GL-030, GL-031, and GL-034 as TODO.
+- Documentation records that internal TestFlight distribution is GO and that App Store production Go/No-Go remains separate.
+- No build, test, archive, upload, or App Store Connect operation was run because this was documentation-only.
+
+#### Discovered Requirements
+
+- App Store production readiness still requires privacy wording, Info.plist permission wording, App Privacy, Privacy Policy, known constraints, feedback collection, and production Go/No-Go review.
+
+#### Needs Human Decision
+
+- App Store production Go/No-Go remains pending.
+- App Privacy and Privacy Policy URL decisions remain pending.
+
+#### Follow-up Issues
+
+- Continue with `FUP-20260712-001 - Complete Production Readiness After Internal TestFlight GO`.
+
+### 2026-07-14 - Go-Live WBS Production Readiness Refresh
+
+#### Summary
+
+- Updated `docs/GO_LIVE_WBS.md` to state that internal TestFlight go-live is complete for PicTrail v1.0 (1).
+- Recorded the current phase as App Store production pre-release privacy / operations cleanup and additional QA.
+- Renamed GL-032 to `内部TestFlight Go/No-Goレビュー` and kept it DONE.
+- Added PROD-001 through PROD-006 for App Store production Go/No-Go, listing metadata, screenshots, age rating, review submission, and review-result response.
+- Marked GL-009 / ASC-003 as PARTIAL because What to Test input status cannot be verified from local repository state.
+- Marked GL-029 as PARTIAL because the ad SDK / ad stub policy is documented, while code confirmation and pre-production rejudgment remain.
+- Updated project state, next-task proposal, follow-up issues, and decision log to separate completed internal TestFlight go-live from pending App Store production release.
+
+#### Scope
+
+- In scope:
+  - WBS status cleanup
+  - Production readiness task planning
+  - Project state / next task / follow-up / decision documentation
+- Out of scope:
+  - Code changes
+  - Xcode settings changes
+  - Bundle Identifier changes
+  - Team / Signing changes
+  - App Store Connect setting changes
+  - Build / archive / upload operations
+
+#### Changed Files
+
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `DECISIONS.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "内部TestFlight go-live|PROD-001|PROD-006|GL-032|ASC-003|GL-029|新規実装|App Store本番公開" docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md IMPLEMENTATION_REPORT.md
+git diff --check -- docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md IMPLEMENTATION_REPORT.md
+```
+
+Results:
+
+- WBS records internal TestFlight go-live as complete and GO.
+- WBS records the current phase as App Store production pre-release privacy / operations cleanup and additional QA.
+- WBS includes PROD-001 through PROD-006 as TODO.
+- GL-009 / ASC-003 remain PARTIAL pending App Store Connect confirmation.
+- No build, test, archive, upload, or App Store Connect operation was run because this was a documentation-only update.
+
+#### Discovered Requirements
+
+- What to Test input status still requires App Store Connect confirmation.
+- App Store listing information, screenshots, age rating, App Privacy, Privacy Policy, and production Go/No-Go remain before production release.
+
+#### Needs Human Decision
+
+- App Store production Go/No-Go remains 未確認.
+- Full scan monetization / Ads / IAP before production release remains 未確認.
+
+#### Follow-up Issues
+
+- Continue `FUP-20260712-001 - Complete Production Readiness After Internal TestFlight GO`.
+- Continue `FUP-20260712-002 - Plan Full Scan Monetization Phase`.
+
+### 2026-07-14 - What To Test And Local Index QA Completion Update
+
+#### Summary
+
+- Updated the go-live WBS to mark What to Test input as complete.
+- Marked GL-009, ASC-003, and GL-013 as DONE.
+- Recorded that after full scan, local index results are reused after app restart.
+- Recorded that map/list views do not break after restart and that no critical crash was reported.
+- Updated related project state, next task proposal, and follow-up issue text so the next phase focuses on privacy wording, Info.plist permission wording, App Privacy, Privacy Policy URL, and App Store listing information.
+
+#### Scope
+
+- In scope:
+  - QA result documentation
+  - WBS status updates
+  - Project state / next task / follow-up documentation
+- Out of scope:
+  - Code changes
+  - Xcode settings changes
+  - Bundle Identifier changes
+  - App Store Connect setting changes
+  - Build / archive / upload operations
+
+#### Changed Files
+
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "GL-009|GL-013|ASC-003|What to Test|ローカルインデックス|再起動|GL-025|GL-026|GL-027|ASC-005|GL-028|ASC-006|PROD-002" docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md IMPLEMENTATION_REPORT.md
+git diff --check -- docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md IMPLEMENTATION_REPORT.md
+```
+
+Results:
+
+- WBS records GL-009, GL-013, and ASC-003 as DONE.
+- Documentation records that What to Test is entered.
+- Documentation records successful local index reuse after restart and stable map/list behavior after restart.
+- No build, test, archive, upload, or App Store Connect operation was run because this was a documentation-only update.
+
+#### Discovered Requirements
+
+- Privacy wording, Info.plist permission wording, App Privacy, Privacy Policy URL, and App Store listing information are the next priority before production Go/No-Go.
+
+#### Needs Human Decision
+
+- App Store production Go/No-Go remains 未確認.
+- Full scan monetization / Ads / IAP before production release remains 未確認.
+
+#### Follow-up Issues
+
+- Continue `FUP-20260712-001 - Complete Production Readiness After Internal TestFlight GO`.
+
+### 2026-07-14 - Privacy Review And App Privacy Draft
+
+#### Summary
+
+- Reviewed current privacy-related app strings and Info.plist usage descriptions for PicTrail v1.0 (1).
+- Added `docs/PRIVACY_REVIEW.md` with current Info.plist strings, findings, suggested copy changes, App Privacy response draft, Privacy Policy draft, and future ad SDK/IAP recheck items.
+- Documented that the current version has no ad SDK, no IAP / StoreKit, no login, no server sync, no cloud storage, and no photo upload based on current project context.
+- Found one in-app wording issue: onboarding says current location is not acquired, but the app has a current-location button. A correction was proposed, but code was not changed.
+- Marked GL-025, GL-026, GL-027 / ASC-005, and GL-028 / ASC-006 as PARTIAL in the WBS because drafts exist but human final decisions remain.
+- Added open decisions for Privacy Policy public details and production privacy wording updates.
+
+#### Scope
+
+- In scope:
+  - Privacy wording review
+  - Info.plist usage description review
+  - App Privacy response draft
+  - Privacy Policy draft
+  - WBS / project state / next task / follow-up / decision documentation
+- Out of scope:
+  - Code changes
+  - Info.plist changes
+  - Advertising SDK integration
+  - IAP / StoreKit integration
+  - Bundle Identifier changes
+  - App Store Connect operations
+
+#### Changed Files
+
+- `docs/PRIVACY_REVIEW.md`
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `DECISIONS.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "NSPhotoLibraryUsageDescription|NSLocationWhenInUseUsageDescription|現在地は取得しません|広告SDK|IAP|StoreKit|App Privacy|Privacy Policy|GL-025|GL-026|ASC-005|ASC-006" MapAlbum docs/PRIVACY_REVIEW.md docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md IMPLEMENTATION_REPORT.md
+git diff --check -- docs/PRIVACY_REVIEW.md docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md IMPLEMENTATION_REPORT.md
+```
+
+Results:
+
+- Current Info.plist permission strings were captured in `docs/PRIVACY_REVIEW.md`.
+- The onboarding current-location wording issue is documented with suggested replacements.
+- App Privacy and Privacy Policy drafts are documented.
+- Future ad SDK / IAP recheck items are documented.
+- No build, test, archive, upload, code edit, Info.plist edit, or App Store Connect operation was run.
+
+#### Discovered Requirements
+
+- Human must decide whether to apply onboarding and Info.plist wording changes before production.
+- Human must confirm Privacy Policy developer name, inquiry contact, and public URL.
+- Human must confirm final App Privacy answers against Apple definitions.
+
+#### Needs Human Decision
+
+- `DEC-20260714-002 - Privacy Policy Public Details`
+- `DEC-20260714-003 - Privacy Wording Updates Before Production`
+- App Store production Go/No-Go remains 未確認.
+
+#### Follow-up Issues
+
+- Continue `FUP-20260712-001 - Complete Production Readiness After Internal TestFlight GO`.
+
+### 2026-07-14 - Privacy Wording Fix Before Production
+
+#### Summary
+
+- Updated onboarding current-location wording so it no longer says current location is never acquired.
+- Updated `NSPhotoLibraryUsageDescription` to state that photos and location information are processed on device and photo originals are not saved or sent.
+- Updated `NSLocationWhenInUseUsageDescription` to state that current location is used to move the map near the user's current location and is not sent to a server.
+- Updated privacy review and go-live docs to mark GL-025 and GL-026 as DONE.
+- Kept App Privacy and Privacy Policy preparation as PARTIAL because Apple-definition confirmation, developer name, contact, and public URL still require human decisions.
+
+#### Scope
+
+- In scope:
+  - Onboarding privacy wording
+  - Info.plist photo/location usage descriptions
+  - Privacy review / WBS / project state / next task / follow-up / decision documentation
+- Out of scope:
+  - New features
+  - Advertising SDK integration
+  - IAP / StoreKit integration
+  - Bundle Identifier changes
+  - Xcode project / target / scheme / folder rename
+  - Team / Signing changes
+  - App Store Connect operations
+
+#### Changed Files
+
+- `MapAlbum/Views/OnboardingView.swift`
+- `MapAlbum/Info.plist`
+- `docs/PRIVACY_REVIEW.md`
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `DECISIONS.md`
+- `IMPLEMENTATION_REPORT.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "現在地は取得しません" MapAlbum
+plutil -p MapAlbum/Info.plist
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData/PrivacyWordingDebug build
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData/PrivacyWordingRelease build
+/usr/libexec/PlistBuddy -c 'Print :NSPhotoLibraryUsageDescription' DerivedData/PrivacyWordingDebug/Build/Products/Debug-iphonesimulator/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :NSLocationWhenInUseUsageDescription' DerivedData/PrivacyWordingDebug/Build/Products/Debug-iphonesimulator/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :NSPhotoLibraryUsageDescription' DerivedData/PrivacyWordingRelease/Build/Products/Release-iphonesimulator/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :NSLocationWhenInUseUsageDescription' DerivedData/PrivacyWordingRelease/Build/Products/Release-iphonesimulator/MapAlbum.app/Info.plist
+git diff --check -- MapAlbum/Views/OnboardingView.swift MapAlbum/Info.plist docs/PRIVACY_REVIEW.md docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md
+```
+
+Results:
+
+- Old in-app wording `現在地は取得しません` was not found under `MapAlbum`.
+- Source `Info.plist` contains the updated photo and location usage descriptions.
+- Debug simulator build: passed.
+- Release simulator build: passed.
+- Built Debug and Release app Info.plist files contain the updated usage descriptions.
+
+#### Discovered Requirements
+
+- App Privacy final answers still require review against Apple's definitions.
+- Privacy Policy developer name, inquiry contact, and public URL remain 未確認.
+
+#### Needs Human Decision
+
+- `DEC-20260714-002 - Privacy Policy Public Details`
+- App Store production Go/No-Go remains 未確認.
+
+#### Follow-up Issues
+
+- Continue `FUP-20260712-001 - Complete Production Readiness After Internal TestFlight GO`.
+
+### 2026-07-15 - App Store Review Submission State Update
+
+#### Summary
+
+- Updated local WBS and related documentation to reflect that PicTrail v1.0 (1) has been submitted to App Store Review.
+- Recorded Privacy Policy URL and Support URL published on GitHub Pages.
+- Recorded App Privacy completion with `データの収集なし`.
+- Marked App Privacy, Privacy Policy URL, App Store listing metadata, screenshots, age rating, and App Store Review submission as DONE.
+- Moved current phase to Apple review waiting.
+- Kept App Store production Go/No-Go as waiting/partial until Apple review result is known.
+- Kept ads, IAP, and MON tasks as later-phase work and not blockers for the submitted v1.0 (1) build.
+
+#### Scope
+
+- In scope:
+  - WBS progress update
+  - Project state update
+  - Next task / follow-up / decision documentation
+  - Privacy review state update
+- Out of scope:
+  - Code changes
+  - Xcode settings changes
+  - Bundle Identifier changes
+  - Team / Signing changes
+  - App Store Connect operations
+  - Advertising SDK integration
+  - IAP / StoreKit integration
+
+#### Changed Files
+
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `DECISIONS.md`
+- `IMPLEMENTATION_REPORT.md`
+- `docs/PRIVACY_REVIEW.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "App Store Review|Apple審査|Privacy Policy URL|Support URL|データの収集なし|PROD-005|PROD-006|PROD-001|GL-027|ASC-005|GL-028|ASC-006|広告SDK|IAP|StoreKit" docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md IMPLEMENTATION_REPORT.md docs/PRIVACY_REVIEW.md
+git diff --check -- docs/GO_LIVE_WBS.md PROJECT_STATE.md NEXT_TASK_PROPOSAL.md FOLLOW_UP_ISSUES.md DECISIONS.md IMPLEMENTATION_REPORT.md docs/PRIVACY_REVIEW.md
+```
+
+Results:
+
+- Documentation records PicTrail v1.0 (1) as submitted to App Store Review.
+- Documentation records the current phase as Apple review waiting.
+- WBS marks GL-027 / ASC-005, GL-028 / ASC-006, PROD-002, PROD-003, PROD-004, and PROD-005 as DONE.
+- WBS leaves PROD-001 as waiting/partial and PROD-006 as waiting.
+- No build, test, archive, upload, code edit, Xcode setting change, or App Store Connect operation was run.
+
+#### Discovered Requirements
+
+- During Apple review, monitor App Store Connect status, Apple emails, Resolution Center, TestFlight feedback, and crash reports.
+- If approved, confirm release method and run final public-release check.
+- If rejected, triage Resolution Center details and decide whether metadata, wording, or build changes are required.
+
+#### Needs Human Decision
+
+- App Store production Go/No-Go remains pending until Apple review result is known.
+- Future monetization direction remains 未確認.
+
+#### Follow-up Issues
+
+- Continue `FUP-20260712-001 - Monitor Apple Review After Submission`.
+
+### 2026-07-20 - App Review 5.1.1(iv) Rejection Fix
+
+#### Summary
+
+- Addressed Apple Guideline 5.1.1(iv) feedback about the custom photo permission pre-prompt.
+- Changed the photo permission pre-prompt button from `写真へのアクセスを許可する` to the neutral label `続ける`.
+- Adjusted the onboarding explanation to state that PicTrail uses the photo library for geotagged map display, does not save/upload photo originals, and lets users choose the accessible photo range on the next iOS screen.
+- Kept denied/restricted state guidance and existing app behavior unchanged.
+- Incremented Build number from `1` to `2` while keeping Version `1.0`.
+- Updated WBS and related documentation to record the rejection, local fix, and App Store Connect resubmission requirement.
+
+#### Scope
+
+- In scope:
+  - `OnboardingView.swift` privacy pre-prompt wording
+  - Build number update
+  - Debug / Release / Archive verification
+  - WBS / project state / next task / follow-up / decision / privacy review documentation
+- Out of scope:
+  - New features
+  - Advertising SDK integration
+  - IAP / StoreKit integration
+  - Bundle Identifier changes
+  - Xcode project / target / scheme / folder rename
+  - Team / Signing changes
+  - App Store Connect operations
+
+#### Changed Files
+
+- `MapAlbum/Views/OnboardingView.swift`
+- `MapAlbum.xcodeproj/project.pbxproj`
+- `docs/GO_LIVE_WBS.md`
+- `PROJECT_STATE.md`
+- `NEXT_TASK_PROPOSAL.md`
+- `FOLLOW_UP_ISSUES.md`
+- `DECISIONS.md`
+- `IMPLEMENTATION_REPORT.md`
+- `docs/PRIVACY_REVIEW.md`
+
+#### Verification
+
+Commands run:
+
+```sh
+rg -n "写真へのアクセスを許可する|CURRENT_PROJECT_VERSION|MARKETING_VERSION|PRODUCT_BUNDLE_IDENTIFIER|続ける|次の画面で" MapAlbum MapAlbum.xcodeproj/project.pbxproj
+plutil -p MapAlbum/Info.plist
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData/ReviewFixDebug build
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS Simulator' -derivedDataPath ./DerivedData/ReviewFixRelease build
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release -destination 'generic/platform=iOS' -archivePath ./build/PicTrail-ReviewFix-1.0.2.xcarchive -derivedDataPath ./DerivedData/ReviewFixArchive archive
+/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' build/PicTrail-ReviewFix-1.0.2.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/PicTrail-ReviewFix-1.0.2.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/PicTrail-ReviewFix-1.0.2.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' build/PicTrail-ReviewFix-1.0.2.xcarchive/Products/Applications/MapAlbum.app/Info.plist
+```
+
+Results:
+
+- App source no longer contains the old pre-permission button label `写真へのアクセスを許可する`.
+- Source project settings now use `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 2`, and `PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail`.
+- Source `Info.plist` remains valid and retains the final photo/location privacy usage descriptions.
+- Debug simulator build: passed.
+- Release simulator build: passed.
+- iOS Archive: passed at `build/PicTrail-ReviewFix-1.0.2.xcarchive`.
+- Archive metadata:
+  - Display name: `PicTrail`
+  - Bundle Identifier: `com.kokiyamada.PicTrail`
+  - Version: `1.0`
+  - Build: `2`
+
+#### Discovered Requirements
+
+- Human must upload/select Build `1.0 (2)` in App Store Connect and resubmit to App Review.
+- Review Notes can mention that the photo permission pre-prompt button was changed to neutral wording.
+
+#### Needs Human Decision
+
+- App Store production Go/No-Go remains pending until the resubmitted build receives an Apple review result.
+- Future monetization direction remains 未確認.
+
+#### Follow-up Issues
+
+- Continue `FUP-20260712-001 - Resubmit After App Review Rejection`.

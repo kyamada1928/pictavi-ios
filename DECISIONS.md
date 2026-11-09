@@ -16,6 +16,34 @@ Do not silently decide product, privacy, monetization, or automation policy when
 - Consequences:
 - Follow-up:
 
+## Accepted Decisions
+
+### DEC-20260709-001 - App Name And Bundle Identifier
+
+- Status: Accepted
+- Owner: Human
+- Date: 2026-07-09
+- Context: `MemoryMap` has trademark risk and must not be used. This decision was made before the App Store Connect app record was created.
+- Options:
+  - Keep the previous app name and Bundle Identifier
+  - Rename the user-visible app to `PicTrail` and use `com.kokiyamada.PicTrail`
+- Decision: Use `PicTrail` as the user-visible app name and `com.kokiyamada.PicTrail` as the Bundle Identifier. Keep Xcode project / target / scheme / folder names as `MapAlbum`.
+- Consequences: Apple Developer and App Store Connect must be configured with the new Bundle Identifier and app name.
+- Follow-up: App Store Connect app record, build upload, Export Compliance, internal testing setup, and internal TestFlight basic QA are complete.
+
+### DEC-20260712-002 - Internal TestFlight Go/No-Go For PicTrail v1.0 (1)
+
+- Status: Accepted
+- Owner: Human
+- Date: 2026-07-12
+- Context: PicTrail v1.0 (1) was uploaded to TestFlight, Export Compliance was completed, internal testing was configured, the build was installed on an iPhone, and basic QA found no critical crash.
+- Options:
+  - GO for internal TestFlight distribution
+  - NO-GO and return to implementation before continuing internal TestFlight
+- Decision: GO for internal TestFlight distribution of PicTrail v1.0 (1).
+- Consequences: No new implementation task is required at this point. App Store production release still requires separate privacy, App Privacy, Privacy Policy, known-constraints, feedback, and production Go/No-Go review.
+- Follow-up: Continue the remaining WBS items for production readiness and return to implementation only if QA or feedback finds a release-blocking issue.
+
 ## Open Decisions
 
 ### DEC-20260624-001 - OpenClaw Gateway Payload Contract
@@ -79,11 +107,116 @@ Do not silently decide product, privacy, monetization, or automation policy when
 - Status: Proposed
 - Owner: 未確認
 - Date: 2026-06-28
-- Context: Photo list now has top/bottom quick-scroll controls, but large libraries may need more precise navigation.
+- Context: Photo list now has a right-edge draggable scrubber, but large libraries may need more precise navigation.
 - Options:
-  - Keep top/bottom quick-scroll only
+  - Keep the right-edge draggable scrubber only
   - Add year/month jump navigation
   - Add filters or grouped sections later
 - Decision: 未確認
 - Consequences: Navigation complexity and UI density depend on this choice.
 - Follow-up: Validate current controls on large libraries and decide whether year/month grouping is needed.
+
+### DEC-20260712-001 - Full Scan Monetization Direction
+
+- Status: Proposed
+- Owner: 未確認
+- Date: 2026-07-12
+- Context: Initial TestFlight should validate full scan quality without ad SDK or IAP. Future monetization may use ads for free users and a one-time paid ad removal option.
+- Options:
+  - Keep full scan with no ads or IAP
+  - Show ads in the free full scan flow
+  - Offer one-time paid ad removal for the full scan flow
+  - Combine free ads with one-time paid ad removal
+- Decision: 未確認
+- Constraints:
+  - Initial TestFlight does not include ad SDK or IAP.
+  - Paid purchase must be framed as ad removal, not scan acceleration.
+  - Full scan time depends on photo count and device state even for paid users.
+  - Do not pass photo originals or location data to ad SDKs.
+  - Confirm Apple review, IAP, ATT, App Privacy, and Privacy Policy requirements before implementation.
+- Consequences: Monetization may affect App Review, privacy disclosures, release timing, and user trust.
+- Follow-up: Run MON-001 through MON-014 in `docs/GO_LIVE_WBS.md` after initial TestFlight feedback or before App Store production release.
+
+### DEC-20260714-001 - App Store Production Go/No-Go For PicTrail v1.0 (1)
+
+- Status: Proposed
+- Owner: Human
+- Date: 2026-07-15
+- Context: PicTrail v1.0 (1) completed internal TestFlight distribution, iPhone install, basic QA, privacy fixes, App Privacy, Privacy Policy URL, Support URL, App Store listing metadata, screenshots, age rating, and App Store Review submission. The app is currently waiting for Apple review.
+- Options:
+  - GO for App Store production release
+  - NO-GO and return to QA / implementation
+  - Defer production release until remaining privacy, metadata, or QA items are complete
+- Decision: 未確認
+- Consequences: Production release must not be treated as approved until Apple review result is known and `PROD-001` is completed.
+- Follow-up: After Apple review result, decide whether to release, delay, or return to metadata/code changes.
+
+### DEC-20260714-002 - Privacy Policy Public Details
+
+- Status: Accepted
+- Owner: Human
+- Date: 2026-07-15
+- Context: Privacy Policy and Support pages were published on GitHub Pages and registered in App Store Connect.
+- Options:
+  - Use the App Store seller/developer name and a dedicated support email
+  - Use a personal developer name and personal contact email
+  - Use another support/contact arrangement
+- Decision: Use the published Privacy Policy URL `https://kyamada1928.github.io/pictrail-legal/privacy.html` and Support URL `https://kyamada1928.github.io/pictrail-legal/support.html` for v1.0 (1).
+- Consequences: GL-028 / ASC-006 is complete for the submitted build. Future privacy-policy changes must be reflected on the published page and in App Store Connect if required.
+- Follow-up: Recheck policy contents if ad SDK, analytics SDK, IAP, or other third-party SDK is added later.
+
+### DEC-20260715-001 - App Privacy Answer For Submitted v1.0 (1)
+
+- Status: Accepted
+- Owner: Human
+- Date: 2026-07-15
+- Context: Submitted PicTrail v1.0 (1) has no ad SDK, no IAP / StoreKit, no login, no server sync, no cloud storage, no photo upload, and no external storage of photo originals. App Privacy was completed in App Store Connect.
+- Options:
+  - Answer as no data collected for the current build
+  - Declare collected data despite local-only processing
+  - Delay submission for additional privacy review
+- Decision: App Privacy for v1.0 (1) is published as `データの収集なし`.
+- Consequences: GL-027 / ASC-005 is complete for the submitted build. Any future ad SDK, analytics SDK, IAP, or third-party SDK may change this answer.
+- Follow-up: Recheck App Privacy / Privacy Policy / ATT before adding ads, analytics, IAP, or third-party SDKs.
+
+### DEC-20260715-002 - App Store Review Submission For PicTrail v1.0 (1)
+
+- Status: Accepted
+- Owner: Human
+- Date: 2026-07-15
+- Context: Privacy Policy URL, Support URL, App Privacy, age rating, App Store listing metadata, screenshots, and build selection were completed for PicTrail v1.0 (1).
+- Options:
+  - Submit PicTrail v1.0 (1) to App Review
+  - Delay submission for more QA
+  - Return to implementation before submission
+- Decision: Submit PicTrail v1.0 (1) to App Store Review.
+- Consequences: PROD-005 is complete. The project is now waiting for Apple review result.
+- Follow-up: Monitor App Store Connect status, Apple emails, and Resolution Center.
+
+### DEC-20260720-001 - Neutral Photo Permission Pre-Prompt Button
+
+- Status: Accepted
+- Owner: Human
+- Date: 2026-07-20
+- Context: Apple rejected PicTrail v1.0 (1) under Guideline 5.1.1(iv) because the custom screen shown before the photo library permission request used a button label that directly asked the user to allow photo access.
+- Options:
+  - Keep the direct button label and appeal
+  - Change the pre-permission button to a neutral label such as `続ける` or `次へ`
+  - Remove the custom pre-permission screen
+- Decision: Change the pre-permission button label to the neutral label `続ける`, keep the explanatory copy factual, and increment the build number to `1.0 (2)` for resubmission.
+- Consequences: The app behavior is unchanged except for the pre-permission wording. App Store Connect resubmission is required with Build `1.0 (2)`.
+- Follow-up: Upload/select Build `1.0 (2)` in App Store Connect and resubmit to App Review.
+
+### DEC-20260714-003 - Privacy Wording Updates Before Production
+
+- Status: Accepted
+- Owner: Human
+- Date: 2026-07-14
+- Context: Privacy review found that onboarding currently says `現在地は取得しません。`, while the app has a current-location button that requests current location to move the map. Info.plist wording is mostly aligned but has clearer proposed alternatives.
+- Options:
+  - Apply the proposed onboarding and Info.plist wording changes before production submission
+  - Keep current Info.plist wording but update onboarding only
+  - Defer wording changes and accept the review risk
+- Decision: Apply the proposed onboarding and Info.plist wording changes before production submission.
+- Consequences: GL-025 and GL-026 can be marked DONE after verification. App Privacy and Privacy Policy final confirmation remain separate tasks.
+- Follow-up: Verify old current-location wording is removed, confirm Info.plist final strings, and run Debug / Release builds.

@@ -7,21 +7,25 @@ struct LaunchScreenView: View {
                 .ignoresSafeArea()
 
             VStack(spacing: DesignConstants.Launch.contentSpacing) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: DesignConstants.Launch.iconCornerRadius)
-                        .fill(Color.accentColor.opacity(DesignConstants.Launch.iconBackgroundOpacity))
-                        .frame(
-                            width: DesignConstants.Launch.iconSize,
-                            height: DesignConstants.Launch.iconSize
-                        )
-
-                    Image(systemName: "map.fill")
-                        .font(.system(size: DesignConstants.Launch.symbolSize, weight: .bold))
-                        .foregroundStyle(Color.accentColor)
-                }
+                Image("PicTrailLaunchLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(
+                        width: DesignConstants.Launch.iconSize,
+                        height: DesignConstants.Launch.iconSize
+                    )
+                    .clipShape(RoundedRectangle(
+                        cornerRadius: DesignConstants.Launch.iconCornerRadius,
+                        style: .continuous
+                    ))
+                    .shadow(
+                        color: Color.black.opacity(DesignConstants.Launch.iconShadowOpacity),
+                        radius: DesignConstants.Launch.iconShadowRadius,
+                        y: DesignConstants.Launch.iconShadowYOffset
+                    )
 
                 VStack(spacing: 6) {
-                    Text("MemoryMap")
+                    Text("PicTrail")
                         .font(.title.bold())
 
                     Text("地図で開く、あなたの写真フォルダ。")
@@ -32,7 +36,7 @@ struct LaunchScreenView: View {
             .padding(32)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("MemoryMap")
+        .accessibilityLabel("PicTrail")
     }
 }
 

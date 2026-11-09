@@ -28,7 +28,7 @@ struct PhotoLoadModeSettingsView: View {
                 } header: {
                     Text("表示モード")
                 } footer: {
-                    Text("OSの写真アクセス許可とは別の、MemoryMap内の読み込み設定です。写真本体は保存しません。")
+                    Text("OSの写真アクセス許可とは別の、PicTrail内の読み込み設定です。写真本体は保存しません。")
                 }
 
                 if viewModel.authorizationStatus == .limited {

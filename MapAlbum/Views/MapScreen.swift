@@ -13,7 +13,7 @@ struct MapScreen: View {
                 Map(position: $viewModel.cameraPosition) {
                     ForEach(viewModel.annotationItems) { item in
                         Annotation("", coordinate: item.coordinate) {
-                            switch item {
+                             switch item {
                             case let .photo(photo):
                                 MapPhotoAnnotationView(
                                     photo: photo,

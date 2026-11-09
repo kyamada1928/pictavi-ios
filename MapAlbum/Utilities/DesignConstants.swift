@@ -86,9 +86,10 @@ enum DesignConstants {
         static let displayNanoseconds: UInt64 = 850_000_000
         static let contentSpacing: CGFloat = 18
         static let iconSize: CGFloat = 76
-        static let symbolSize: CGFloat = 34
         static let iconCornerRadius: CGFloat = 20
-        static let iconBackgroundOpacity: CGFloat = 0.14
+        static let iconShadowOpacity: CGFloat = 0.16
+        static let iconShadowRadius: CGFloat = 10
+        static let iconShadowYOffset: CGFloat = 4
     }
 
     enum Performance {

@@ -9,7 +9,7 @@ struct OnboardingView: View {
             Spacer()
 
             VStack(spacing: 12) {
-                Text("MemoryMap")
+                Text("PicTrail")
                     .font(.largeTitle.bold())
 
                 Text("地図で開く、あなたの写真フォルダ。")
@@ -18,10 +18,10 @@ struct OnboardingView: View {
             }
 
             VStack(alignment: .leading, spacing: 14) {
-                InfoRow(text: "写真に保存されている撮影場所を使って、写真を地図上に表示します。")
-                InfoRow(text: "写真や位置情報は端末内で処理され、サーバーには送信しません。")
-                InfoRow(text: "現在地は取得しません。")
-                InfoRow(text: "利用には写真ライブラリへのアクセス許可が必要です。")
+                InfoRow(text: "PicTrailでは、撮影場所付き写真を地図上に表示するために写真ライブラリを使用します。")
+                InfoRow(text: "写真本体は保存・アップロードされません。")
+                InfoRow(text: "次の画面で、PicTrailがアクセスできる写真の範囲を選択できます。")
+                InfoRow(text: "現在地は、地図を現在地付近へ移動するために使用し、サーバーには送信しません。")
             }
             .padding(20)
             .background(.thinMaterial)
@@ -43,7 +43,7 @@ struct OnboardingView: View {
                     }
                 }
             } label: {
-                Text(viewModel.authorizationState == .denied || viewModel.authorizationState == .restricted ? "設定を開く" : "写真へのアクセスを許可する")
+                Text(viewModel.authorizationState == .denied || viewModel.authorizationState == .restricted ? "設定を開く" : "続ける")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)

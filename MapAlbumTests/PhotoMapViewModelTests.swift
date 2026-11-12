@@ -1,3 +1,4 @@
+import MapKit
 import Photos
 import XCTest
 @testable import MapAlbum
@@ -312,5 +313,40 @@ final class PhotoMapViewModelTests: XCTestCase {
 
         XCTAssertEqual(library.fetchCount, 1)
         XCTAssertEqual(viewModel.photos.map(\.id), ["a"])
+    }
+
+    // MARK: - REPUB-037 Map camera feedback loop
+
+    func testLoadedPhotosPositionCameraEvenIfMapReportedCameraFirst() async {
+        library.library = Fixtures.library(Fixtures.snapshot("a", 35, 135), Fixtures.snapshot("b", 36, 136))
+        let viewModel = makeViewModel()
+        // The map reports its first camera position before the photos finish loading.
+        let early = MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 10, longitude: 10),
+            span: MKCoordinateSpan(latitudeDelta: 80, longitudeDelta: 80)
+        )
+        viewModel.updateVisibleMapRect(LocationUtils.mapRectFromRegion(early), region: early)
+
+        await viewModel.refreshAuthorizationStatus()
+
+        // Left at `.automatic`, the map would re-frame to every annotation update and loop.
+        XCTAssertNotNil(viewModel.cameraPosition.region)
+    }
+
+    func testReloadDoesNotMoveCameraAgain() async {
+        library.library = Fixtures.library(Fixtures.snapshot("a", 35, 135), Fixtures.snapshot("b", 36, 136))
+        let viewModel = makeViewModel()
+        await viewModel.refreshAuthorizationStatus()
+        let userRegion = MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 35, longitude: 135),
+            span: MKCoordinateSpan(latitudeDelta: 0.5, longitudeDelta: 0.5)
+        )
+        viewModel.cameraPosition = .region(userRegion)
+
+        library.library = Fixtures.library(Fixtures.snapshot("a", 35, 135), Fixtures.snapshot("c", 60, 10))
+        await viewModel.loadPhotos()
+
+        XCTAssertEqual(viewModel.cameraPosition.region?.center.latitude, 35)
+        XCTAssertEqual(viewModel.cameraPosition.region?.span.latitudeDelta, 0.5)
     }
 }

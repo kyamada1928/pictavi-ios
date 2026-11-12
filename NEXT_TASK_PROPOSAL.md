@@ -1,8 +1,27 @@
 # NEXT_TASK_PROPOSAL
 
-Last updated: 2026-11-10
+Last updated: 2026-11-12
 
-## Candidate 1: Real-Device QA And Re-Release Of 1.0.1 (3)
+## Candidate 1: Upload 1.0.1 (4) To TestFlight And Run Real-Device QA
+
+Status (2026-11-12):
+
+- The map camera loop fix (REPUB-037) and the index date-precision fix are committed on `release/1.0.1`, and `1.0.1 (4)` is archived from that commit. Build 4 is a re-release candidate only.
+- Build 3 must not be distributed or submitted.
+
+Human steps:
+
+1. In Xcode Organizer, select `PicTrail-1.0.1-4-<commit>`, then Distribute App → App Store Connect → Upload (re-signs for distribution).
+2. Install `1.0.1 (4)` from TestFlight on the iPhone that hung (iOS 27.2.1), keeping the existing TestFlight data.
+3. Run the QA in Candidate 2, adding:
+   - Launch: the spinner disappears and the map can be panned/zoomed within a few seconds.
+   - Go to the home screen and come back several times: no crash (no new `0x8BADF00D` in Settings > Privacy & Security > Analytics Data).
+   - Limited access: switch in Settings, use 「選択を変更」, return to the app.
+   - A fresh install (delete only on a separate test device, or confirm with the owner first): the explanation screen appears before the system photo prompt.
+4. Delete the diagnostic apps (PT Diag B3 / PT Diag v1.0 / PT Diag Fix) after QA.
+5. Re-release Go only after QA, the privacy policy update (REPUB-031), and Apple review.
+
+## Candidate 2: Real-Device QA And Re-Release Of 1.0.1 (after REPUB-037)
 
 Goal:
 

@@ -50,6 +50,7 @@ final class PhotoMapViewModel: ObservableObject {
     private var contentGeneration = 0
     private var hasAppliedInitialAuthorization = false
     private var hasEnteredBackground = false
+    private var hasPositionedInitialCamera = false
 
     init(
         service: PhotoLibraryProviding = PhotoLibraryService(),
@@ -606,10 +607,14 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     private func updateInitialCameraIfNeeded() {
-        guard visibleRegion == nil, let region = LocationUtils.region(fitting: photos.map(\.coordinate)) else {
+        // Keyed on its own flag, not on `visibleRegion == nil`: the map usually reports its first camera change
+        // before the photos finish loading. Left at `.automatic`, the map re-frames itself after every annotation
+        // update while the annotations are derived from the visible region, and the two can feed each other forever.
+        guard !hasPositionedInitialCamera, let region = LocationUtils.region(fitting: photos.map(\.coordinate)) else {
             return
         }
 
+        hasPositionedInitialCamera = true
         cameraPosition = .region(region)
         visibleRegion = region
         visibleCenter = region.center

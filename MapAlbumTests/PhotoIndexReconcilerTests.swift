@@ -44,4 +44,14 @@ final class PhotoIndexReconcilerTests: XCTestCase {
 
         XCTAssertEqual(result, records)
     }
+
+    func testIgnoresSubSecondDateDifferenceFromStoredIndex() {
+        // The index stores whole seconds; PhotoKit reports fractional seconds.
+        let records = [Fixtures.record("a", 35)]
+        let snapshots = Fixtures.library(Fixtures.snapshot("a", 35, date: Fixtures.baseDate.addingTimeInterval(0.9)))
+
+        let result = PhotoIndexReconciler.reconcile(records, with: snapshots, now: now)
+
+        XCTAssertEqual(result, records)
+    }
 }

@@ -221,6 +221,7 @@ Lint command:
 - No IAP / StoreKit implementation is integrated.
 - The previous onboarding wording issue about current location has been corrected. The app now explains that current location is used to move the map near the user's current location and is not sent to a server.
 - `1.0 (1)` was rejected under Guideline 5.1.1(iv); `1.0 (2)` was approved and released, then distribution was paused. Current work is the `1.0.1 (3)` re-release track in `docs/GO_LIVE_WBS.md`.
+- **2026-11-11: TestFlight `1.0.1 (3)` hung at launch and was killed by the watchdog on a real iPhone (iOS 27.2.1, REPUB-037). Build 3 must not be used for re-release.** Root cause (2026-11-12, confirmed on device): `Map` camera left at `.automatic` + annotations derived from the visible region = endless re-framing loop; also present in `1.0 (2)`. Fixed (`hasPositionedInitialCamera`), together with the index date-precision fix; both committed on `release/1.0.1` and archived as `1.0.1 (4)` (re-release candidate; TestFlight upload and QA pending). Unit tests: 27.
 - Future full scan monetization must be re-evaluated before App Store production release:
   - Free version may show ads in the full scan flow.
   - Paid one-time purchase, if adopted, should remove ads only and must not imply faster scanning.

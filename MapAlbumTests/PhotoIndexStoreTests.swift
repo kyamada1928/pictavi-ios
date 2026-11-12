@@ -26,6 +26,20 @@ final class PhotoIndexStoreTests: XCTestCase {
         XCTAssertEqual(loaded, records)
     }
 
+    func testReloadedIndexIsUnchangedAfterReconcilingWithPhotoKitDates() async throws {
+        // Regression: every launch rewrote the whole index because saved dates lost their fractional seconds.
+        let photoKitDate = Fixtures.baseDate.addingTimeInterval(0.25)
+        try await store.save(records: [Fixtures.record("a", 35, date: photoKitDate)], token: store.makeWriteToken())
+        let loaded = await store.loadRecords()
+
+        let reconciled = PhotoIndexReconciler.reconcile(
+            loaded,
+            with: Fixtures.library(Fixtures.snapshot("a", 35, date: photoKitDate))
+        )
+
+        XCTAssertEqual(reconciled, loaded)
+    }
+
     func testSavedIndexIsExcludedFromBackup() async throws {
         try await store.save(records: [Fixtures.record("a", 35)], token: store.makeWriteToken())
 

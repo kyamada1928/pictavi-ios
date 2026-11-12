@@ -79,7 +79,7 @@ enum PhotoIndexReconciler {
 
             let isUnchanged = coordinate.latitude == record.latitude
                 && coordinate.longitude == record.longitude
-                && snapshot.creationDate == record.creationDate
+                && isSameStoredDate(snapshot.creationDate, record.creationDate)
             if isUnchanged {
                 return record
             }
@@ -92,6 +92,19 @@ enum PhotoIndexReconciler {
                 mediaType: record.mediaType,
                 lastIndexedAt: now
             )
+        }
+    }
+
+    /// The index stores dates as ISO 8601 without fractional seconds, while PhotoKit dates keep them.
+    /// Without this tolerance every saved record looks changed and the whole index is rewritten on each launch.
+    private static func isSameStoredDate(_ lhs: Date?, _ rhs: Date?) -> Bool {
+        switch (lhs, rhs) {
+        case (nil, nil):
+            return true
+        case let (lhs?, rhs?):
+            return abs(lhs.timeIntervalSince(rhs)) < 1
+        default:
+            return false
         }
     }
 }

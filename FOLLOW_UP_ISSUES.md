@@ -109,6 +109,20 @@ Move items into GitHub Issues when they are ready for planning.
   - `DECISIONS.md`
 - Needs human decision: Yes
 
+### FUP-20261111-001 - Launch Loading Hang On TestFlight 1.0.1 (3)
+
+- Status: Fixed (2026-11-12; committed on `release/1.0.1`, included in `1.0.1 (4)`; TestFlight QA pending)
+- Source: TestFlight report, 2026-11-11
+- Description: On a real iPhone (iOS 27.2.1), `1.0.1 (3)` stays on 「写真を読み込んでいます」 at launch, and is killed by the watchdog (`0x8BADF00D`) after going to the background. Device logs show continuous SwiftUI `Map` updates on the main thread and memory growing to 3.1 GB (see REPUB-037). `1.0 (2)` was verified on iOS 26.5, not on 27.2.1. Not reproduced on the simulator (fresh install Full/Limited, v1.0 (2) → 1.0.1 update, 26,205-record full-scan index). A related bug was found and fixed: the whole index was rewritten on every launch because stored dates lack fractional seconds.
+- Suggested next step: `NEXT_TASK_PROPOSAL.md` Candidate 1.
+- Needs human decision: No (needs device logs)
+
+### FUP-20261111-002 - Loading Failure Message And Retry (1.0.1 candidate)
+
+- Status: Open
+- Description: The loading overlay has no timeout, error state, or retry. Nothing fails today (PhotoKit calls return no errors), so a timeout needs a decision on what counts as failure. Decide after REPUB-037's cause is known.
+- Needs human decision: Yes
+
 ### FUP-20261110-002 - Reflect Photos Library Changes While Running (v1.1)
 
 - Status: Open

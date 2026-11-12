@@ -1655,3 +1655,99 @@ Results:
 #### Risks
 
 - Whether the Limited picker or Settings round trip produces the expected scene phases is verified only by tests; real-device QA remains required.
+
+### 2026-11-11 - Launch Loading Hang Investigation And Index Date Precision Fix
+
+#### Summary
+
+- Investigated the TestFlight `1.0.1 (3)` report that launch stays on 「写真を読み込んでいます」.
+- Not reproduced on a dedicated simulator (PicTrail-Repro, iOS 27.2, synthetic geotagged photos only): fresh install Full and Limited via the real permission dialog (temporary XCUITest in a scratch copy), already-authorized quick mode (1,200 photos), and the real `v1.0 (2)` → `1.0.1 (3)` Release update with full-scan mode and a 26,205-record index.
+- Static review: every `loadPhotos` path that returns early is superseded by `beginContentUpdate()`, which clears `isLoading`. No path that leaves `isLoading` true without a pending `await` was found.
+- Found and fixed a real bug: the index stores ISO 8601 dates without fractional seconds, while PhotoKit dates keep them. `PhotoIndexReconciler` therefore treated almost every record as changed and the whole index was rewritten on every full-scan-mode launch (simulator: 1,202 of 1,205 records, only `lastIndexedAt` differed). Dates are now compared with a 1-second tolerance.
+- This fix is not shown to be the cause of the hang.
+
+#### Files
+
+- `MapAlbum/Models/PhotoIndexRecord.swift`
+- `MapAlbumTests/PhotoIndexReconcilerTests.swift` (`testIgnoresSubSecondDateDifferenceFromStoredIndex`)
+- `MapAlbumTests/PhotoIndexStoreTests.swift` (`testReloadedIndexIsUnchangedAfterReconcilingWithPhotoKitDates`)
+- Docs: `docs/GO_LIVE_WBS.md`, `NEXT_TASK_PROPOSAL.md`, `FOLLOW_UP_ISSUES.md`, `PROJECT_STATE.md`
+
+#### Verification
+
+- New tests failed before the fix (2 failures) and pass after.
+- Full suite: 25 tests, 25 passed, two consecutive runs (PicTrail-Repro simulator).
+- Debug and Release simulator builds succeeded.
+- Simulator, 26,205-record index, two launches: the index file was not rewritten (mtime unchanged). loadRecords 0.24–0.60 s, resolve 1.33–1.34 s.
+
+#### Risks
+
+- Root cause of the real-device hang is unknown; Build 3 must not be used. Build 4 not created.
+- Simulator synthetic photos are local, small, and not in iCloud; real libraries may behave differently.
+
+
+### 2026-11-12 - Watchdog Crash Analysis (Build 3, iOS 27.2.1)
+
+#### Summary
+
+- With the user's approval, copied PicTrail crash logs from the test iPhone (read-only, `devicectl ... systemCrashLogs`): 5 × `0x8BADF00D` and 1 × `cpu_resource`. Symbolicated them with the uploaded archive's dSYM (`MapAlbum 2026-11-10, 21.24.xcarchive`, UUID `949159FD`, which matches the crashing binary). The `build/PicTrail-1.0.1-3-23000ad.xcarchive` UUID (`AE3CB23D`) is not the uploaded binary.
+- Findings: the main thread keeps running SwiftUI `Map` updates (camera binding write-back, `MKMapView` configuration), 100% CPU for 90 s, memory 229 MB → 3.1 GB, thumbnail decoding on background threads. Root cause not identified.
+- `1.0 (2)` was verified when the device ran iOS 26.5; iOS 27.2.1 was first seen on 2026-11-10, so a Build 3 regression is not established.
+- Simulator (iOS 27.2) Time Profiler, Build 3 vs `1.0 (2)`, worldwide synthetic photos: no continuous update loop. Background snapshot hang 0.34–0.75 s (Build 3) vs 0.49 s (`1.0 (2)`).
+- No app code changed in this step.
+
+#### Next
+
+- `NEXT_TASK_PROPOSAL.md` Candidate 1: device facts, then a `1.0 (2)` vs Build 3 A/B, then Instruments on device.
+
+### 2026-11-12 - Map Camera Feedback Loop Fix (REPUB-037)
+
+#### Summary
+
+- Measured on the tester's iPhone (iOS 27.2.1, full access, quick mode), with approval:
+  - Time Profiler over all processes for the TestFlight app (no install): severe hang of 38.9 s from launch. The main thread repeats `Map` update → `-[MKMapView _updateFramingUsingSetRegionBlock:]` → annotation add/remove → `onMapCameraChange` → `updateVisibleMapRect`.
+  - Side-by-side diagnostic builds (`com.kokiyamada.PicTrail.diagb3` / `.diagv10` / `.diagfix`) log only counts and relative camera deltas.
+- Root cause:
+  - `updateInitialCameraIfNeeded()` was keyed on `visibleRegion == nil`. The map's first camera event arrives before the photos load, so the camera stayed `.automatic`.
+  - With `.automatic`, the map re-frames itself to fit every annotation update, while the annotations are rebuilt from the visible region. On the device this alternated between two regions (span ratio 0.948 ↔ 1.055) about 250 times per second.
+  - `1.0 (2)` behaves the same on the device, so this is not a Build 3 regression.
+- Fix: `hasPositionedInitialCamera`, so the camera leaves `.automatic` once photos are loaded. Later loads still do not move the camera.
+
+#### Files
+
+- `MapAlbum/ViewModels/PhotoMapViewModel.swift`
+- `MapAlbumTests/PhotoMapViewModelTests.swift` (`testLoadedPhotosPositionCameraEvenIfMapReportedCameraFirst`, `testReloadDoesNotMoveCameraAgain`)
+
+#### Verification
+
+- The first new test fails without the fix.
+- Full suite: 27 passed, two consecutive runs. Debug and Release simulator builds succeeded.
+- Device, 40–50 s from launch:
+  - B3 and v1.0: 9,950 and 9,200 loop cycles, CPU 140–167%, footprint growing to 1.5–1.6 GB.
+  - Fix: 4 `MapScreen` body updates, 3 annotation updates, 70 thumbnail requests, CPU about 0% after launch, footprint 160–245 MB, no hang. It survived a background/foreground round trip.
+
+#### Risks
+
+- Why `1.0 (2)` worked on iOS 26.5 is not verified; it may depend on MapKit `.automatic` behavior or on the photo set.
+- If the camera is set to `.automatic` elsewhere in future code, the loop could return.
+- A Map position binding backed by `@Published` remains; no further change made.
+
+### 2026-11-12 - 1.0.1 (4) Release Candidate
+
+#### Summary
+
+- Adopted the map camera loop fix and the index date-precision fix (human approval). Bumped `CURRENT_PROJECT_VERSION` to 4 (app target only).
+- Committed on `release/1.0.1` and archived `1.0.1 (4)` from a clean `git archive` of that commit.
+
+#### Files
+
+- `MapAlbum.xcodeproj/project.pbxproj` (build 4)
+- Code and tests from the two fixes; docs.
+
+#### Verification
+
+- 27 unit tests, Debug and Release builds, Archive verification: see the 2026-11-12 Build 4 report.
+
+#### Risks
+
+- Build 4 is not verified on a device via TestFlight yet. Re-release stays No-Go until QA, the privacy policy update, and Apple review.

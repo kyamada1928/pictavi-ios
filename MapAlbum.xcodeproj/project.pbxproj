@@ -7,11 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		101B2AF12C27A00100000001 /* PhotosUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 101B2AF02C27A00100000001 /* PhotosUI.framework */; };
 		201B2A022C27A00100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 201B2A012C27A00100000001 /* PrivacyInfo.xcprivacy */; };
 		201B2A302C27A00100000001 /* TestDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A202C27A00100000001 /* TestDoubles.swift */; };
 		201B2A312C27A00100000001 /* PhotoMapViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */; };
 		201B2A322C27A00100000001 /* PhotoIndexStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */; };
 		201B2A332C27A00100000001 /* PhotoIndexReconcilerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */; };
+		201B2A342C27A00100000001 /* PhotoLibraryLinkageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A242C27A00100000001 /* PhotoLibraryLinkageTests.swift */; };
 		101B2AA02C27A00100000001 /* MapAlbumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A902C27A00100000001 /* MapAlbumApp.swift */; };
 		101B2AA12C27A00100000001 /* PhotoAssetItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A912C27A00100000001 /* PhotoAssetItem.swift */; };
 		101B2AA22C27A00100000001 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A922C27A00100000001 /* PhotoLibraryService.swift */; };
@@ -58,12 +60,14 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		101B2AF02C27A00100000001 /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
 		201B2A012C27A00100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		201B2A102C27A00100000001 /* MapAlbumTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MapAlbumTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		201B2A202C27A00100000001 /* TestDoubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestDoubles.swift; sourceTree = "<group>"; };
 		201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMapViewModelTests.swift; sourceTree = "<group>"; };
 		201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIndexStoreTests.swift; sourceTree = "<group>"; };
 		201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIndexReconcilerTests.swift; sourceTree = "<group>"; };
+		201B2A242C27A00100000001 /* PhotoLibraryLinkageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryLinkageTests.swift; sourceTree = "<group>"; };
 		101B2A802C27A00100000001 /* MapAlbum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapAlbum.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		101B2A902C27A00100000001 /* MapAlbumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapAlbumApp.swift; sourceTree = "<group>"; };
 		101B2A912C27A00100000001 /* PhotoAssetItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAssetItem.swift; sourceTree = "<group>"; };
@@ -106,6 +110,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				101B2AF12C27A00100000001 /* PhotosUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,8 +129,17 @@
 			children = (
 				101B2A892C27A00100000001 /* MapAlbum */,
 				201B2A112C27A00100000001 /* MapAlbumTests */,
+				101B2AF22C27A00100000001 /* Frameworks */,
 				101B2A812C27A00100000001 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		101B2AF22C27A00100000001 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				101B2AF02C27A00100000001 /* PhotosUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		101B2A812C27A00100000001 /* Products */ = {
@@ -226,6 +240,7 @@
 				201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */,
 				201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */,
 				201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */,
+				201B2A242C27A00100000001 /* PhotoLibraryLinkageTests.swift */,
 			);
 			path = MapAlbumTests;
 			sourceTree = "<group>";
@@ -373,6 +388,7 @@
 				201B2A312C27A00100000001 /* PhotoMapViewModelTests.swift in Sources */,
 				201B2A322C27A00100000001 /* PhotoIndexStoreTests.swift in Sources */,
 				201B2A332C27A00100000001 /* PhotoIndexReconcilerTests.swift in Sources */,
+				201B2A342C27A00100000001 /* PhotoLibraryLinkageTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -392,7 +408,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 557T5YD66D;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MapAlbum/Info.plist;
@@ -417,7 +433,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 557T5YD66D;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MapAlbum/Info.plist;

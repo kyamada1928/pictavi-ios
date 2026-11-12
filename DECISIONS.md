@@ -250,3 +250,32 @@ Do not silently decide product, privacy, monetization, or automation policy when
   - Saved index is excluded from device backups.
 - Consequences: Re-allowing access after denial requires a new full scan. The public privacy policy must describe retention and deletion.
 - Follow-up: Update `https://kyamada1928.github.io/pictrail-legal/privacy.html` (REPUB-031).
+
+### DEC-20261113-001 - Language Selection For English Support (1.1)
+
+- Status: Proposed
+- Context: The user wants English support, choosing Japanese or English automatically (suggested: from the IP address), plus a manual switch in Settings.
+- Options:
+  - IP-based country lookup: requires sending the IP address to an external service, conflicts with App Privacy "no data collected" and the privacy policy, and is wrong under VPN or while travelling. Not recommended.
+  - Follow the iOS preferred language (standard, on-device). Recommended. The fallback for languages other than ja/en is English, or Japanese when the device region is JP.
+  - Manual switch, option A: open the iOS per-app language setting (Apple-recommended, minimal code).
+  - Manual switch, option B: an in-app language override (`.environment(\.locale)` + `String(localized:locale:)`). The permission prompts and some formats still follow the iOS language.
+- Recommendation: iOS language + option A.
+- Details: `docs/FEATURE_PLAN_LOCALIZATION_AND_ADS.md` §1.
+- Needs human decision: Yes
+
+### DEC-20261113-002 - Full Scan Ads: Scope, Timing, And Tracking
+
+- Status: Proposed (refines DEC-20260712-001)
+- Context: The user wants ads during full scan and wants the application/preparation steps organized now.
+- Decide:
+  - Whether to adopt ads, and in which version (recommended: after the 1.0.1 re-release, separate from English if possible).
+  - Network: AdMob recommended.
+  - Format: one banner or native ad on the scan progress screen; no interstitial or rewarded ads.
+  - Tracking: start with non-personalized ads only, without ATT.
+  - Distribution outside Japan, which requires UMP consent for EEA/UK/CH.
+  - Whether to add paid ad removal (IAP) later.
+- Consequences: App Privacy changes from "no data collected". The privacy policy (JA/EN), `app-ads.txt` at the developer site root, AdMob account and tax setup, Info.plist SKAdNetwork entries, and review notes are all required.
+- Constraints kept: no photos, locations, or photo metadata are passed to ad SDKs; ads are never a condition for scanning.
+- Details: `docs/FEATURE_PLAN_LOCALIZATION_AND_ADS.md` §2.
+- Needs human decision: Yes

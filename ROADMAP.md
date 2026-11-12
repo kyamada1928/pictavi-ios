@@ -56,6 +56,12 @@ Implemented:
 5. User-facing "delete saved index" setting
 6. Build/test CI
 
+## Planned For 1.1+ (2026-11-13, not started)
+
+- English localization (iOS language; manual switch per DEC-20261113-001)
+- Full scan ads (DEC-20261113-002; external setup AD-01..AD-10)
+- Plan: `docs/FEATURE_PLAN_LOCALIZATION_AND_ADS.md`
+
 ## Post-MVP Improvement Candidates
 
 1. Incremental photo index updates

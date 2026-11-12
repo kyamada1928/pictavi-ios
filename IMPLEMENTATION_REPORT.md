@@ -1751,3 +1751,27 @@ Results:
 #### Risks
 
 - Build 4 is not verified on a device via TestFlight yet. Re-release stays No-Go until QA, the privacy policy update, and Apple review.
+
+### 2026-11-13 - Limited Picker Crash Fix And 1.0.1 (5)
+
+#### Summary
+
+- TestFlight `1.0.1 (4)` crash logs (2 × SIGABRT): `-[PHPhotoLibrary presentLimitedLibraryPickerFromViewController:completionHandler:]: unrecognized selector`, from 「選択写真を変更」 → `openLimitedPhotoPicker()`.
+- Cause: PhotosUI.framework was not linked. `import PhotosUI` was used only for a category method, so the linker dropped it. `otool -L`: not linked in 1.0 (2), 3, or 4.
+- Fix: link PhotosUI.framework explicitly in the app target (Frameworks build phase). Build number 5.
+- Planned (not implemented): English support and full scan ads; see `docs/FEATURE_PLAN_LOCALIZATION_AND_ADS.md`.
+
+#### Files
+
+- `MapAlbum.xcodeproj/project.pbxproj` (PhotosUI link, build 5, new test file)
+- `MapAlbumTests/PhotoLibraryLinkageTests.swift`
+- Docs: `docs/FEATURE_PLAN_LOCALIZATION_AND_ADS.md` (new), `DECISIONS.md`, `ROADMAP.md`, `docs/GO_LIVE_WBS.md`, `NEXT_TASK_PROPOSAL.md`, `FOLLOW_UP_ISSUES.md`, `PROJECT_STATE.md`
+
+#### Verification
+
+- `PhotoLibraryLinkageTests` failed before the fix and passes after.
+- 28 tests pass in two consecutive runs. Debug and Release builds link PhotosUI (Release binary, Debug `MapAlbum.debug.dylib`).
+
+#### Risks
+
+- The picker itself is verified only by the runtime selector check; it still needs a check on the device under Limited access.

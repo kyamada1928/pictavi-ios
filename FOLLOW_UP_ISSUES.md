@@ -123,6 +123,19 @@ Move items into GitHub Issues when they are ready for planning.
 - Description: The loading overlay has no timeout, error state, or retry. Nothing fails today (PhotoKit calls return no errors), so a timeout needs a decision on what counts as failure. Decide after REPUB-037's cause is known.
 - Needs human decision: Yes
 
+### FUP-20261113-001 - Limited Picker Crash (PhotosUI Not Linked)
+
+- Status: Fixed (2026-11-13; `1.0.1 (5)`; device check pending)
+- Source: TestFlight `1.0.1 (4)` crash logs, 2026-11-12 23:56 / 23:57
+- Description: Under Limited access, 「選択写真を変更」 crashed with `unrecognized selector presentLimitedLibraryPickerFromViewController:completionHandler:`. PhotosUI was not linked in any build since `1.0 (2)`, because only a category method was used. PhotosUI is now linked explicitly, with a regression test.
+- Needs human decision: No
+
+### FUP-20261113-002 - English Support And Full Scan Ads (1.1+)
+
+- Status: Planned
+- Description: See `docs/FEATURE_PLAN_LOCALIZATION_AND_ADS.md`, DEC-20261113-001, and DEC-20261113-002.
+- Needs human decision: Yes
+
 ### FUP-20261110-002 - Reflect Photos Library Changes While Running (v1.1)
 
 - Status: Open

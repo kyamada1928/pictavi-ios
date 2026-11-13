@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "101B2A7F2C27A00100000001"
-               BuildableName = "MapAlbum.app"
+               BuildableName = "PicTavi.app"
                BlueprintName = "MapAlbum"
                ReferencedContainer = "container:MapAlbum.xcodeproj">
             </BuildableReference>
@@ -56,7 +56,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "101B2A7F2C27A00100000001"
-            BuildableName = "MapAlbum.app"
+            BuildableName = "PicTavi.app"
             BlueprintName = "MapAlbum"
             ReferencedContainer = "container:MapAlbum.xcodeproj">
          </BuildableReference>
@@ -73,7 +73,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "101B2A7F2C27A00100000001"
-            BuildableName = "MapAlbum.app"
+            BuildableName = "PicTavi.app"
             BlueprintName = "MapAlbum"
             ReferencedContainer = "container:MapAlbum.xcodeproj">
          </BuildableReference>

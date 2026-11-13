@@ -10,7 +10,7 @@ The user-visible app name is `PicTrail`.
 The Bundle Identifier for TestFlight/App Store Connect is `com.kokiyamada.PicTrail`.
 The product concept is:
 
-> 地図で開く、あなたの写真フォルダ。
+> 思い出を地図でふりかえる（1.1 / PicTavi から。旧: 地図で開く、あなたの写真フォルダ。）
 
 The app processes photos and location metadata on device. There is no server login or cloud sync in the current implementation.
 

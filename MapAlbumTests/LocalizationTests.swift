@@ -44,6 +44,13 @@ final class LocalizationTests: XCTestCase {
         }
     }
 
+    /// Crash reports and analytics on the device show the executable and bundle name.
+    func testProcessAndBundleNamesUseCurrentAppName() {
+        XCTAssertEqual(appBundle.object(forInfoDictionaryKey: "CFBundleName") as? String, "PicTavi")
+        XCTAssertEqual(appBundle.object(forInfoDictionaryKey: "CFBundleExecutable") as? String, "PicTavi")
+        XCTAssertEqual(appBundle.bundleURL.lastPathComponent, "PicTavi.app")
+    }
+
     func testPermissionDescriptionsAreLocalized() throws {
         for localization in ["ja", "en"] {
             let info = try strings(table: "InfoPlist", localization: localization)

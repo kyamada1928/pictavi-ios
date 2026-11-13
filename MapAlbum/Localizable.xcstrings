@@ -460,16 +460,6 @@
         }
       }
     },
-    "地図で開く、あなたの写真フォルダ。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your photo library, opened on a map."
-          }
-        }
-      }
-    },
     "地図を移動すると、この場所周辺の写真に切り替わります。": {
       "localizations": {
         "en": {

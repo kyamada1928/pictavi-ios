@@ -28,7 +28,7 @@ struct LaunchScreenView: View {
                     Text("PicTavi")
                         .font(.title.bold())
 
-                    Text("地図で開く、あなたの写真フォルダ。")
+                    Text("思い出を地図でふりかえる")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }

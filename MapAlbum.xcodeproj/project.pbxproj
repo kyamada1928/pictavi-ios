@@ -77,7 +77,7 @@
 		201B2A242C27A00100000001 /* PhotoLibraryLinkageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryLinkageTests.swift; sourceTree = "<group>"; };
 		201B2A262C27A00100000001 /* AdsConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsConfigurationTests.swift; sourceTree = "<group>"; };
 		201B2A252C27A00100000001 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
-		101B2A802C27A00100000001 /* MapAlbum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapAlbum.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		101B2A802C27A00100000001 /* PicTavi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PicTavi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		101B2A902C27A00100000001 /* MapAlbumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapAlbumApp.swift; sourceTree = "<group>"; };
 		101B2A912C27A00100000001 /* PhotoAssetItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAssetItem.swift; sourceTree = "<group>"; };
 		101B2A922C27A00100000001 /* PhotoLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryService.swift; sourceTree = "<group>"; };
@@ -155,7 +155,7 @@
 		101B2A812C27A00100000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				101B2A802C27A00100000001 /* MapAlbum.app */,
+				101B2A802C27A00100000001 /* PicTavi.app */,
 				201B2A102C27A00100000001 /* MapAlbumTests.xctest */,
 			);
 			name = Products;
@@ -279,7 +279,7 @@
 				101B2AF82C27A00100000001 /* GoogleMobileAds */,
 			);
 			productName = MapAlbum;
-			productReference = 101B2A802C27A00100000001 /* MapAlbum.app */;
+			productReference = 101B2A802C27A00100000001 /* PicTavi.app */;
 			productType = "com.apple.product-type.application";
 		};
 		201B2A502C27A00100000001 /* MapAlbumTests */ = {
@@ -448,7 +448,8 @@
 				);
 				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = MapAlbum;
+				PRODUCT_NAME = PicTavi;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -475,7 +476,8 @@
 				);
 				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = MapAlbum;
+				PRODUCT_NAME = PicTavi;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -613,7 +615,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MapAlbum.app/MapAlbum";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PicTavi.app/PicTavi";
 			};
 			name = Debug;
 		};
@@ -632,7 +634,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MapAlbum.app/MapAlbum";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PicTavi.app/PicTavi";
 			};
 			name = Release;
 		};

@@ -127,3 +127,20 @@
 - `LocationUtils.visiblePhotos` が、絞り込む前の範囲内の件数（`candidates.count`）も返すようにした。`PhotoMapViewModel.visiblePhotoCount` を表示する。地図の移動が止まった時に一度だけ全件を見ている既存の処理の中で数えるので、計算は増えない。
 - テスト: `testVisiblePhotoCountCountsEveryPhotoInViewNotJustTheTray`（範囲内50枚に対し、トレイは30枚、件数は50）。権限を取り消すと0に戻ることも確認している。
 
+## 7. 「PicTavi」への改名（2026-11-13）
+
+- Bundle ID は `com.kokiyamada.PicTrail` のまま（既存アプリのアップデートとして配信）。Xcode のプロジェクト名・ターゲット名、アセットのファイル名、コード中のコメントは変えていない（ユーザーには見えないため）。
+- ホーム画面の表示名: `CFBundleDisplayName = PicTavi`（日本語・英語とも）。
+- 初回起動画面: アプリ名「PicTavi」、見出し「思い出を地図でふりかえる / Photo Map」、指定の説明文、「続ける / Continue」。
+  - 案内カードのうち、用途と写真の選択に関する2行は説明文と重なり、旧名も含むので削除した。プライバシーに関する2行（写真本体は保存・アップロードしない、現在地はサーバーに送らない）は、権限を求める前の説明として残した。
+- 旧名を新名に置き換えた、ユーザーに見える文言:
+  - 起動画面のアプリ名
+  - 設定タブの説明文（日英）
+  - 英語のエラー文言2件
+  - 英語の写真の権限説明
+- 起動画面のキャッチコピー「地図で開く、あなたの写真フォルダ。」は旧名を含まないので、変えていない。
+- テスト:
+  - `testHomeScreenNameIsPicTaviInEveryLanguage` を追加した。全38件成功。
+  - UI 確認: iPhone SE（第3世代）と iPhone 17 の日本語・英語。画面内に収まること、ボタンを押す前に権限ダイアログが出ないこと、ホーム画面の名前を確認した。
+- 掲載名: 日本語「PicTavi：思い出を地図でふりかえる」、英語「PicTavi: Photo Map」（`docs/APP_STORE_METADATA_v1.1.md`）。
+

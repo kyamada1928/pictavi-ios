@@ -22,7 +22,7 @@ final class LocalizationTests: XCTestCase {
         let japanese = try strings(table: "Localizable", localization: "ja")
         let english = try strings(table: "Localizable", localization: "en")
         let englishPlurals = try pluralKeys(localization: "en")
-        let untranslated: Set = ["PicTrail", "OK", "%lld"]
+        let untranslated: Set = ["PicTavi", "OK", "%lld"]
 
         let missing = Set(japanese.keys).subtracting(english.keys).subtracting(englishPlurals).subtracting(untranslated)
         XCTAssertEqual(missing, [])
@@ -34,6 +34,14 @@ final class LocalizationTests: XCTestCase {
 
         let leftovers = english.filter { $0.value.range(of: "[ぁ-んァ-ヶ一-龠]", options: .regularExpression) != nil }
         XCTAssertEqual(leftovers, [:])
+    }
+
+    func testHomeScreenNameIsPicTaviInEveryLanguage() throws {
+        XCTAssertEqual(appBundle.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String, "PicTavi")
+        for localization in ["ja", "en"] {
+            let info = try strings(table: "InfoPlist", localization: localization)
+            XCTAssertEqual(info["CFBundleDisplayName", default: "PicTavi"], "PicTavi", localization)
+        }
     }
 
     func testPermissionDescriptionsAreLocalized() throws {

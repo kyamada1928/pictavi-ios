@@ -25,7 +25,7 @@ struct LaunchScreenView: View {
                     )
 
                 VStack(spacing: 6) {
-                    Text("PicTrail")
+                    Text("PicTavi")
                         .font(.title.bold())
 
                     Text("地図で開く、あなたの写真フォルダ。")
@@ -36,7 +36,7 @@ struct LaunchScreenView: View {
             .padding(32)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("PicTrail")
+        .accessibilityLabel("PicTavi")
     }
 }
 

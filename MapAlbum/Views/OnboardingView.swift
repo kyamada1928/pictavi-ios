@@ -9,18 +9,22 @@ struct OnboardingView: View {
             Spacer()
 
             VStack(spacing: 12) {
-                Text("PicTrail")
+                Text("PicTavi")
                     .font(.largeTitle.bold())
 
-                Text("地図で開く、あなたの写真フォルダ。")
+                Text("思い出を地図でふりかえる")
                     .font(.title3.weight(.semibold))
                     .multilineTextAlignment(.center)
+
+                Text("撮影場所が記録された写真を地図に並べて、旅先や日常の思い出をふりかえれます。地図に表示したい写真だけを選ぶこともできます。")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             VStack(alignment: .leading, spacing: 14) {
-                InfoRow(text: "PicTrailでは、撮影場所付き写真を地図上に表示するために写真ライブラリを使用します。")
                 InfoRow(text: "写真本体は保存・アップロードされません。")
-                InfoRow(text: "次の画面で、PicTrailがアクセスできる写真の範囲を選択できます。")
                 InfoRow(text: "現在地は、地図を現在地付近へ移動するために使用し、サーバーには送信しません。")
             }
             .padding(20)

@@ -1,23 +1,33 @@
-# App Store 掲載情報の案（1.1、英語 / en-US）
+# App Store 掲載情報の案（1.1）
 
-状態: 案。現在の日本語版の掲載文は、このリポジトリには記録されていない。日本語版との整合は App Store Connect の画面で確認する。
+状態: 案。2026-11-13 に「PicTavi」へ改名した。Bundle ID は `com.kokiyamada.PicTrail` のままで、既存アプリのアップデートとして配信する。日本語版の掲載名以外の日本語の掲載文は、このリポジトリには記録されていない。
+
+## アプリ名（決定）
+
+| 項目 | 日本語（ja） | 英語（en-US） |
+|---|---|---|
+| App Store の掲載名（Name、30字以内） | PicTavi：思い出を地図でふりかえる（20字） | PicTavi: Photo Map（18字） |
+| ホーム画面の表示名（`CFBundleDisplayName`） | PicTavi | PicTavi |
+| 初回起動画面の見出し | 思い出を地図でふりかえる | Photo Map |
+
+以下は英語（en-US）の掲載文案。
 文字数の上限: 名前とサブタイトルは各30字、プロモーションテキストは170字、キーワードは100字、説明文は4000字。
 
 ## Name
 
-PicTrail
+PicTavi: Photo Map
 
 ## Subtitle（30字以内）
 
-Your photo library on a map
+Your photo library on a map（※ 掲載名に「Photo Map」が入ったので、サブタイトルは別の切り口にする案がある。例: Revisit trips and memories）
 
 ## Promotional Text（170字以内）
 
-See where every photo was taken. PicTrail places your photos on a map, right on your iPhone. No account, no uploads.
+See where every photo was taken. PicTavi places your photos on a map, right on your iPhone. No account, no uploads.
 
 ## Description
 
-PicTrail opens your photo library on a map.
+PicTavi opens your photo library on a map.
 
 Photos that have a location appear where they were taken, grouped into clusters you can tap to zoom in. Move the map, and the tray at the bottom shows the photos from that area. Tap a photo to jump to the spot, or long-press to see it full size.
 
@@ -26,8 +36,8 @@ QUICK MODE AND FULL SCAN
 • Full Scan looks through your whole library on your device, so past trips and older photos appear too. The result is saved on your iPhone for next time.
 
 PRIVATE BY DESIGN
-• Photos are processed on your iPhone. PicTrail never uploads your photos or their locations.
-• You choose which photos PicTrail can see, and you can change that at any time.
+• Photos are processed on your iPhone. PicTavi never uploads your photos or their locations.
+• You choose which photos PicTavi can see, and you can change that at any time.
 • No account and no sign-in.
 
 MORE
@@ -35,7 +45,7 @@ MORE
 • Browse all photos with location in a grid.
 • Available in English and Japanese.
 
-PicTrail shows a small ad only while a full scan is running. Ads never use your photos or locations.
+PicTavi shows a small ad only while a full scan is running. Ads never use your photos or locations.
 
 ## Keywords（100字以内、カンマ区切り）
 
@@ -43,8 +53,8 @@ photo map,travel,memories,places,gallery,trip,album,location,geotag,camera roll,
 
 ## What's New in Version 1.1
 
-• PicTrail is now available in English.
-• The app follows your iPhone's language. You can change it in Settings > PicTrail > Language.
+• PicTrail is now PicTavi, and is available in English.
+• The app follows your iPhone's language. You can change it in Settings > Apps > PicTavi > Language.
 • A small banner ad is shown on the full scan screen. Your photos and locations are never shared with advertisers.
 
 ## URLs

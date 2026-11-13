@@ -87,28 +87,18 @@
     "OK": {
       "shouldTranslate": false
     },
-    "OSの写真アクセス許可とは別の、PicTrail内の読み込み設定です。写真本体は保存しません。": {
+    "OSの写真アクセス許可とは別の、PicTavi内の読み込み設定です。写真本体は保存しません。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This is PicTrail's own loading setting, separate from iOS photo access. Photo files are never saved."
+            "value": "This is PicTavi's own loading setting, separate from iOS photo access. Photo files are never saved."
           }
         }
       }
     },
-    "PicTrail": {
+    "PicTavi": {
       "shouldTranslate": false
-    },
-    "PicTrailでは、撮影場所付き写真を地図上に表示するために写真ライブラリを使用します。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PicTrail uses your photo library to show photos that have a location on a map."
-          }
-        }
-      }
     },
     "この端末では現在地を使用できません。": {
       "localizations": {
@@ -325,7 +315,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicTrail doesn't have access to your photos. Allow photo access in the Settings app."
+            "value": "PicTavi doesn't have access to your photos. Allow photo access in the Settings app."
           }
         }
       }
@@ -500,6 +490,16 @@
         }
       }
     },
+    "思い出を地図でふりかえる": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Map"
+          }
+        }
+      }
+    },
     "撮影地点へ移動": {
       "localizations": {
         "en": {
@@ -516,6 +516,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photo Location"
+          }
+        }
+      }
+    },
+    "撮影場所が記録された写真を地図に並べて、旅先や日常の思い出をふりかえれます。地図に表示したい写真だけを選ぶこともできます。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See where your photos were taken and revisit memories from trips and everyday life. You can choose which photos to show on the map."
           }
         }
       }
@@ -550,16 +560,6 @@
         }
       }
     },
-    "次の画面で、PicTrailがアクセスできる写真の範囲を選択できます。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On the next screen, you can choose which photos PicTrail can access."
-          }
-        }
-      }
-    },
     "現在の状態": {
       "localizations": {
         "en": {
@@ -575,7 +575,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "PicTrail isn't allowed to use your location. Allow location access in the Settings app."
+            "value": "PicTavi isn't allowed to use your location. Allow location access in the Settings app."
           }
         }
       }

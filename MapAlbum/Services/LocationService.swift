@@ -12,11 +12,11 @@ final class LocationService: NSObject, ObservableObject {
         var errorDescription: String? {
             switch self {
             case .denied:
-                return "現在地の使用が許可されていません。設定アプリで位置情報の使用を許可してください。"
+                return String(localized: "現在地の使用が許可されていません。設定アプリで位置情報の使用を許可してください。")
             case .restricted:
-                return "この端末では現在地を使用できません。"
+                return String(localized: "この端末では現在地を使用できません。")
             case .unavailable:
-                return "現在地を取得できませんでした。時間をおいてもう一度お試しください。"
+                return String(localized: "現在地を取得できませんでした。時間をおいてもう一度お試しください。")
             }
         }
     }

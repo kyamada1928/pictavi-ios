@@ -107,7 +107,7 @@ final class PhotoMapViewModel: ObservableObject {
         updateVisiblePhotos()
 
         if previewPhotos.isEmpty, errorMessage == nil {
-            self.errorMessage = "位置情報付きの写真が見つかりませんでした。"
+            self.errorMessage = String(localized: "位置情報付きの写真が見つかりませんでした。")
         }
     }
 
@@ -298,7 +298,7 @@ final class PhotoMapViewModel: ObservableObject {
                 guard isCurrent(generation) else { return }
                 isFullScanInProgress = false
                 fullScanTask = nil
-                errorMessage = "全件スキャンに失敗しました。時間をおいて再度お試しください。"
+                errorMessage = String(localized: "全件スキャンに失敗しました。時間をおいて再度お試しください。")
             }
         }
     }
@@ -506,7 +506,7 @@ final class PhotoMapViewModel: ObservableObject {
         updateInitialCameraIfNeeded()
 
         if loadedPhotos.isEmpty {
-            errorMessage = "位置情報付きの写真が見つかりませんでした。"
+            errorMessage = String(localized: "位置情報付きの写真が見つかりませんでした。")
         }
     }
 

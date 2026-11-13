@@ -151,10 +151,10 @@ struct MapScreen: View {
 
     private var photoCountLabel: String {
         if viewModel.isPhotoFetchLimited {
-            return "位置情報付き写真: \(viewModel.photos.count)枚+"
+            return String(localized: "位置情報付き写真: \(viewModel.photos.count)枚+")
         }
 
-        return "位置情報付き写真: \(viewModel.photos.count)枚"
+        return String(localized: "位置情報付き写真: \(viewModel.photos.count)枚")
     }
 
     private var fullScanPrompt: some View {

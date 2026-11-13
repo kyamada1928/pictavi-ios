@@ -9,18 +9,18 @@ enum PhotoLoadMode: String, Codable, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .quick1000:
-            return "高速モード"
+            return String(localized: "高速モード")
         case .fullScan:
-            return "全件スキャン"
+            return String(localized: "全件スキャン")
         }
     }
 
     var summary: String {
         switch self {
         case .quick1000:
-            return "最近の位置情報つき写真1000枚を表示します。"
+            return String(localized: "最近の位置情報つき写真1000枚を表示します。")
         case .fullScan:
-            return "写真ライブラリ全体を端末内でスキャンします。"
+            return String(localized: "写真ライブラリ全体を端末内でスキャンします。")
         }
     }
 }

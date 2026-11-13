@@ -1,0 +1,815 @@
+{
+  "sourceLanguage": "ja",
+  "strings": {
+    "%@枚": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
+    "%@枚中 %@枚を確認中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking %2$@ of %1$@ photos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@枚中 %2$@枚を確認中"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "shouldTranslate": false
+    },
+    "%lldパーセント": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld percent"
+          }
+        }
+      }
+    },
+    "%lld枚": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld枚の写真": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "OK": {
+      "shouldTranslate": false
+    },
+    "OSの写真アクセス許可とは別の、PicTrail内の読み込み設定です。写真本体は保存しません。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is PicTrail's own loading setting, separate from iOS photo access. Photo files are never saved."
+          }
+        }
+      }
+    },
+    "PicTrail": {
+      "shouldTranslate": false
+    },
+    "PicTrailでは、撮影場所付き写真を地図上に表示するために写真ライブラリを使用します。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PicTrail uses your photo library to show photos that have a location on a map."
+          }
+        }
+      }
+    },
+    "この端末では現在地を使用できません。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current location is not available on this device."
+          }
+        }
+      }
+    },
+    "この範囲: %lld枚": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In view: %lld"
+          }
+        }
+      }
+    },
+    "この範囲に写真はありません": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos in this area"
+          }
+        }
+      }
+    },
+    "キャンセル": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "タップするとこの写真群にズームします": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to zoom in on these photos"
+          }
+        }
+      }
+    },
+    "プライバシー": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "プライバシーポリシー": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
+          }
+        }
+      }
+    },
+    "上下にドラッグすると一覧の位置を大まかに移動します": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag up or down to move quickly through the list"
+          }
+        }
+      }
+    },
+    "上限%lld件まで表示中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing up to %lld photos"
+          }
+        }
+      }
+    },
+    "不明": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "位置情報つき写真": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos with location"
+          }
+        }
+      }
+    },
+    "位置情報つき写真 %@枚を検出": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos with location found: %@"
+          }
+        }
+      }
+    },
+    "位置情報付きの写真が見つかりませんでした。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos with location information were found."
+          }
+        }
+      }
+    },
+    "位置情報付き写真: %lld枚": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos with location: %lld"
+          }
+        }
+      }
+    },
+    "位置情報付き写真: %lld枚+": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos with location: %lld+"
+          }
+        }
+      }
+    },
+    "位置情報付き写真はありません": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos with location"
+          }
+        }
+      }
+    },
+    "保存済みインデックス": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved index"
+          }
+        }
+      }
+    },
+    "全件スキャン": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Scan"
+          }
+        }
+      }
+    },
+    "全件スキャンに失敗しました。時間をおいて再度お試しください。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The full scan failed. Please try again later."
+          }
+        }
+      }
+    },
+    "全件スキャンを実行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run Full Scan"
+          }
+        }
+      }
+    },
+    "写真は端末内で処理され、アップロードされません。地図表示に必要なメタデータだけを保存します。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos are processed on your device and never uploaded. Only the metadata needed for the map is saved."
+          }
+        }
+      }
+    },
+    "写真へのアクセスが許可されていません。設定アプリで写真アクセスを許可してください。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PicTrail doesn't have access to your photos. Allow photo access in the Settings app."
+          }
+        }
+      }
+    },
+    "写真を地図で表示": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show photo on map"
+          }
+        }
+      }
+    },
+    "写真を読み込んでいます": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading photos"
+          }
+        }
+      }
+    },
+    "写真アクセス": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Access"
+          }
+        }
+      }
+    },
+    "写真ライブラリをスキャン中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning your photo library"
+          }
+        }
+      }
+    },
+    "写真ライブラリ全体を端末内でスキャンします": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans your whole photo library on this device"
+          }
+        }
+      }
+    },
+    "写真ライブラリ全体を端末内でスキャンします。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans your whole photo library on this device."
+          }
+        }
+      }
+    },
+    "写真ライブラリ全体を端末内でスキャンします。過去の旅行や昔の写真も地図に表示できます。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans your whole photo library on this device, so past trips and older photos can appear on the map too."
+          }
+        }
+      }
+    },
+    "写真ライブラリ内に撮影場所を持つ写真があると、ここに表示されます。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos in your library that have a location will appear here."
+          }
+        }
+      }
+    },
+    "写真一覧": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "写真一覧の移動バー": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo list scroll bar"
+          }
+        }
+      }
+    },
+    "写真本体は保存・アップロードされません。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo files are never saved or uploaded."
+          }
+        }
+      }
+    },
+    "写真詳細": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Details"
+          }
+        }
+      }
+    },
+    "写真詳細を表示": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show photo details"
+          }
+        }
+      }
+    },
+    "地図": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map"
+          }
+        }
+      }
+    },
+    "地図で開く、あなたの写真フォルダ。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your photo library, opened on a map."
+          }
+        }
+      }
+    },
+    "地図を移動すると、この場所周辺の写真に切り替わります。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the map to see photos around that place."
+          }
+        }
+      }
+    },
+    "広告": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advertisement"
+          }
+        }
+      }
+    },
+    "撮影地点へ移動": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to where this photo was taken"
+          }
+        }
+      }
+    },
+    "撮影場所": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Location"
+          }
+        }
+      }
+    },
+    "撮影日時": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date Taken"
+          }
+        }
+      }
+    },
+    "最近の位置情報つき写真1000枚を表示します。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows your 1,000 most recent photos with location."
+          }
+        }
+      }
+    },
+    "最近の位置情報つき写真1000枚を表示します。すぐに使い始めたい方におすすめです。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows your 1,000 most recent photos with location. Best for getting started quickly."
+          }
+        }
+      }
+    },
+    "次の画面で、PicTrailがアクセスできる写真の範囲を選択できます。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the next screen, you can choose which photos PicTrail can access."
+          }
+        }
+      }
+    },
+    "現在の状態": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current Status"
+          }
+        }
+      }
+    },
+    "現在地の使用が許可されていません。設定アプリで位置情報の使用を許可してください。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PicTrail isn't allowed to use your location. Allow location access in the Settings app."
+          }
+        }
+      }
+    },
+    "現在地は、地図を現在地付近へ移動するために使用し、サーバーには送信しません。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your current location is used only to move the map near you, and is never sent to a server."
+          }
+        }
+      }
+    },
+    "現在地へ移動": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to current location"
+          }
+        }
+      }
+    },
+    "現在地を取得して地図を移動します": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gets your current location and moves the map there"
+          }
+        }
+      }
+    },
+    "現在地を取得できません": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't Get Current Location"
+          }
+        }
+      }
+    },
+    "現在地を取得できませんでした。時間をおいてもう一度お試しください。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't get your current location. Please try again later."
+          }
+        }
+      }
+    },
+    "現在選択されている写真だけを表示しています": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing only the photos you selected"
+          }
+        }
+      }
+    },
+    "現在選択されている写真だけを表示しています。表示対象を増やすには、写真の選択を変更してください。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing only the photos you selected. To show more, change your photo selection."
+          }
+        }
+      }
+    },
+    "経度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitude"
+          }
+        }
+      }
+    },
+    "続ける": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "緯度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latitude"
+          }
+        }
+      }
+    },
+    "表示モード": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display Mode"
+          }
+        }
+      }
+    },
+    "表示元": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        }
+      }
+    },
+    "表示言語": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "表示言語はiOSの設定アプリで変更できます。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change the app language in the iOS Settings app."
+          }
+        }
+      }
+    },
+    "言語": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "設定を開く": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "読み込みモード": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading Mode"
+          }
+        }
+      }
+    },
+    "過去の写真も地図に表示しますか？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show older photos on the map too?"
+          }
+        }
+      }
+    },
+    "選択を変更": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Selection"
+          }
+        }
+      }
+    },
+    "選択写真を変更": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Selected Photos"
+          }
+        }
+      }
+    },
+    "長押しすると写真詳細を表示します": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-press to show photo details"
+          }
+        }
+      }
+    },
+    "高速モード": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Mode"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

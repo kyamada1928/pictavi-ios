@@ -1,0 +1,38 @@
+{
+  "sourceLanguage": "ja",
+  "strings": {
+    "NSPhotoLibraryUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PicTrail uses the place where each photo was taken to show your photos on a map. Photos and location information are processed on your device. Photo files are not saved or sent anywhere."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真に保存されている撮影場所をもとに、写真を地図上に表示するために使用します。写真や位置情報は端末内で処理され、写真本体は保存・送信されません。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to move the map near your current location so you can find nearby photos. Your current location is used only on your device and is not sent to any server."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地図を現在地付近へ移動し、周辺の写真を見つけやすくするために使用します。現在地は端末内でのみ使用され、サーバーには送信されません。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

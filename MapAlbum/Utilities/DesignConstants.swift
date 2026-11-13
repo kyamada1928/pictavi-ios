@@ -104,7 +104,6 @@ enum DesignConstants {
 
     enum LoadMode {
         static let cardCornerRadius: CGFloat = 8
-        static let scanAdHeight: CGFloat = 120
     }
 
     enum Detail {

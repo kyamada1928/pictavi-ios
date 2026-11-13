@@ -33,7 +33,7 @@ struct PhotoTrayView: View {
 
     private var emptyState: some View {
         VStack(spacing: 6) {
-            Text(errorMessage ?? "この範囲に写真はありません")
+            (errorMessage.map { Text($0) } ?? Text("この範囲に写真はありません"))
                 .font(.callout.weight(.semibold))
             Text("地図を移動すると、この場所周辺の写真に切り替わります。")
                 .font(.footnote)

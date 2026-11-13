@@ -1,0 +1,117 @@
+# PicTrail 1.1: 日英対応と全件スキャン広告（実装・検証・申告の整理）
+
+作成日: 2026-11-13
+ブランチ: `feature/v1.1`（起点 `a822c31` = 実機QA済みの 1.0.1 (5)）
+状態: 実装済み、テスト広告で検証中。**本番広告への切り替え前**
+
+## 1. 日本語・英語対応
+
+### 1.1 仕組み
+
+- String Catalog
+  - `MapAlbum/Localizable.xcstrings`: 元の言語は ja。80キーすべてに en 訳がある。
+  - `MapAlbum/InfoPlist.xcstrings`: 写真・位置情報の権限説明の ja / en。
+- 表示言語は iOS の優先言語、または iOS 設定アプリの「アプリ別の言語」に従う。アプリ独自の言語設定は持たない。
+- 優先言語に ja も en も無い場合は英語になる（`CFBundleDevelopmentRegion = en`）。フランス語のシミュレーターで、英語で表示されることを確認済み。
+- 設定タブの「言語」に現在の表示言語を表示し、タップすると iOS の設定アプリ（PicTrail のページ）を開く。
+- 日付・数値: `formatted()` と `String(localized:)` は表示言語の書式に従う（例: `1,000+`、英語の日時表記）。
+- 英語の複数形: `%lld枚` と `%lld枚の写真` は one / other を使い分ける。整形済みの文字列を差し込む箇所は、複数形にならない言い回しにした。
+- 文言をキーにした箇所の修正: Onboarding の三項演算子、`InfoRow`・`ModeOptionView`・`DetailRow` の引数、ViewModel のエラー文言、`PhotoLoadMode`、`LocationService`。
+
+### 1.2 テスト
+
+- `LocalizationTests`（5件）:
+  - ja と en を同梱していること
+  - 対応外の言語のときは英語になること
+  - ja のキーすべてに en 訳があること
+  - en に日本語が残っていないこと
+  - 権限説明が ja / en の両方にあること
+- シミュレーターの UI 確認（en / fr / ja）: 地図、写真一覧、設定、全件スキャンの各画面がその言語で表示されることを確認した。
+
+## 2. 全件スキャンの進捗画面の AdMob バナー
+
+### 2.1 実装
+
+- SDK: Google Mobile Ads **13.11.0**（SPM で exact 指定）。依存として UMP 3.1.0 も入る。どちらも `Package.resolved` でリビジョンを固定している。
+  - 13.12.0 はリリースから2週間たっていないので採用していない。
+- 広告を出す場所は全件スキャンの進捗画面（`ScanAdView` → `FullScanProgressView`）の **320×50 バナー1枠だけ**。
+- SDK を `MobileAds.shared.start()` で起動するのは、進捗画面が初めて広告を必要としたときだけ。
+- `publisherPrivacyPersonalizationState = .disabled` で、非パーソナライズ広告に限定している。
+- 広告リクエストは `Request()` のみ。キーワード、コンテンツURL、位置情報は付けない。**写真、撮影位置、現在地、写真のメタデータを SDK に渡すコードは無い**（SDK の型を使っているのは `ScanAdView.swift` だけ）。
+- 読み込みに失敗したら広告枠を消す。読み込み中は透明。スキャン処理（`PhotoMapViewModel`）は広告をまったく参照しないので、広告が出なくてもスキャンは完了する。
+- Info.plist:
+  - `GADApplicationIdentifier = $(GAD_APPLICATION_IDENTIFIER)`
+  - `PicTrailFullScanBannerAdUnitID = $(PICTRAIL_FULL_SCAN_BANNER_AD_UNIT_ID)`
+  - `SKAdNetworkItems`（Google 公式の50件）
+  - `GADDelayAppMeasurementInit = true`
+- ビルド設定（Debug / Release とも、現在は **Google のサンプルID**）:
+  - `GAD_APPLICATION_IDENTIFIER = ca-app-pub-3940256099942544~1458002511`
+  - `PICTRAIL_FULL_SCAN_BANNER_AD_UNIT_ID = ca-app-pub-3940256099942544/2934735716`
+
+### 2.2 検証（シミュレーター、iOS 27.2）
+
+| 項目 | 結果 |
+|---|---|
+| 進捗画面にテストバナー（「Advertisement」ラベルと Test mode）が表示される | OK（en / ja） |
+| 大量の写真（29,206枚）の全件スキャン | 広告の初回読み込みより先にスキャンが終わり、広告は表示されないままスキャンが完了した（スキャンは広告を待たない） |
+| ATT ダイアログ | 一度も出ない（`NSUserTrackingUsageDescription` なし。アプリからも SDK からも ATT の要求なし） |
+| 起動から地図表示まで（スキャンなしで25秒） | SDK は `www.google.com` の到達性の監視（DNS 解決）だけを行う。**接続の確立とデータ送信は0件** |
+| ユニットテスト | 全36件成功（`AdsConfigurationTests` 3件: ATT 未宣言、ID 設定、SKAdNetwork） |
+
+注意: 写真が少ないとスキャンは数秒で終わるため、広告が表示される前に画面が閉じることが多い。収益を優先するなら、表示時間や SDK を起動するタイミングを見直す必要がある（今はプライバシーを優先し、進捗画面を開くまで起動しない）。
+
+## 3. ATT なし構成、地域ごとの同意要件、App Privacy、ポリシー
+
+### 3.1 ATT を出さない構成（検証済み）
+
+- アプリは `ATTrackingManager.requestTrackingAuthorization` を呼ばない。`NSUserTrackingUsageDescription` も持たない（テストで担保）。
+- ATT が未許可なので IDFA は取得できない。SDK は IDFV などのアプリ単位の識別子と、非パーソナライズの文脈広告を使う。
+- 自アプリの Privacy Manifest は `NSPrivacyTracking = false` のまま。
+
+### 3.2 配信地域ごとの同意要件（要判断）
+
+| 地域 | 要件 | 推奨 |
+|---|---|---|
+| 日本 | 個人情報保護法。電気通信事業法の外部送信規律は、事業の形態によっては対象になる | ポリシーに外部送信（送信先、送信される情報、目的）を明記する（下の改訂案に含めた） |
+| EEA・英国・スイス | Google の EU ユーザーの同意ポリシーにより、**Google 認定の CMP（UMP）で同意を取る必要がある**。同意が無い場合、配信される広告は限定的になるか、配信されない | 1.1 で日本以外にも配信するなら UMP の同意フローを実装する（UMP は導入済みで、未実装なのは呼び出し部分）。実装しないなら、この地域を配信対象から外す |
+| 米国の一部の州（CCPA/CPRA など） | 非パーソナライズで ATT なしなら「販売・共有」にあたる可能性は低い。ただし州法向けのメッセージ（UMP）を出すかは判断が必要 | AdMob の「米国の州の規制」の設定を確認する |
+| その他（ブラジルなど） | 各国の個人情報保護法に沿ってポリシーに記載する | ポリシーに一般的な記載をする |
+
+### 3.3 App Privacy の申告案（「データの収集なし」から変更が必要）
+
+根拠: Google Mobile Ads 13.11.0 に同梱の `PrivacyInfo.xcprivacy` と、Google の「Data disclosure」ページ。
+
+| Apple の分類 | データ | ユーザーとの紐付け | トラッキング | 目的 |
+|---|---|---|---|---|
+| 位置情報 | おおよその位置情報（IP から推定） | あり | なし | サードパーティ広告、アナリティクス |
+| 識別子 | デバイス ID | あり | **なし（ATT を要求しないため。※要確認）** | サードパーティ広告、アナリティクス |
+| 使用状況データ | 製品の操作 | あり | なし | サードパーティ広告、アナリティクス |
+| 使用状況データ | 広告データ | あり | なし | サードパーティ広告、アナリティクス |
+| 診断 | クラッシュデータ | なし | なし | アナリティクス |
+| 診断 | パフォーマンスデータ、その他の診断データ | なし | なし | サードパーティ広告、アナリティクス |
+
+※ SDK の Privacy Manifest では、デバイス ID が `tracking=true` になっている（IDFA を使える場合の想定）。PicTrail は ATT を要求しないので IDFA は使われず、トラッキングにはあたらないと判断した。この点は人間の判断（DEC-20261113-002）が必要。写真、撮影位置、現在地、写真メタデータはアプリから SDK に渡していないので、申告には含まない。
+
+### 3.4 ポリシーの改訂案
+
+`~/workplaces/pictrail-legal` のブランチ `policy-1.1`（ローカルのみ、未push）。1.1 を公開する時に反映する。
+
+## 4. 本番広告への切り替えでユーザーが操作する項目
+
+1. AdMob: アカウントを作り、支払いと税務情報を登録する。
+2. AdMob: アプリを追加する（App Store で公開後に紐付け。iOS、PicTrail）。→ **アプリ ID**（`ca-app-pub-…~…`）
+3. AdMob: 広告ユニット「バナー」を作る（例: Full scan banner）。→ **広告ユニット ID**（`ca-app-pub-…/…`）
+4. 2つの ID を共有してもらう。私が Release の `GAD_APPLICATION_IDENTIFIER` と `PICTRAIL_FULL_SCAN_BANNER_AD_UNIT_ID` を差し替える。Debug はサンプル ID のまま残す。
+5. `app-ads.txt`: App Store Connect の「マーケティング URL / デベロッパ Web サイト」のドメインの**ルート**に置く。今の legal ページは `kyamada1928.github.io/pictrail-legal/` にあるので、`https://kyamada1928.github.io/app-ads.txt`（ユーザーサイトのリポジトリ `kyamada1928.github.io`）が必要になる。
+6. AdMob → プライバシーとメッセージ: EEA・英国・スイスに配信するなら GDPR メッセージ（UMP）を作る。米国の州向けのメッセージも要否を判断する。
+7. AdMob → ブロックの管理: 広告コンテンツの評価の上限（例: PG）と、センシティブなカテゴリの除外を決める。
+8. App Store Connect → App のプライバシー: §3.3 の内容に更新する。
+9. App Store Connect → 年齢区分: 広告があることを踏まえて回答を見直す。
+10. プライバシーポリシー: `policy-1.1` を確認して公開する（1.1 のリリースに合わせる）。
+11. 審査メモ: 「広告は全件スキャンの進捗画面だけに表示する。スキャンの条件ではない。ATT は使わず、非パーソナライズ広告のみ」と書く。
+
+本番の ID に切り替えた後、開発中に本番の広告を何度もクリックしてはいけない（無効なトラフィックになる）。実機での確認は、AdMob のテストデバイスとして登録してから行う。
+
+## 5. App Store 掲載情報の英語案
+
+`docs/APP_STORE_METADATA_v1.1.md` を参照。

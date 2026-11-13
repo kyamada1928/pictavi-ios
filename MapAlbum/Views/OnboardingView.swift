@@ -43,7 +43,7 @@ struct OnboardingView: View {
                     }
                 }
             } label: {
-                Text(viewModel.authorizationState == .denied || viewModel.authorizationState == .restricted ? "設定を開く" : "続ける")
+                Text(viewModel.authorizationState == .denied || viewModel.authorizationState == .restricted ? LocalizedStringKey("設定を開く") : LocalizedStringKey("続ける"))
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -60,7 +60,7 @@ struct OnboardingView: View {
 }
 
 private struct InfoRow: View {
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {

@@ -45,11 +45,24 @@ struct PhotoLoadModeSettingsView: View {
 
                 Section("現在の状態") {
                     LabeledContent("読み込みモード", value: viewModel.loadMode.title)
-                    LabeledContent("位置情報つき写真", value: "\(viewModel.photos.count.formatted())枚")
+                    LabeledContent("位置情報つき写真", value: String(localized: "\(viewModel.photos.count.formatted())枚"))
 
                     if viewModel.didLoadFromIndexCache {
-                        LabeledContent("表示元", value: "保存済みインデックス")
+                        LabeledContent("表示元", value: String(localized: "保存済みインデックス"))
                     }
+                }
+
+                Section {
+                    // iOS keeps the per-app language in the Settings app; PicTrail follows it.
+                    Button {
+                        viewModel.openAppSettings()
+                    } label: {
+                        LabeledContent("表示言語", value: currentLanguageName)
+                    }
+                } header: {
+                    Text("言語")
+                } footer: {
+                    Text("表示言語はiOSの設定アプリで変更できます。")
                 }
 
                 Section("プライバシー") {
@@ -59,11 +72,16 @@ struct PhotoLoadModeSettingsView: View {
             .navigationTitle("設定")
         }
     }
+
+    private var currentLanguageName: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        return Locale.current.localizedString(forLanguageCode: code) ?? code
+    }
 }
 
 private struct ModeOptionView: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
     let systemImage: String
     let isSelected: Bool
     let action: () -> Void

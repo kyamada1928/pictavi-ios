@@ -22,13 +22,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used to move the map near your current location so you can find nearby photos. Your current location is used only on your device and is not sent to any server."
+            "value": "Used to move the map near your current location so you can find nearby photos. PicTavi doesn't store your current location or send it to the developer or advertisers."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "地図を現在地付近へ移動し、周辺の写真を見つけやすくするために使用します。現在地は端末内でのみ使用され、サーバーには送信されません。"
+            "value": "地図を現在地付近へ移動し、周辺の写真を見つけやすくするために使用します。現在地はPicTaviが保存したり、開発者や広告配信事業者へ送信したりすることはありません。"
           }
         }
       }

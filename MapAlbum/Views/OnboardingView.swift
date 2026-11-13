@@ -25,7 +25,7 @@ struct OnboardingView: View {
 
             VStack(alignment: .leading, spacing: 14) {
                 InfoRow(text: "写真本体は保存・アップロードされません。")
-                InfoRow(text: "現在地は、地図を現在地付近へ移動するために使用し、サーバーには送信しません。")
+                InfoRow(text: "現在地は地図を現在地付近へ移動するためだけに使い、PicTaviが保存したり、開発者や広告配信事業者へ送ったりすることはありません。")
             }
             .padding(20)
             .background(.thinMaterial)

@@ -580,12 +580,12 @@
         }
       }
     },
-    "現在地は、地図を現在地付近へ移動するために使用し、サーバーには送信しません。": {
+    "現在地は地図を現在地付近へ移動するためだけに使い、PicTaviが保存したり、開発者や広告配信事業者へ送ったりすることはありません。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your current location is used only to move the map near you, and is never sent to a server."
+            "value": "Your current location is used only to move the map near you. PicTavi doesn't store it or send it to the developer or advertisers."
           }
         }
       }

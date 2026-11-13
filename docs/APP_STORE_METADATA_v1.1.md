@@ -19,7 +19,11 @@ PicTavi: Photo Map
 
 ## Subtitle（30字以内）
 
-Your photo library on a map（※ 掲載名に「Photo Map」が入ったので、サブタイトルは別の切り口にする案がある。例: Revisit trips and memories）
+Relive trips by photo location
+
+- 文字数: 30/30
+- 理由: 掲載名「PicTavi: Photo Map」と、旧サブタイトル「Your photo library on a map」は photo と map が重なっていた。新しい案は「撮影場所で旅をふりかえる」という使い方を伝える。検索語にも trips と location が加わる（掲載名とキーワードとは重ならない）。
+- 旧案: Your photo library on a map
 
 ## Promotional Text（170字以内）
 

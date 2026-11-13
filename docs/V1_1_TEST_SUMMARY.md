@@ -9,12 +9,12 @@
 
 | 区分 | 結果 |
 |---|---|
-| 自動テスト（ユニット） | **39件中39件成功**。変更のたびに2回連続で実行した |
+| 自動テスト（ユニット） | **41件中41件成功**。変更のたびに2回連続で実行した |
 | シミュレーターの UI 確認 | 日本語・英語・フランス語（英語になる）、iPhone SE（第3世代）と iPhone 17 で **PASS** |
 | 実機（iPhone17,3 / iOS 27.2.1、QA 版を並べてインストール） | **v1.1 で追加・変更した項目 D1〜D7 はすべて PASS**。既存機能の再確認は、提出用の TestFlight ビルドで行う（§5.3） |
 | 見つかって直した不具合 | 4件（§4） |
 
-## 2. 自動テスト（39件）
+## 2. 自動テスト（41件）
 
 | スイート | 件数 | 1.1 で追加・変更した内容 |
 |---|---|---|
@@ -22,7 +22,7 @@
 | `LocalizationTests` | 7 | ja と en を同梱、対応外の言語は英語になる、en 訳に漏れが無い、en に日本語が残っていない、権限説明が日英ある、ホーム画面の名前が PicTavi、実行ファイル名とバンドル名が PicTavi |
 | `PhotoIndexStoreTests` | 7 | （1.0.1 から） |
 | `PhotoIndexReconcilerTests` | 5 | （1.0.1 から） |
-| `AdsConfigurationTests` | 3 | ATT を宣言していない、AdMob の ID が設定されている、SKAdNetwork に Google の ID がある |
+| `AdsConfigurationTests` | 5 | ATT を宣言していない、AdMob の ID が設定されている、アプリ ID と広告ユニット ID が同じアカウントのもの、既定でテストデバイスが空、SKAdNetwork に Google の ID がある |
 | `PhotoLibraryLinkageTests` | 1 | （1.0.1 から。PhotosUI がリンクされている） |
 
 ## 3. シミュレーターでの UI 確認（iOS 27.2、合成写真のみ）
@@ -40,6 +40,8 @@
 | S9 | ホーム画面の名前が PicTavi（PicTrail は無い） | SE3・iPhone 17 | PASS |
 | S10 | 起動画面のコピー: 「思い出を地図でふりかえる」/「Revisit your memories on a map」 | SE3 / ja・en | PASS |
 | S11 | 写真アクセスが無いときの案内文が切れずに表示される | SE3 / ja・en | PASS（修正後） |
+| S12 | 広告の読み込みに失敗しても全件スキャンが完了する（広告ユニットを無効にし、29,205枚） | iPhone 17 / en | PASS（4.6秒で完了、広告枠は出ない） |
+| S13 | 本番 ID での広告表示（シミュレーター = テストデバイス） | iPhone 17 / en | 表示されない: SDK のエラーは `Account not approved yet`（AdMob アカウントの承認待ち） |
 
 ## 4. 見つかって直した不具合
 
@@ -100,7 +102,7 @@ v1.1 で変えていない既存機能と、配布用ビルドでしか確認で
 ## 7. 残っていること（リリース前）
 
 1. 提出用の TestFlight ビルドでの確認（§5.3）
-2. 本番広告: AdMob の本番 ID、配信地域と同意（UMP）、コンテンツの評価、App Privacy の申告（デバイス ID の扱い）、`app-ads.txt` の設置（`docs/V1_1_LOCALIZATION_AND_ADS.md` §3〜4）
+2. 本番広告: 本番 ID は設定済み。残りは、AdMob アカウントの承認、`app-ads.txt` の設置、配信地域と同意（UMP）、コンテンツの評価、App Privacy の申告、本番 ID の実機での確認（`docs/V1_1_LOCALIZATION_AND_ADS.md` §10.3 R1〜R9）
 3. ポリシーとサポートページ: pictrail-legal の `policy-1.1`（未公開。`[PENDING DECISION]` の箇所を確定してから公開する）
 4. App Store Connect: 掲載名、サブタイトル案（Relive trips by photo location）、英語のスクリーンショット（`docs/APP_STORE_METADATA_v1.1.md`）
 5. アイコンの差し替え（別タスク）

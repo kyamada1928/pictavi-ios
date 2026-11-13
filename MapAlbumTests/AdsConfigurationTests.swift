@@ -17,6 +17,19 @@ final class AdsConfigurationTests: XCTestCase {
         XCTAssertNotNil(AdsConfiguration.fullScanBannerAdUnitID)
     }
 
+    /// A banner unit from another AdMob account would never fill (production) or silently mix test and live IDs.
+    func testBannerUnitBelongsToTheSameAdMobAccountAsTheApp() throws {
+        let appID = try XCTUnwrap(info["GADApplicationIdentifier"] as? String)
+        let unitID = try XCTUnwrap(AdsConfiguration.fullScanBannerAdUnitID)
+        let publisher = try XCTUnwrap(appID.split(separator: "~").first)
+
+        XCTAssertEqual(unitID.split(separator: "/").first, publisher)
+    }
+
+    func testNoTestDevicesAreConfiguredByDefault() {
+        XCTAssertEqual(AdsConfiguration.testDeviceIdentifiers, [])
+    }
+
     func testSKAdNetworkIncludesGoogle() {
         let identifiers = (info["SKAdNetworkItems"] as? [[String: String]] ?? []).compactMap { $0["SKAdNetworkIdentifier"] }
         XCTAssertTrue(identifiers.contains("cstr6suwn9.skadnetwork"))

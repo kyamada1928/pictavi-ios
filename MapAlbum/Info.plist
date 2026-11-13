@@ -28,6 +28,8 @@
 	<string>地図を現在地付近へ移動し、周辺の写真を見つけやすくするために使用します。現在地はPicTaviが保存したり、開発者や広告配信事業者へ送信したりすることはありません。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>写真に保存されている撮影場所をもとに、写真を地図上に表示するために使用します。写真や位置情報は端末内で処理され、写真本体は保存・送信されません。</string>
+	<key>PicTrailAdTestDeviceIdentifiers</key>
+	<string>$(PICTRAIL_AD_TEST_DEVICE_IDENTIFIERS)</string>
 	<key>PicTrailFullScanBannerAdUnitID</key>
 	<string>$(PICTRAIL_FULL_SCAN_BANNER_AD_UNIT_ID)</string>
 	<key>SKAdNetworkItems</key>

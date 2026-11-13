@@ -35,7 +35,7 @@ private enum AdLoadState {
 }
 
 enum AdsConfiguration {
-    /// Google sample IDs in this build; Release must be switched to the production IDs before shipping.
+    /// Production unit in Release, Google's sample unit in Debug and in QA builds (`scripts/build_qa_app.sh`).
     static var fullScanBannerAdUnitID: String? {
         guard let value = Bundle.main.object(forInfoDictionaryKey: "PicTrailFullScanBannerAdUnitID") as? String,
               !value.isEmpty,
@@ -43,6 +43,16 @@ enum AdsConfiguration {
             return nil
         }
         return value
+    }
+
+    /// Hashed device IDs that receive test ads even with the production ad unit. Empty in submitted builds;
+    /// set `PICTRAIL_AD_TEST_DEVICE_IDENTIFIERS` (comma separated) only for on-device checks.
+    static var testDeviceIdentifiers: [String] {
+        guard let value = Bundle.main.object(forInfoDictionaryKey: "PicTrailAdTestDeviceIdentifiers") as? String,
+              !value.hasPrefix("$(") else {
+            return []
+        }
+        return value.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
     }
 
     private static var hasStarted = false
@@ -55,6 +65,9 @@ enum AdsConfiguration {
 
         // Non-personalized ads only. PicTrail never asks for App Tracking Transparency.
         MobileAds.shared.requestConfiguration.publisherPrivacyPersonalizationState = .disabled
+        if !testDeviceIdentifiers.isEmpty {
+            MobileAds.shared.requestConfiguration.testDeviceIdentifiers = testDeviceIdentifiers
+        }
         MobileAds.shared.start(completionHandler: nil)
     }
 }

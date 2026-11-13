@@ -2,7 +2,7 @@
 
 作成日: 2026-11-13
 ブランチ: `feature/v1.1`（起点 `a822c31` = 実機QA済みの 1.0.1 (5)）
-状態: 実装済み、テスト広告で検証中。**本番広告への切り替え前**
+状態: 実装済み。2026-11-13 に、提出用ビルド（Release）へ本番の AdMob ID を設定した。**AdMob アカウントの承認待ち**（§10）
 
 ## 1. 日本語・英語対応
 
@@ -183,3 +183,58 @@ pictrail-legal のブランチ `policy-1.1`（`6942f34`、ローカルのみ・�
 - 起動画面のコピーの英語: 初回案内の見出し（英語は Photo Map）とは別のキー `launch.tagline` にした。日本語は「思い出を地図でふりかえる」、英語は「Revisit your memories on a map」。SE のシミュレーターで日英とも表示を確認した。
 - iPhone SE で、写真へのアクセスが無いときの案内文が英語だと1行で切れていた。`fixedSize(vertical:)` で折り返すようにし、日英とも全文が表示されることを確認した。
 
+## 10. 本番の AdMob ID（2026-11-13）
+
+### 10.1 設定
+
+| 構成 | `GAD_APPLICATION_IDENTIFIER` | `PICTRAIL_FULL_SCAN_BANNER_AD_UNIT_ID` |
+|---|---|---|
+| Release（提出用） | `ca-app-pub-8159885307752022~5623418140` | `ca-app-pub-8159885307752022/2721263497` |
+| Debug（開発・ユニットテスト） | Google のサンプル `ca-app-pub-3940256099942544~1458002511` | サンプル `ca-app-pub-3940256099942544/2934735716` |
+| QA 版（`scripts/build_qa_app.sh`） | サンプル（コマンドラインで上書きする） | サンプル |
+
+- QA 版は `scripts/build_qa_app.sh <commit> <作業フォルダ> [端末ID]` で作る。指定したコミットを `git archive` で展開し、そのコピーにだけ QA 用の変更を加える。
+  - Bundle ID を `com.kokiyamada.PicTrail.v11qa` にする
+  - 広告 ID をサンプルにする
+  - 進捗画面を最低10秒表示する
+  - コミット自体と提出用ビルドには、QA 用の変更は入らない。
+- テストデバイス:
+  - `PICTRAIL_AD_TEST_DEVICE_IDENTIFIERS` を新しく作った（カンマ区切り、既定は空）。Info.plist の `PicTrailAdTestDeviceIdentifiers` を経由して `requestConfiguration.testDeviceIdentifiers` に渡す。
+  - 提出用ビルドでは空。実機で本番 ID を確かめるときだけ、確認用のビルドでその端末のハッシュ ID を入れる。
+  - シミュレーターは、SDK が自動でテストデバイスとして扱う（ログ「Ad inspector enabled … on test devices」で確認した）。
+
+### 10.2 検証
+
+| 項目 | 結果 |
+|---|---|
+| 提出用 Release の Info.plist | 本番のアプリ ID と広告ユニット ID。テストデバイスは空。`NSUserTrackingUsageDescription` は無い |
+| 提出用ビルドにサンプル ID（`3940256099942544`）が入っていないか | Info.plist に0件、バイナリに0件 |
+| 提出用のソースに QA 用の10秒表示が入っていないか | `qaScanStartedAt` と `qaRemaining` は0件。ViewModel に `Task.sleep` は無い |
+| 広告の読み込みに失敗しても全件スキャンが完了するか（広告ユニットをわざと無効にして、シミュレーターで29,205枚） | **PASS**。4.6秒で完了し、広告枠は一度も表示されなかった |
+| 本番 ID での広告表示（シミュレーター = テストデバイス） | 表示されなかった。SDK のエラーは **`Code=1 "Account not approved yet"`**。AdMob アカウントが承認されるまで、本番 ID では配信されない。コードの問題ではない。承認されるまでは、広告枠は表示されず、スキャンだけが動く |
+| QA 用スクリプト | ビルドが通った。Bundle ID は v11qa、広告 ID はサンプル |
+| ユニットテスト | 41件中41件成功。`AdsConfigurationTests` に、アプリ ID と広告ユニット ID が同じアカウントのものであること、既定でテストデバイスが空であることのテストを追加した |
+
+### 10.3 配信地域を決めなくてもできたこと / 残っていること
+
+できたこと: 本番 ID の設定、QA との分離、テストデバイスの仕組み、広告が失敗したときの動作確認、`app-ads.txt` の中身の用意（下）。
+
+`app-ads.txt` に書く1行:
+
+```
+google.com, pub-8159885307752022, DIRECT, f08c47fec0942fa0
+```
+
+残っていること:
+
+| # | 作業 | 担当 | 備考 |
+|---|---|---|---|
+| R1 | AdMob アカウントの承認 | Google / ユーザー | AdMob の管理画面で、承認の状況、支払い情報、本人確認を確かめる。承認されるまで本番広告は配信されない |
+| R2 | `app-ads.txt` の設置 | ユーザーの判断 → 作業 | App Store に載せるデベロッパ Web サイトのドメインの**ルート**に置く。今のサイトは `kyamada1928.github.io/pictrail-legal/` なので、ルート（`https://kyamada1928.github.io/app-ads.txt`）にはユーザーサイトのリポジトリ `kyamada1928.github.io` が必要（**まだ無い**）。独自ドメインにする方法もある |
+| R3 | AdMob のアプリと App Store の掲載を紐付ける | ユーザー | 1.1 の公開後、AdMob → アプリ → ストアにリンク。`app-ads.txt` の確認はその後に行われる |
+| R4 | 同意対応 | 地域の判断の後 | EEA・英国・スイスに配信するなら、UMP を実装する（起動時ではなく、広告を出す前に同意を確認し、設定にプライバシーの選択肢への入口を置く）。あわせて AdMob で GDPR メッセージを作る。配信しないなら、App Store Connect でその国を外す |
+| R5 | 米国の州の規制 | ユーザーの判断 | AdMob の「米国の州の規制」の設定と、メッセージを出すか |
+| R6 | App Privacy | ユーザー | §3.3 の申告案で、App Store Connect を更新する。デバイス ID の「トラッキング」の扱いを決める（ATT を使わないので「なし」を推奨） |
+| R7 | プライバシーポリシー | 判断の後 | `policy-1.1` の `[PENDING DECISION]`（配信地域と同意、本番の AdMob 設定）を確定し、1.1 のリリースに合わせて公開する |
+| R8 | 広告の内容の制限 | ユーザーの判断 | AdMob → ブロックの管理 → コンテンツの評価の上限（例: PG）、センシティブなカテゴリ |
+| R9 | 実機で本番 ID を確かめる | 承認の後 | 端末のテスト ID（SDK が出すハッシュ）を、確認用のビルドの `PICTRAIL_AD_TEST_DEVICE_IDENTIFIERS` に入れて確かめる。提出用ビルドには入れない |

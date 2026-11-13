@@ -220,6 +220,7 @@ final class PhotoMapViewModelTests: XCTestCase {
         XCTAssertEqual(viewModel.authorizationState, .denied)
         XCTAssertTrue(viewModel.photos.isEmpty)
         XCTAssertTrue(viewModel.visiblePhotos.isEmpty)
+        XCTAssertEqual(viewModel.visiblePhotoCount, 0)
         XCTAssertTrue(viewModel.annotationItems.isEmpty)
         XCTAssertFalse(viewModel.didLoadFromIndexCache)
         XCTAssertEqual(viewModel.loadMode, .quick1000)
@@ -348,5 +349,25 @@ final class PhotoMapViewModelTests: XCTestCase {
 
         XCTAssertEqual(viewModel.cameraPosition.region?.center.latitude, 35)
         XCTAssertEqual(viewModel.cameraPosition.region?.span.latitudeDelta, 0.5)
+    }
+
+    // MARK: - Visible photo count
+
+    func testVisiblePhotoCountCountsEveryPhotoInViewNotJustTheTray() async {
+        let inView = (0..<50).map { Fixtures.snapshot("in\($0)", 35 + Double($0) * 0.001, 135) }
+        let outOfView = (0..<5).map { Fixtures.snapshot("out\($0)", -30, -60) }
+        library.library = Dictionary(uniqueKeysWithValues: (inView + outOfView).map { ($0.localIdentifier, $0) })
+        let viewModel = makeViewModel()
+        await viewModel.refreshAuthorizationStatus()
+
+        let region = MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 35.025, longitude: 135),
+            span: MKCoordinateSpan(latitudeDelta: 1, longitudeDelta: 1)
+        )
+        viewModel.updateVisibleMapRect(LocationUtils.mapRectFromRegion(region), region: region)
+
+        // The tray shows a few nearby photos; 「この範囲」 counts every photo in view.
+        XCTAssertEqual(viewModel.visiblePhotos.count, DesignConstants.Tray.maxVisiblePhotos)
+        XCTAssertEqual(viewModel.visiblePhotoCount, 50)
     }
 }

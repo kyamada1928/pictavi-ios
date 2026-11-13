@@ -119,7 +119,7 @@ struct MapScreen: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 14) {
                 Label(photoCountLabel, systemImage: "photo.on.rectangle")
-                Label("この範囲: \(viewModel.visiblePhotos.count)枚", systemImage: "map")
+                Label("この範囲: \(viewModel.visiblePhotoCount)枚", systemImage: "map")
                 Spacer()
             }
 

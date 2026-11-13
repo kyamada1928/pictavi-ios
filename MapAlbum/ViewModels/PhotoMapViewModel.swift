@@ -18,6 +18,8 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var authorizationStatus: PHAuthorizationStatus = .notDetermined
     @Published private(set) var photos: [PhotoAssetItem] = []
     @Published private(set) var visiblePhotos: [PhotoAssetItem] = []
+    /// All photos in the visible map area; `visiblePhotos` holds only the first few for the tray.
+    @Published private(set) var visiblePhotoCount = 0
     @Published private(set) var annotationItems: [MapAnnotationItem] = []
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
@@ -525,6 +527,7 @@ final class PhotoMapViewModel: ObservableObject {
         loadMode = .quick1000
         photos = []
         visiblePhotos = []
+        visiblePhotoCount = 0
         annotationItems = []
         lastVisiblePhotoIDs = []
         lastAnnotationItemIDs = []
@@ -585,7 +588,7 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     private func updateVisiblePhotos() {
-        let annotationCandidatePhotos = PerformanceLogger.measure("annotation candidates update photos=\(photos.count)") {
+        let inView = PerformanceLogger.measure("annotation candidates update photos=\(photos.count)") {
             LocationUtils.visiblePhotos(
                 from: photos,
                 in: visibleMapRect,
@@ -593,6 +596,10 @@ final class PhotoMapViewModel: ObservableObject {
                 center: visibleCenter,
                 limit: DesignConstants.Map.Cluster.maxInputPhotos
             )
+        }
+        let annotationCandidatePhotos = inView.photos
+        if visiblePhotoCount != inView.totalCount {
+            visiblePhotoCount = inView.totalCount
         }
         let updatedVisiblePhotos = Array(annotationCandidatePhotos.prefix(DesignConstants.Tray.maxVisiblePhotos))
         let visibleIDs = updatedVisiblePhotos.map(\.id)

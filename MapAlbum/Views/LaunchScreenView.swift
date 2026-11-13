@@ -28,7 +28,8 @@ struct LaunchScreenView: View {
                     Text("PicTavi")
                         .font(.title.bold())
 
-                    Text("思い出を地図でふりかえる")
+                    // Own key: the onboarding heading uses the same Japanese text but a different English line.
+                    Text(LocalizedStringResource("launch.tagline", defaultValue: "思い出を地図でふりかえる"))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }

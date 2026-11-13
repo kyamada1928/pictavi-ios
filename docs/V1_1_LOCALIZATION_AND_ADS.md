@@ -180,4 +180,6 @@ pictrail-legal のブランチ `policy-1.1`（`6942f34`、ローカルのみ・�
   - Bundle ID `com.kokiyamada.PicTrail`（既存アプリのアップデートのため変えられない。そのため、端末のログやレポートの bundleID 欄には今後も PicTrail が出る）
   - データの保存先 `Application Support/MapAlbum`（既存のデータを引き継ぐため。ログには出ない）
 - テスト: `testProcessAndBundleNamesUseCurrentAppName` を追加した。全39件成功。
+- 起動画面のコピーの英語: 初回案内の見出し（英語は Photo Map）とは別のキー `launch.tagline` にした。日本語は「思い出を地図でふりかえる」、英語は「Revisit your memories on a map」。SE のシミュレーターで日英とも表示を確認した。
+- iPhone SE で、写真へのアクセスが無いときの案内文が英語だと1行で切れていた。`fixedSize(vertical:)` で折り返すようにし、日英とも全文が表示されることを確認した。
 

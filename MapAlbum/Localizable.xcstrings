@@ -100,6 +100,23 @@
     "PicTavi": {
       "shouldTranslate": false
     },
+    "launch.tagline": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisit your memories on a map"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "思い出を地図でふりかえる"
+          }
+        }
+      }
+    },
     "この端末では現在地を使用できません。": {
       "localizations": {
         "en": {

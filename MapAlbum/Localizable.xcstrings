@@ -101,7 +101,6 @@
       "shouldTranslate": false
     },
     "launch.tagline": {
-      "extractionState": "extracted_with_value",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -317,6 +316,16 @@
         }
       }
     },
+    "全件スキャン画面の広告について、同意した内容を変更できます。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change your consent choices for the ad on the Full Scan screen."
+          }
+        }
+      }
+    },
     "写真は端末内で処理され、アップロードされません。地図表示に必要なメタデータだけを保存します。": {
       "localizations": {
         "en": {
@@ -493,6 +502,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Advertisement"
+          }
+        }
+      }
+    },
+    "広告のプライバシー設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad Privacy Settings"
           }
         }
       }

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PhotoLoadModeSettingsView: View {
     @EnvironmentObject private var viewModel: PhotoMapViewModel
+    @State private var showsAdPrivacyOptions = false
 
     var body: some View {
         NavigationStack {
@@ -65,11 +66,27 @@ struct PhotoLoadModeSettingsView: View {
                     Text("表示言語はiOSの設定アプリで変更できます。")
                 }
 
-                Section("プライバシー") {
+                Section {
                     Link("プライバシーポリシー", destination: AppLinks.privacyPolicy)
+
+                    // Only where ad consent applies (for example the EEA, the UK or Switzerland).
+                    if showsAdPrivacyOptions {
+                        Button("広告のプライバシー設定") {
+                            AdsConfiguration.presentPrivacyOptions()
+                        }
+                    }
+                } header: {
+                    Text("プライバシー")
+                } footer: {
+                    if showsAdPrivacyOptions {
+                        Text("全件スキャン画面の広告について、同意した内容を変更できます。")
+                    }
                 }
             }
             .navigationTitle("設定")
+            .onAppear {
+                showsAdPrivacyOptions = AdsConfiguration.isPrivacyOptionsEntryRequired
+            }
         }
     }
 

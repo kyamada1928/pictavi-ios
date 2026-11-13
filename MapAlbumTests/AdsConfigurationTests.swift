@@ -26,6 +26,10 @@ final class AdsConfigurationTests: XCTestCase {
         XCTAssertEqual(unitID.split(separator: "/").first, publisher)
     }
 
+    func testAdsAreLimitedToGeneralAudiences() {
+        XCTAssertEqual(AdsConfiguration.maxAdContentRating, .general)
+    }
+
     func testNoTestDevicesAreConfiguredByDefault() {
         XCTAssertEqual(AdsConfiguration.testDeviceIdentifiers, [])
     }

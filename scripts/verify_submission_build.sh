@@ -32,6 +32,8 @@ check() {
 
 check "source has no QA-only progress hold" "! grep -rq 'qaScanStartedAt\|qaRemaining' MapAlbum"
 check "source has no QA bundle ID" "! grep -q 'com.kokiyamada.PicTrail.v11qa' MapAlbum.xcodeproj/project.pbxproj"
+check "ads limited to general audiences (G)" "grep -q 'maxAdContentRating = GADMaxAdContentRating.general' MapAlbum/Views/ScanAdView.swift"
+check "App Store icon is 1024x1024 without alpha" "[[ \"$(sips -g pixelWidth -g pixelHeight -g hasAlpha MapAlbum/Assets.xcassets/AppIcon.appiconset/*1024*.png | tail -3 | awk '{print $2}' | paste -sd' ' -)\" == '1024 1024 no' ]]"
 
 xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Release \
   -destination "generic/platform=iOS" -derivedDataPath "$WORK/dd" CODE_SIGNING_ALLOWED=NO build \
@@ -54,6 +56,8 @@ check "SKAdNetwork includes Google" "plutil -p '$APP/Info.plist' | grep -q cstr6
 check "privacy manifest bundled" "[[ -f '$APP/PrivacyInfo.xcprivacy' ]]"
 check "Japanese and English bundled" "[[ -d '$APP/ja.lproj' && -d '$APP/en.lproj' ]]"
 check "PhotosUI linked" "otool -L '$APP/PicTavi' | grep -q PhotosUI.framework"
+check "consent SDK (UMP) bundled" "[[ -d '$APP/Frameworks/UserMessagingPlatform.framework' ]]"
+check "compiled app icon present" "[[ -n \"$(plist CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName)\" ]]"
 
 echo "version $(plist CFBundleShortVersionString) ($(plist CFBundleVersion)), commit $COMMIT"
 if (( failures > 0 )); then

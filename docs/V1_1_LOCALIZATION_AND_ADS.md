@@ -331,6 +331,15 @@ AdMob の管理画面のメニュー名は変わることがあるので、見�
 3. オプトアウトのメッセージ（「Do not sell or share my personal information」の画面）の文言とプライバシーポリシーの URL（上と同じ）を確認し、「公開」する。
 4. このメッセージは最初には表示されず、アプリの設定タブ「Ad Privacy Settings」から開く（U1〜U3 と同じ動作）。
 
+**D. 本番の文言を確認する方法（公開した後）**
+1. AdMob のメッセージ編集画面のプレビューで、英語と日本語の表示を確認する。
+2. シミュレーターで本番のメッセージを表示する（実機も実際の地域も不要）。Debug ビルドに本番のアプリ ID を上書きし、起動引数 `-PicTaviConsentGeography EEA`（または `USState`）で起動する。
+   - シミュレーターは UMP で常にデバッグ対象になり、GMA でも自動でテストデバイスになるので、本番の広告ユニットでもテスト広告しか出ない。
+   - EEA: 全件スキャンを実行すると、本番の同意メッセージが出る。
+   - USState: 一度スキャンした後、設定 → Ad Privacy Settings で本番のオプトアウトのメッセージが出る。
+   - ビルドのコマンド（私が実行する）: `xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum -configuration Debug -destination 'id=<シミュレーター>' GAD_APPLICATION_IDENTIFIER="ca-app-pub-8159885307752022~5623418140" PICTRAIL_FULL_SCAN_BANNER_AD_UNIT_ID="ca-app-pub-8159885307752022/2721263497" build`
+3. 実機（任意）: EEA や米国にいるときか、VPN を使ったときに、TestFlight 版で全件スキャン画面と設定を開く。
+
 **C. そのほか**
 1. 「ブロックの管理」→「コンテンツの評価の上限」→ **G** にする（アプリ側でも G に制限しているが、アカウント側でもそろえる）。
 2. アカウントの承認を待つ（現在は `Account not approved yet`）。
@@ -354,6 +363,11 @@ AdMob の管理画面のメニュー名は変わることがあるので、見�
 **結論: 「トラッキング目的で使用されるデータ」は「なし」で申告する。** §11 の表のトラッキング列は、すべて「いいえ」で確定する（デバイス ID も「いいえ」）。
 
 根拠: Apple の定義では、トラッキングは「アプリで集めた利用者や端末のデータを、他社のデータと結び付けてターゲティング広告や広告の測定に使うこと、またはデータブローカーと共有すること」。この構成では、他社のデータと結び付けるための ID（IDFA）が無く、パーソナライズも無効にしている。
+
+アップロードした Archive（`PicTavi-1.1-1-3a0d803`）のバイナリでも確認した（2026-11-14）:
+- 同梱の Privacy Manifest は3つ。アプリ本体は `NSPrivacyTracking=false`、トラッキング用ドメインは空。GMA と UMP にも、トラッキング用ドメインの宣言は無い。`tracking=true` は GMA の `DeviceID` の1件だけ。
+- GMA は SPM でアプリ本体に静的リンクされている（`Frameworks/GoogleMobileAds.framework` は 51KB のスタブ）。そのため、アプリ本体のバイナリに、GMA の `ASIdentifierManager`（IDFA）と `ATTrackingManager` の参照がある。PicTavi のソースには、どちらも無い。
+- `NSUserTrackingUsageDescription` が無いので、ATT の許可は得られない。そのため `advertisingIdentifier` は常にゼロになる。これまでのすべての検証（シミュレーター、実機の QA 版）で、ATT のダイアログは一度も出ていない。
 
 残っているリスクと対応:
 - Xcode の Privacy Report（Organizer → Archive → Generate Privacy Report）は、SDK の申告どおり「Device ID: Tracking」と表示する。審査で聞かれた場合は、次のように説明する（App Store Connect の審査メモに入れてもよい）:

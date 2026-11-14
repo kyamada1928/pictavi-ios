@@ -85,6 +85,8 @@ QA 版は、Bundle ID を変えて TestFlight 版（PicTrail 1.0.1 (5)）と並�
 
 ### 5.3 提出用の TestFlight ビルドで確認すること（v1.1 では未確認）
 
+TestFlight: `PicTavi-1.1-1-3a0d803`（1.1 (1)）を 2026-11-14 にアップロードした（処理中）。手順は `docs/V1_1_DEVICE_QA_PROCEDURE.md` 冒頭の「TestFlight での順番」。
+
 手順書: `docs/V1_1_DEVICE_QA_PROCEDURE.md`（iPhone での操作手順と記録の表）。事前に `scripts/verify_submission_build.sh` で提出用の設定を確認する（`622ec1e` で16項目すべて PASS）。
 
 v1.1 で変えていない既存機能と、配布用ビルドでしか確認できない項目。1.0.1 (5) では PASS している。

@@ -5,6 +5,15 @@
 元の一覧: `docs/V1_1_TEST_SUMMARY.md` §5.3
 結果の書き方: 各項目に PASS / FAIL / 未確認 を書き、FAIL にはそのときの様子を書く。結果は `docs/V1_1_TEST_SUMMARY.md` §5 に転記する。
 
+## TestFlight での順番（2026-11-14 にアップロード済み）
+
+`PicTavi-1.1-1-3a0d803` は 2026-11-14 12:03 に App Store Connect にアップロードした（Upload succeeded、処理中）。
+
+1. App Store Connect → アプリ → **TestFlight** → iOS のビルドに **1.1 (1)** が出るまで待つ（処理には数分から数十分かかる）。
+2. 「輸出コンプライアンス情報がありません」と出たら、「管理」を押して答える。1.1 は広告 SDK が HTTPS で通信するので「暗号化を使用する」になるが、標準の HTTPS だけなので**適用除外**の選択肢を選ぶ（独自の暗号化はしていない）。次のビルドからは Info.plist に `ITSAppUsesNonExemptEncryption = NO` を入れれば、この質問は出なくなる。
+3. 内部テスター（自分）のグループに 1.1 (1) が配信される（内部テストは自動で配信されるように設定されていれば、そのまま）。
+4. iPhone の **TestFlight アプリ** → PicTavi（まだ PicTrail と表示されることもある）→ **「アップデート」**。**「削除」や再インストールはしない。** その前に、下の 1 の「アップデート前」の作業を済ませておく。
+
 ## 0. 準備
 
 1. Mac で `scripts/verify_submission_build.sh <コミット> <作業フォルダ>` を実行し、「all checks passed」と出ることを確認する（本番 ID、サンプル ID が無いこと、QA 用のコードが無いこと、ATT が無いこと、名前が正しいこと）。

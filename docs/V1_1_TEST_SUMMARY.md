@@ -46,6 +46,11 @@
 | S15 | 規制のない地域: フォームなし、広告あり、設定タブに項目なし | iPhone 17 / en | PASS（C3） |
 | S16 | EEA で「Do not consent」: 限定的な広告が出て、スキャンは完了する | iPhone 17 / en | PASS（C6） |
 | S17 | 米国の対象州: 最初はフォームなし、設定からオプトアウトでき、GPP にオプトアウトが記録される。その後も広告とスキャンは動く | iPhone 17 / en | PASS（U1〜U4。本番のメッセージは未確認） |
+| S18 | 起動時の現在地（許可済み）: 起動後に現在地の周辺へ1回だけ移動。その後のパン、タブの切り替え、ホームとの往復で現在地に戻らない | SE3・iPhone 17（約29,000枚）/ ja | PASS（ログの「launch location applied」は1回。スクリーンショットで位置を確認） |
+| S19 | 起動時の現在地（未許可・拒否）: ダイアログが出ず、写真全体の範囲で表示 | SE3 / ja | PASS（シミュレーターの位置情報を reset / revoke） |
+| S20 | 起動時の現在地（取得に失敗）: アラートが出ず、写真全体の範囲のまま | SE3 / ja | PASS（スクラッチのコピーで `kCLErrorLocationUnknown` を返して確認） |
+| S21 | 現在地を取得する前に地図を動かす: その位置を保つ | SE3 / ja | PASS（Debug 専用の `-PicTaviLaunchLocationDelay 6` で遅らせ、ログは「skipped」） |
+| S22 | 地図カメラの更新ループが無い | iPhone 17（約29,000枚）/ ja | PASS（40秒間で `onMapCameraChange` は3回だけ: 起動時の移動、パン、復帰後の再描画） |
 
 ## 4. 見つかって直した不具合
 
@@ -85,7 +90,7 @@ QA 版は、Bundle ID を変えて TestFlight 版（PicTrail 1.0.1 (5)）と並�
 
 ### 5.3 提出用の TestFlight ビルドで確認すること（v1.1 では未確認）
 
-TestFlight: `PicTavi-1.1-1-3a0d803`（1.1 (1)）を 2026-11-14 にアップロードした（処理中）。手順は `docs/V1_1_DEVICE_QA_PROCEDURE.md` 冒頭の「TestFlight での順番」。
+TestFlight: 提出候補は `PicTavi-1.1-2-25567cd`（1.1 (2)、2026-11-14 12:40 にアップロード）。1.1 (1)（`3a0d803`）は起動時の現在地の表示が無いので使わない。手順は `docs/V1_1_DEVICE_QA_PROCEDURE.md` 冒頭の「TestFlight での順番」。
 
 手順書: `docs/V1_1_DEVICE_QA_PROCEDURE.md`（iPhone での操作手順と記録の表）。事前に `scripts/verify_submission_build.sh` で提出用の設定を確認する（`622ec1e` で16項目すべて PASS）。
 
@@ -111,7 +116,7 @@ v1.1 で変えていない既存機能と、配布用ビルドでしか確認で
 
 1. 提出用の TestFlight ビルドでの確認（§5.3）
 2. 本番広告: 本番 ID、G、UMP の同意フローは実装済み。`app-ads.txt` は公開済み。残りは、AdMob アカウントの承認、AdMob での GDPR・米国の州のメッセージの公開とコンテンツの評価の設定（§12.2）、App Privacy の申告、本番 ID の実機での確認
-3. ポリシーとサポートページ: pictrail-legal の `policy-1.1`（未公開。`[PENDING DECISION]` の箇所を確定してから公開する）
+3. ポリシーとサポートページ: **2026-11-14 に公開済み**（pictrail-legal `main` `6089225`。日英、起動時の現在地の利用を記載）
 4. App Store Connect: 掲載名、サブタイトル案（Relive trips by photo location）、英語のスクリーンショット（`docs/APP_STORE_METADATA_v1.1.md`）
 5. アイコン: 2026-11-13 に新しい図柄へ差し替えた（`6aee26b`）。TestFlight の実機でホーム画面と起動画面を確認する
 6. 後片付け: iPhone の診断アプリ3つ（PT Diag B3 / v1.0 / Fix）を削除する

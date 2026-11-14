@@ -1775,3 +1775,27 @@ Results:
 #### Risks
 
 - The picker itself is verified only by the runtime selector check; it still needs a check on the device under Limited access.
+
+### 2026-11-14 - 1.1 (2): Current Location At Launch, Policy Published
+
+#### Summary
+
+- The map moves near the current location once per launch when the map first appears, only if location access is already granted (`PhotoMapViewModel.moveToCurrentLocationOnLaunchIfAuthorized`). No prompt at launch, the map does not wait, failures keep the initial display silently. Skipped if the user moved the map (`positionedByUser`, cluster/tray/button) or the app went to the background first.
+- `LocationService` serves several waiters with one `requestLocation()` (launch request and the button can overlap).
+- `ITSAppUsesNonExemptEncryption = NO`; `ScanAdView` comment no longer says Japan-only. Build 2.
+- Archive `PicTavi-1.1-2-25567cd` uploaded to App Store Connect (2026-11-14 12:40).
+- pictrail-legal `main` `6089225` published: PicTavi 1.1 policy and support (ja/en), launch use of the current location.
+
+#### Files
+
+- `MapAlbum/Services/LocationService.swift`, `MapAlbum/ViewModels/PhotoMapViewModel.swift`, `MapAlbum/Views/MapScreen.swift`, `MapAlbum/Views/ScanAdView.swift`, `MapAlbum/Info.plist`, `MapAlbum.xcodeproj/project.pbxproj`, `scripts/verify_submission_build.sh`
+- Docs: `docs/V1_1_DEVICE_QA_PROCEDURE.md` (5.5), `docs/V1_1_TEST_SUMMARY.md` (S18–S22), `docs/V1_1_LOCALIZATION_AND_ADS.md`, `PROJECT_STATE.md`
+
+#### Verification
+
+- 42 unit tests pass. `scripts/verify_submission_build.sh 25567cd`: 22/22 PASS.
+- Simulator UI tests in a scratch copy: authorized, not determined, denied, failure, moved before the location arrived, tab switch, background, camera loop (S18–S22).
+
+#### Risks
+
+- Not verified on a device yet (TestFlight 1.1 (2)). No unit test for the launch move (LocationService wraps CLLocationManager directly).

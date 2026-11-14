@@ -53,6 +53,10 @@ final class PhotoMapViewModel: ObservableObject {
     private var hasAppliedInitialAuthorization = false
     private var hasEnteredBackground = false
     private var hasPositionedInitialCamera = false
+    /// The launch move to the current location is tried once per process, when the map first appears.
+    private var hasStartedLaunchLocation = false
+    /// Set when the user moves the map (or the app leaves the foreground) before the launch location arrives.
+    private var isLaunchLocationSuperseded = false
 
     init(
         service: PhotoLibraryProviding = PhotoLibraryService(),
@@ -146,6 +150,8 @@ final class PhotoMapViewModel: ObservableObject {
         switch phase {
         case .background:
             hasEnteredBackground = true
+            // Returning to the app must not jump to the current location.
+            isLaunchLocationSuperseded = true
         case .active:
             guard hasEnteredBackground else { return }
             hasEnteredBackground = false
@@ -362,6 +368,7 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     func focusOnPhotoLocation(_ photo: PhotoAssetItem) {
+        isLaunchLocationSuperseded = true
         focusedPhoto = photo
         selectedPhoto = photo
 
@@ -385,6 +392,7 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     func focusOnCluster(_ cluster: PhotoCluster) {
+        isLaunchLocationSuperseded = true
         focusedPhoto = nil
         selectedPhoto = nil
 
@@ -401,28 +409,46 @@ final class PhotoMapViewModel: ObservableObject {
         guard !isRequestingCurrentLocation else { return }
 
         isRequestingCurrentLocation = true
+        isLaunchLocationSuperseded = true
         locationErrorMessage = nil
 
         do {
             let coordinate = try await locationService.requestCurrentLocation()
-            let region = MKCoordinateRegion(
-                center: coordinate,
-                span: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
-            )
-
-            focusedPhoto = nil
-            selectedPhoto = nil
-            cameraPosition = .region(region)
-            visibleRegion = region
-            visibleMapRect = LocationUtils.mapRectFromRegion(region)
-            visibleCenter = region.center
-            lastCameraUpdateRegion = region
-            updateVisiblePhotos()
+            moveCamera(toCurrentLocation: coordinate)
         } catch {
             locationErrorMessage = error.localizedDescription
         }
 
         isRequestingCurrentLocation = false
+    }
+
+    /// Moves the map near the current location the first time the map appears, if location access
+    /// was already granted. Never asks for permission, never blocks the map, and silently keeps the
+    /// initial display (photos or the default map) when the location is unavailable.
+    func moveToCurrentLocationOnLaunchIfAuthorized() async {
+        guard !hasStartedLaunchLocation else { return }
+        hasStartedLaunchLocation = true
+        guard locationService.isAuthorized else { return }
+
+        #if DEBUG
+        // Debug builds only: `-PicTaviLaunchLocationDelay <seconds>` delays the result so that
+        // moving the map before the location arrives can be tested.
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-PicTaviLaunchLocationDelay"), index + 1 < arguments.count,
+           let seconds = Double(arguments[index + 1]) {
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+        }
+        #endif
+
+        guard let coordinate = try? await locationService.requestCurrentLocation() else { return }
+        // The map writes `positionedByUser` back through the binding when the user pans or zooms.
+        guard !isLaunchLocationSuperseded, !cameraPosition.positionedByUser else {
+            PerformanceLogger.log("launch location skipped; the map was already moved")
+            return
+        }
+
+        PerformanceLogger.log("launch location applied")
+        moveCamera(toCurrentLocation: coordinate)
     }
 
     func clearLocationError() {
@@ -624,6 +650,24 @@ final class PhotoMapViewModel: ObservableObject {
         hasPositionedInitialCamera = true
         cameraPosition = .region(region)
         visibleRegion = region
+        visibleCenter = region.center
+        lastCameraUpdateRegion = region
+        updateVisiblePhotos()
+    }
+
+    private func moveCamera(toCurrentLocation coordinate: CLLocationCoordinate2D) {
+        let region = MKCoordinateRegion(
+            center: coordinate,
+            span: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
+        )
+
+        // Photos loaded afterwards must not re-frame the map away from here.
+        hasPositionedInitialCamera = true
+        focusedPhoto = nil
+        selectedPhoto = nil
+        cameraPosition = .region(region)
+        visibleRegion = region
+        visibleMapRect = LocationUtils.mapRectFromRegion(region)
         visibleCenter = region.center
         lastCameraUpdateRegion = region
         updateVisiblePhotos()

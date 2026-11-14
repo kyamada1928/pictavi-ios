@@ -24,6 +24,8 @@
 	<string>$(GAD_APPLICATION_IDENTIFIER)</string>
 	<key>GADDelayAppMeasurementInit</key>
 	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>地図を現在地付近へ移動し、周辺の写真を見つけやすくするために使用します。現在地はPicTaviが保存したり、開発者や広告配信事業者へ送信したりすることはありません。</string>
 	<key>NSPhotoLibraryUsageDescription</key>

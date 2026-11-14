@@ -87,6 +87,10 @@ struct MapScreen: View {
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
             }
+            .task {
+                // Runs again when the map tab reappears; the view model moves only once per launch.
+                await viewModel.moveToCurrentLocationOnLaunchIfAuthorized()
+            }
             .onChange(of: viewModel.photos) { _, photos in
                 // Close details of photos that are no longer accessible (e.g. removed from a Limited selection).
                 let photoIDs = Set(photos.map(\.id))

@@ -57,6 +57,8 @@ check "privacy manifest bundled" "[[ -f '$APP/PrivacyInfo.xcprivacy' ]]"
 check "Japanese and English bundled" "[[ -d '$APP/ja.lproj' && -d '$APP/en.lproj' ]]"
 check "PhotosUI linked" "otool -L '$APP/PicTavi' | grep -q PhotosUI.framework"
 check "consent SDK (UMP) bundled" "[[ -d '$APP/Frameworks/UserMessagingPlatform.framework' ]]"
+check "export compliance declared (HTTPS only, exempt)" "[[ \"$(plist ITSAppUsesNonExemptEncryption)\" == false ]]"
+check "no Debug-only launch arguments in the binary" "! strings -a '$APP/PicTavi' | grep -q 'PicTaviLaunchLocationDelay\\|PicTaviConsentGeography'"
 check "compiled app icon present" "[[ -n \"$(plist CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName)\" ]]"
 
 echo "version $(plist CFBundleShortVersionString) ($(plist CFBundleVersion)), commit $COMMIT"

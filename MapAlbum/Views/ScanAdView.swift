@@ -64,8 +64,8 @@ enum AdsConfiguration {
     private static var consentWaiters: [(Bool) -> Void] = []
 
     /// Calls back with whether an ad may be requested. Before the first request it asks Google's User Messaging
-    /// Platform whether consent is needed where the device is (for example the EEA, the UK or Switzerland, even
-    /// for apps distributed only in Japan) and shows the consent form there. Elsewhere no form is shown.
+    /// Platform whether consent is needed where the device is (for example the EEA, the UK or Switzerland) or
+    /// whether a US state opt-out applies, and shows the consent form where it is required. Elsewhere no form is shown.
     /// Runs only when the full scan screen asks for an ad, so app launch sends nothing.
     @MainActor
     static func prepareForAdRequest(_ completion: @escaping (Bool) -> Void) {

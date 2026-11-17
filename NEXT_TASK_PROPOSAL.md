@@ -1,6 +1,13 @@
 # NEXT_TASK_PROPOSAL
 
-Last updated: 2026-11-13
+Last updated: 2026-11-18
+
+## Candidate 0: Submit 1.1.1 (1) For Review (owner)
+
+Status (2026-11-18): `PicTavi-1.1.1-1-72c6360` uploaded at 01:15 JST and processing. App is identical to 1.1 (2); only the App Store screenshots change.
+
+1. App Store Connect → PicTavi → TestFlight → iOS: wait until build 1.1.1 (1) is no longer "Processing".
+2. App Store tab → add version 1.1.1 if not yet created → Build → select 1.1.1 (1) → check screenshots and "What's New" → Add for Review / Submit.
 
 ## Candidate 1: Upload 1.0.1 (5) To TestFlight And Run Real-Device QA
 

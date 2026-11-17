@@ -1799,3 +1799,30 @@ Results:
 #### Risks
 
 - Not verified on a device yet (TestFlight 1.1 (2)). No unit test for the launch move (LocationService wraps CLLocationManager directly).
+
+### 2026-11-18 - 1.1.1 (1): Version Bump For App Store Screenshot Update
+
+#### Summary
+
+- Purpose: replace the App Store screenshots (already replaced in App Store Connect by the owner). No app behavior change.
+- Branch `release/1.1.1` from `529818d` (feature/v1.1). App source (`MapAlbum`, `MapAlbum.xcodeproj`, `MapAlbumTests`) at `529818d` is identical to the 1.1 (2) build commit `25567cd`; only docs differ.
+- Commit `72c6360`: `MARKETING_VERSION` 1.1 → 1.1.1, `CURRENT_PROJECT_VERSION` 2 → 1 (app target, Debug and Release). Build 1 was unused for 1.1.1 (no earlier 1.1.1 archive or ASC record known to Xcode).
+- Archive `~/Library/Developer/Xcode/Archives/2026-11-18/PicTavi-1.1.1-1-72c6360.xcarchive` (clean `git archive` source, Release).
+- Uploaded with `xcodebuild -exportArchive` (method `app-store-connect`, destination `upload`, automatic signing, `manageAppVersionAndBuildNumber=false`): 2026-11-18 01:15 JST `Upload succeeded`, "Uploaded package is processing".
+
+#### Files
+
+- `MapAlbum.xcodeproj/project.pbxproj` (version and build only)
+- Docs: `IMPLEMENTATION_REPORT.md`, `PROJECT_STATE.md`, `NEXT_TASK_PROPOSAL.md`
+
+#### Verification
+
+- `scripts/verify_submission_build.sh 72c6360`: 22/22 PASS, version 1.1.1 (1).
+- Archive Info.plist: `com.kokiyamada.PicTrail`, 1.1.1, build 1, display name PicTavi, production AdMob app ID, `ITSAppUsesNonExemptEncryption = false`.
+- Upload warnings: no dSYM for GoogleMobileAds and UserMessagingPlatform (same as 1.1 (1)/(2); Google does not ship dSYMs).
+- Unit tests were not re-run (no source change from 1.1 (2), where 42/42 passed).
+
+#### Risks
+
+- Build processing completion cannot be checked from here (no App Store Connect API key). Confirm in App Store Connect → TestFlight.
+- Review submission is done by the owner; not done here.

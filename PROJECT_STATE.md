@@ -69,6 +69,7 @@ The app processes photos and location metadata on device. There is no server log
 - Photo list tab
 - Photo list right-edge draggable scrubber for large result sets
 - Current location button for map movement
+- (1.1.1 (1), release/1.1.1, 2026-11-18) Version bump only for the App Store screenshot update; app identical to 1.1 (2); uploaded to App Store Connect
 - (1.1 (2), feature/v1.1) One-time move to the current location when the map first appears, only if location access is already granted; no permission prompt at launch, no waiting, skipped if the user moved the map or the app went to the background first
 - SwiftUI launch screen shown at app startup with the PicTrail icon and app name
 - Mock preview environment

@@ -58,7 +58,7 @@ PR のタイトルやブランチ名に含まれる改行・制御文字は空�
 ## テスト
 
 ```sh
-node --test scripts/
+node --test 'scripts/*.test.ts'
 ```
 
 Node.js 24 以上が必要（型注釈は Node が取り除く）。テストはネットワークへ送信しない。確認している内容:

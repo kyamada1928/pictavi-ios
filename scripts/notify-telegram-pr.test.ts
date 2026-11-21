@@ -1,4 +1,4 @@
-// Run with: node --test scripts/
+// Run with: node --test 'scripts/*.test.ts'  (Node 24+)
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";

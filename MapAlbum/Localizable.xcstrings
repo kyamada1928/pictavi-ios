@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@枚を確認しました": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked %@ photos"
+          }
+        }
+      }
+    },
     "%@枚中 %@枚を確認中": {
       "localizations": {
         "en": {
@@ -152,6 +162,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "スキャンが完了しました": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan complete"
           }
         }
       }
@@ -492,6 +512,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Move the map to see photos around that place."
+          }
+        }
+      }
+    },
+    "地図を見る": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Map"
           }
         }
       }

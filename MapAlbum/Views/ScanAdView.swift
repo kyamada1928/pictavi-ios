@@ -1,4 +1,5 @@
 import GoogleMobileAds
+import OSLog
 import SwiftUI
 import UIKit
 import UserMessagingPlatform
@@ -36,6 +37,10 @@ private enum AdLoadState {
 }
 
 enum AdsConfiguration {
+    /// Each step of the ad flow, for checking a device with Console.app (subsystem = bundle ID, category Ads).
+    /// Only SDK status and errors are logged, never anything about the user's photos or location.
+    static let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "PicTavi", category: "Ads")
+
     /// Production unit in Release, Google's sample unit in Debug and in QA builds (`scripts/build_qa_app.sh`).
     static var fullScanBannerAdUnitID: String? {
         guard let value = Bundle.main.object(forInfoDictionaryKey: "PicTrailFullScanBannerAdUnitID") as? String,
@@ -75,12 +80,16 @@ enum AdsConfiguration {
 
         ConsentInformation.shared.requestConsentInfoUpdate(with: consentRequestParameters()) { updateError in
             Task { @MainActor in
-                if updateError != nil {
+                if let error = updateError as NSError? {
+                    logger.error("Consent info update failed: \(error.domain, privacy: .public) \(error.code, privacy: .public) \(error.localizedDescription, privacy: .public)")
                     // Offline or misconfigured: fall back to the consent stored from earlier sessions.
                     finishGatheringConsent()
                     return
                 }
-                ConsentForm.loadAndPresentIfRequired(from: topViewController()) { _ in
+                ConsentForm.loadAndPresentIfRequired(from: topViewController()) { formError in
+                    if let error = formError as NSError? {
+                        logger.error("Consent form failed: \(error.domain, privacy: .public) \(error.code, privacy: .public) \(error.localizedDescription, privacy: .public)")
+                    }
                     Task { @MainActor in
                         finishGatheringConsent()
                     }
@@ -142,6 +151,7 @@ enum AdsConfiguration {
     private static func finishGatheringConsent() {
         rememberPrivacyOptionsRequirement()
         let canRequestAds = ConsentInformation.shared.canRequestAds
+        logger.notice("Consent gathered: status \(ConsentInformation.shared.consentStatus.rawValue, privacy: .public), canRequestAds \(canRequestAds, privacy: .public)")
         if canRequestAds {
             startIfNeeded()
         }
@@ -163,7 +173,13 @@ enum AdsConfiguration {
         if !testDeviceIdentifiers.isEmpty {
             configuration.testDeviceIdentifiers = testDeviceIdentifiers
         }
-        MobileAds.shared.start(completionHandler: nil)
+        logger.notice("Starting the Mobile Ads SDK")
+        MobileAds.shared.start { status in
+            let states = status.adapterStatusesByClassName
+                .map { "\($0.key)=\($0.value.state.rawValue)" }
+                .joined(separator: ",")
+            logger.notice("Mobile Ads SDK started: \(states, privacy: .public)")
+        }
     }
 
     private static func consentRequestParameters() -> RequestParameters {
@@ -214,9 +230,11 @@ private struct BannerAdRepresentable: UIViewRepresentable {
         bannerView.delegate = context.coordinator
         AdsConfiguration.prepareForAdRequest { canRequestAds in
             guard canRequestAds else {
+                AdsConfiguration.logger.notice("Banner not requested: no consent to request ads")
                 context.coordinator.onResult(false)
                 return
             }
+            AdsConfiguration.logger.notice("Requesting banner \(adUnitID, privacy: .public)")
             // A plain request: no keywords, content URLs or other targeting data.
             bannerView.load(Request())
         }
@@ -233,11 +251,18 @@ private struct BannerAdRepresentable: UIViewRepresentable {
         }
 
         func bannerViewDidReceiveAd(_ bannerView: BannerView) {
+            AdsConfiguration.logger.notice("Banner loaded: \(bannerView.responseInfo?.loadedAdNetworkResponseInfo?.adNetworkClassName ?? "unknown", privacy: .public)")
             onResult(true)
         }
 
         func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) {
+            let error = error as NSError
+            AdsConfiguration.logger.error("Banner failed: \(error.domain, privacy: .public) \(error.code, privacy: .public) \(error.localizedDescription, privacy: .public)")
             onResult(false)
+        }
+
+        func bannerViewDidRecordImpression(_ bannerView: BannerView) {
+            AdsConfiguration.logger.notice("Banner impression recorded")
         }
     }
 }

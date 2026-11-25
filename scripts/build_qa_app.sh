@@ -1,10 +1,10 @@
 #!/bin/zsh
 # Builds the side-by-side QA app (com.kokiyamada.PicTrail.v11qa) from a commit.
 #
-# The QA app is the Release build with three QA-only differences:
+# The QA app is the Release build with two QA-only differences:
 #   - its own bundle ID, so it installs next to the TestFlight / App Store app,
-#   - Google's sample AdMob IDs, so it only ever shows test ads,
-#   - the full scan progress screen stays up for at least 10 seconds, so the test banner can be checked.
+#   - Google's sample AdMob IDs, so it only ever shows test ads.
+# The scan timing is not changed: the banner must show with the real scan speed, as in the submitted build.
 # None of these reach the submitted build: the commit itself is not modified.
 #
 # Usage: scripts/build_qa_app.sh <commit> <work dir> [device id]
@@ -23,27 +23,6 @@ fi
 mkdir -p "$WORK/src"
 git -C "$REPO" archive "$COMMIT" | tar -x -C "$WORK/src"
 cd "$WORK/src"
-
-python3 -I - <<'EOF'
-path = "MapAlbum/ViewModels/PhotoMapViewModel.swift"
-source = open(path, encoding="utf-8").read()
-start_marker = "        isFullScanInProgress = true\n"
-apply_marker = """                try ensureCurrent(generation)
-
-                applyLoadedPhotos(resolved.items, isLimited: false, loadedFromIndexCache: true)"""
-assert source.count(start_marker) == 1 and source.count(apply_marker) == 1
-source = source.replace(start_marker, start_marker + "        let qaScanStartedAt = Date()\n")
-source = source.replace(apply_marker, """                try ensureCurrent(generation)
-
-                let qaRemaining = 10 - Date().timeIntervalSince(qaScanStartedAt)
-                if qaRemaining > 0 {
-                    try await Task.sleep(nanoseconds: UInt64(qaRemaining * 1_000_000_000))
-                }
-                try ensureCurrent(generation)
-
-                applyLoadedPhotos(resolved.items, isLimited: false, loadedFromIndexCache: true)""")
-open(path, "w", encoding="utf-8").write(source)
-EOF
 
 # Bundle ID in the project file of the copy (a command-line override would also hit package targets).
 sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail;/PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail.v11qa;/' MapAlbum.xcodeproj/project.pbxproj

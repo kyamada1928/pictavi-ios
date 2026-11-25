@@ -116,6 +116,46 @@ final class PhotoMapViewModelTests: XCTestCase {
         XCTAssertTrue(workerSawCancellation)
     }
 
+    // MARK: - Scan result screen (keeps the scan screen's banner up after a fast scan)
+
+    func testCompletedScanShowsResultUntilDismissed() async throws {
+        library.library = Fixtures.library(Fixtures.snapshot("a", 35), Fixtures.snapshot("b", 36))
+        library.scanPlans = [.init(records: [Fixtures.record("a", 35), Fixtures.record("b", 36)], gate: nil)]
+        let viewModel = makeViewModel()
+        await viewModel.refreshAuthorizationStatus()
+
+        viewModel.startFullScan()
+        XCTAssertFalse(viewModel.isShowingFullScanResult)
+        await waitUntil { !viewModel.isFullScanInProgress }
+
+        XCTAssertTrue(viewModel.isShowingFullScanResult)
+        XCTAssertEqual(viewModel.photos.map(\.id), ["a", "b"], "results are applied without waiting for the screen to close")
+        XCTAssertEqual(viewModel.scanProgress.locatedPhotoCount, 2)
+
+        viewModel.dismissFullScanResult()
+        XCTAssertFalse(viewModel.isShowingFullScanResult)
+        XCTAssertEqual(viewModel.photos.map(\.id), ["a", "b"])
+        XCTAssertEqual(viewModel.loadMode, .fullScan)
+    }
+
+    func testCancelledScanDoesNotShowResult() async throws {
+        library.library = Fixtures.library(Fixtures.snapshot("a", 35))
+        let gate = Gate()
+        library.scanPlans = [.init(records: [Fixtures.record("a", 35)], gate: gate)]
+        let viewModel = makeViewModel()
+        await viewModel.refreshAuthorizationStatus()
+
+        viewModel.startFullScan()
+        await waitUntil { self.library.scanStartedCount == 1 }
+        viewModel.cancelFullScan()
+        gate.open()
+        await waitUntil { self.library.scanFinishedCount == 1 }
+        await settle()
+
+        XCTAssertFalse(viewModel.isFullScanInProgress)
+        XCTAssertFalse(viewModel.isShowingFullScanResult)
+    }
+
     // MARK: - F09 Load mode race
 
     func testSwitchingToQuickWhileIndexLoadsKeepsQuickResult() async throws {

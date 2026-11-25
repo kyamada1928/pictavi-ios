@@ -32,6 +32,9 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var loadMode: PhotoLoadMode
     @Published private(set) var scanProgress: PhotoScanProgress = .empty
     @Published private(set) var isFullScanInProgress = false
+    /// The scan finished and its results are on the map; the scan screen stays up with a summary until closed,
+    /// so the banner requested at scan start can still appear without the scan itself waiting for it.
+    @Published private(set) var isShowingFullScanResult = false
     @Published private(set) var didLoadFromIndexCache = false
 
     private let service: PhotoLibraryProviding
@@ -269,6 +272,7 @@ final class PhotoMapViewModel: ObservableObject {
         settingsStore.loadMode = .fullScan
         loadMode = .fullScan
         scanProgress = .empty
+        isShowingFullScanResult = false
         isFullScanInProgress = true
         errorMessage = nil
 
@@ -297,6 +301,7 @@ final class PhotoMapViewModel: ObservableObject {
                     locatedPhotoCount: resolved.items.count
                 )
                 isFullScanInProgress = false
+                isShowingFullScanResult = true
                 fullScanTask = nil
             } catch is CancellationError {
                 // A newer action (cancel, restart, access change) already owns the state.
@@ -309,6 +314,11 @@ final class PhotoMapViewModel: ObservableObject {
                 errorMessage = String(localized: "全件スキャンに失敗しました。時間をおいて再度お試しください。")
             }
         }
+    }
+
+    /// Closes the completed scan screen. The results were already applied when the scan finished.
+    func dismissFullScanResult() {
+        isShowingFullScanResult = false
     }
 
     /// Cancels a running full scan and returns to quick mode.
@@ -548,6 +558,7 @@ final class PhotoMapViewModel: ObservableObject {
         indexStore.deleteIndex()
 
         isFullScanInProgress = false
+        isShowingFullScanResult = false
         scanProgress = .empty
         settingsStore.loadMode = .quick1000
         loadMode = .quick1000
@@ -585,6 +596,7 @@ final class PhotoMapViewModel: ObservableObject {
         indexStore.invalidatePendingWrites()
         beginContentUpdate()
         isFullScanInProgress = false
+        isShowingFullScanResult = false
         scanProgress = .empty
         settingsStore.loadMode = .quick1000
         loadMode = .quick1000

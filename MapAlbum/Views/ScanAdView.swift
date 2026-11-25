@@ -8,32 +8,56 @@ import UserMessagingPlatform
 /// The ad request carries no photos, photo locations, current location or photo metadata,
 /// and the scan never waits for or depends on the ad.
 struct ScanAdView: View {
-    @State private var loadState: AdLoadState = .loading
+    @Binding var status: ScanAdStatus
 
     var body: some View {
-        if let adUnitID = AdsConfiguration.fullScanBannerAdUnitID, loadState != .failed {
+        if let adUnitID = AdsConfiguration.fullScanBannerAdUnitID, status != .unavailable {
             VStack(spacing: 4) {
                 Text("広告")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
 
                 BannerAdRepresentable(adUnitID: adUnitID) { didLoad in
-                    loadState = didLoad ? .loaded : .failed
+                    status = didLoad ? .displayed : .unavailable
                 }
                 .frame(width: AdSizeBanner.size.width, height: AdSizeBanner.size.height)
             }
             .frame(maxWidth: .infinity)
             // Keep the slot invisible until an ad arrives; a failed load or missing consent removes it entirely.
-            .opacity(loadState == .loaded ? 1 : 0)
-            .accessibilityHidden(loadState != .loaded)
+            .opacity(status == .displayed ? 1 : 0)
+            .accessibilityHidden(status != .displayed)
         }
     }
 }
 
-private enum AdLoadState {
+enum ScanAdStatus: Equatable {
     case loading
-    case loaded
-    case failed
+    case displayed
+    /// Failed, no consent to request ads, or no ad unit configured.
+    case unavailable
+}
+
+/// When the completed full scan screen may be closed: after the banner has been on screen for
+/// `minimumDisplayDuration`. Without a banner it never holds the user: right away when no ad can be shown,
+/// and after `maximumLoadWait` when the banner is still loading.
+enum ScanResultCloseGate {
+    static func unlockDate(
+        completedAt: Date,
+        adDisplayedAt: Date?,
+        adStatus: ScanAdStatus,
+        minimumDisplayDuration: TimeInterval = DesignConstants.ScanAd.minimumDisplayDuration,
+        maximumLoadWait: TimeInterval = DesignConstants.ScanAd.maximumLoadWait
+    ) -> Date {
+        switch adStatus {
+        case .unavailable:
+            return completedAt
+        case .displayed:
+            let shownLongEnough = (adDisplayedAt ?? completedAt).addingTimeInterval(minimumDisplayDuration)
+            return max(completedAt, shownLongEnough)
+        case .loading:
+            return completedAt.addingTimeInterval(maximumLoadWait)
+        }
+    }
 }
 
 enum AdsConfiguration {

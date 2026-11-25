@@ -39,3 +39,31 @@ final class AdsConfigurationTests: XCTestCase {
         XCTAssertTrue(identifiers.contains("cstr6suwn9.skadnetwork"))
     }
 }
+
+final class ScanResultCloseGateTests: XCTestCase {
+    private let completedAt = Date(timeIntervalSinceReferenceDate: 1_000)
+
+    func testClosesRightAwayWhenNoAdCanBeShown() {
+        let date = ScanResultCloseGate.unlockDate(completedAt: completedAt, adDisplayedAt: nil, adStatus: .unavailable,
+                                                  minimumDisplayDuration: 5, maximumLoadWait: 10)
+        XCTAssertEqual(date, completedAt)
+    }
+
+    func testWaitsForTheAdToBeShownLongEnough() {
+        let date = ScanResultCloseGate.unlockDate(completedAt: completedAt, adDisplayedAt: completedAt.addingTimeInterval(2),
+                                                  adStatus: .displayed, minimumDisplayDuration: 5, maximumLoadWait: 10)
+        XCTAssertEqual(date, completedAt.addingTimeInterval(7))
+    }
+
+    func testTimeShownDuringTheScanCounts() {
+        let date = ScanResultCloseGate.unlockDate(completedAt: completedAt, adDisplayedAt: completedAt.addingTimeInterval(-8),
+                                                  adStatus: .displayed, minimumDisplayDuration: 5, maximumLoadWait: 10)
+        XCTAssertEqual(date, completedAt)
+    }
+
+    func testStillLoadingAdHoldsAtMostTheLoadWait() {
+        let date = ScanResultCloseGate.unlockDate(completedAt: completedAt, adDisplayedAt: nil, adStatus: .loading,
+                                                  minimumDisplayDuration: 5, maximumLoadWait: 10)
+        XCTAssertEqual(date, completedAt.addingTimeInterval(10))
+    }
+}

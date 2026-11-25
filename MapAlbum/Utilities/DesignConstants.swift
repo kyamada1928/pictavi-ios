@@ -106,6 +106,13 @@ enum DesignConstants {
         static let cardCornerRadius: CGFloat = 8
     }
 
+    enum ScanAd {
+        /// How long the banner stays on screen before the completed scan screen can be closed.
+        static let minimumDisplayDuration: TimeInterval = 5
+        /// How long the completed screen waits for a banner that has not loaded yet before it can be closed anyway.
+        static let maximumLoadWait: TimeInterval = 10
+    }
+
     enum Detail {
         static let contentPadding: CGFloat = 16
         static let contentSpacing: CGFloat = 18

@@ -80,7 +80,6 @@ private struct RootView: View {
                 onCancel: { viewModel.cancelFullScan() },
                 onDone: { viewModel.dismissFullScanResult() }
             )
-            .interactiveDismissDisabled(!viewModel.isShowingFullScanResult)
         }
         #if DEBUG
         .overlay(alignment: .topTrailing) {

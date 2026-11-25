@@ -1826,3 +1826,33 @@ Results:
 
 - Build processing completion cannot be checked from here (no App Store Connect API key). Confirm in App Store Connect → TestFlight.
 - Review submission is done by the owner; not done here.
+
+### 2026-11-26 - Full Scan Banner Never Shown In 1.1.1 (fix/scan-ad-visibility)
+
+#### Summary
+
+- What changed: after a successful full scan the scan sheet stays up in a completed state (「スキャンが完了しました」, checked count, 「地図を見る」) instead of closing. Results are applied to the map at completion as before. `ScanAdView` keeps its place, so a banner still loading keeps loading. Each ad step is logged with `os.Logger` (category `Ads`): consent result, SDK start, request, loaded/failed (domain, code, message), impression. The QA build no longer holds the progress screen for 10 seconds.
+- Why: in 1.1 – 1.1.1 the sheet was bound to `isFullScanInProgress` and closed when the scan finished (a few seconds), destroying the `BannerView` before consent check + SDK start + first load finished. The QA-only 10-second hold had hidden this.
+
+#### Changed Files
+
+- `MapAlbum/ViewModels/PhotoMapViewModel.swift` (`isShowingFullScanResult`, `dismissFullScanResult()`)
+- `MapAlbum/MapAlbumApp.swift` (sheet binding, swipe-to-close only after completion)
+- `MapAlbum/Views/FullScanProgressView.swift`, `MapAlbum/Views/UIDebugMenuView.swift`
+- `MapAlbum/Views/ScanAdView.swift` (logging)
+- `MapAlbum/Localizable.xcstrings` (3 strings, en)
+- `MapAlbumTests/PhotoMapViewModelTests.swift` (2 tests)
+- `scripts/build_qa_app.sh` (removed the 10-second hold)
+
+#### Verification
+
+- Unit tests: 44/44 pass (simulator iPhone 17).
+- `scripts/verify_submission_build.sh HEAD`: all checks passed.
+- iPhone 16, QA app `com.kokiyamada.PicTrail.v11qa`, no artificial delay:
+  - Test unit: consent status 2 (not required), request → loaded in 1.5 s, impression recorded; owner saw the test banner.
+  - Production App ID / unit `ca-app-pub-8159885307752022/2721263497` with this iPhone as test device (`2c96119ae66c0e711c622d6525638d11`): 2 scans, loaded in 1.8 s and 0.6 s, impressions recorded; owner saw the test banner both times. No load errors.
+
+#### Risks
+
+- Real (non-test) production fill is not verified (would be invalid traffic from a dev device). New apps can get `No fill` for a while; check the `Banner failed` log or AdMob reports after release.
+- Version is still 1.1.1 (1); bump before archiving. Not uploaded or submitted.

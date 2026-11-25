@@ -1,6 +1,10 @@
 # NEXT_TASK_PROPOSAL
 
-Last updated: 2026-11-18
+Last updated: 2026-11-26
+
+## Candidate -1: Release The Full Scan Banner Fix (owner decision)
+
+Published 1.1.1 never shows the scan banner (screen closed before the ad loaded). Fix on `fix/scan-ad-visibility`, verified with test ads on device. Next: merge into the release branch, bump to 1.1.2 (1), archive, upload, TestFlight check, submit. If 1.1.1 is still in review, decide whether to replace it.
 
 ## Candidate 0: Submit 1.1.1 (1) For Review (owner)
 

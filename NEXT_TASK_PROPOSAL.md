@@ -2,9 +2,12 @@
 
 Last updated: 2026-11-26
 
-## Candidate -1: Release The Full Scan Banner Fix (owner decision)
+## Candidate -1: TestFlight Check And Review Submission Of 1.1.2 (1) (owner)
 
-Published 1.1.1 never shows the scan banner (screen closed before the ad loaded). Fix on `fix/scan-ad-visibility`, verified with test ads on device. Next: merge into the release branch, bump to 1.1.2 (1), archive, upload, TestFlight check, submit. If 1.1.1 is still in review, decide whether to replace it.
+1.1.2 (1) carries the scan banner from scan start into a slot below the map (`release/1.1.2`). See `IMPLEMENTATION_REPORT.md` 2026-11-27 for what to check in TestFlight. Then submit for review (owner). Before or after release:
+
+- AdMob → Settings → Account: confirm impression-level ad revenue is on (otherwise no paid events).
+- After release: AdMob reports (requests, match rate, impressions, estimated earnings). Do not repeatedly view or tap real ads on own devices.
 
 ## Candidate 0: Submit 1.1.1 (1) For Review (owner)
 

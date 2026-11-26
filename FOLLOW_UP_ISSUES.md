@@ -130,6 +130,26 @@ Move items into GitHub Issues when they are ready for planning.
 - Description: Under Limited access, 「選択写真を変更」 crashed with `unrecognized selector presentLimitedLibraryPickerFromViewController:completionHandler:`. PhotosUI was not linked in any build since `1.0 (2)`, because only a category method was used. PhotosUI is now linked explicitly, with a regression test.
 - Needs human decision: No
 
+### FUP-20261127-001 - Scan Banner Stuck Loading If The Scan Fails During The Consent Form
+
+- Status: Open
+- Source: 1.1.2 scan banner rework (self review)
+- Description: If a full scan fails (error, not completion) while the first-time UMP consent form is on screen, the scan sheet closes and takes the form with it. If UMP then never calls back, `AdsConfiguration` stays in "gathering consent" and the map ad slot keeps an empty, reserved space for the rest of the process. Needs an EEA/UK user, a first scan, and a scan error at the same time.
+- Suggested next step: Present the consent form from a controller that outlives the sheet, or time out the wait and mark the banner unavailable.
+- Related files:
+  - `MapAlbum/Views/ScanAdView.swift`
+- Needs human decision: No
+
+### FUP-20261127-002 - Debug Menu Scan Screen Takes The Shared Banner (Debug only)
+
+- Status: Open
+- Source: 1.1.2 scan banner rework (self review)
+- Description: The Debug-only UI menu shows `FullScanProgressView`; opening it after a scan in the same process moves the shared banner into it, and the map slot stays empty until the next scan. Release builds have no UI menu.
+- Suggested next step: Give the debug sample its own placeholder instead of `ScanAdView`.
+- Related files:
+  - `MapAlbum/Views/UIDebugMenuView.swift`
+- Needs human decision: No
+
 ### FUP-20261113-002 - English Support And Full Scan Ads (1.1+)
 
 - Status: Planned

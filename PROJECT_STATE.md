@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Last updated: 2026-11-10
+Last updated: 2026-11-27
 
 ## Repository Overview
 
@@ -50,7 +50,7 @@ The app processes photos and location metadata on device. There is no server log
   - Cancellation reaches the scan worker; cancelled, restarted, or access-revoked scans never save or show results (1.0.1)
   - Saved index is reconciled with current PhotoKit location/date on load (GPS-removed photos dropped) (1.0.1)
   - Saved index is excluded from device backups (1.0.1)
-  - Ad placeholder `ScanAdView` is shown only in Debug builds (1.0.1)
+  - Full scan banner (`ScanAdView`, AdMob, UMP consent at the first scan): the only ad. Since `fix/scan-ad-visibility` (1.1.2): one shared banner (`ScanBannerAd`) is requested when a full scan starts and moves from the scan screen to a dedicated slot below the map (`MapAdSlotView`, between the photo tray and the tab bar) without being discarded or re-requested; 「地図を見る」 works right away. The slot keeps its space while loading and disappears on failure / no fill / offline / no consent. At most one request per scan start. Logs consent, SDK start, request, loaded/failed, impression, and paid event (estimated earnings) separately. No ad and no ad traffic when the map is only shown from the saved index (1.1+)
 - Full scan monetization, ad SDK, and IAP are deferred to a later monetization phase unless `PROD-001` or `MON-014` explicitly decides to include them before App Store production release
 - Local metadata index fields:
   - `assetLocalIdentifier`
@@ -219,7 +219,7 @@ Lint command:
 - Full scan index is stored as JSON. This is simple and reviewable, but SQLite or SwiftData may be better for larger indexes.
 - Full scan index is reconciled with PhotoKit on load and on access changes. Photos added or deleted in the Photos app while PicTrail is running under full access are not reflected until the next load (no `PHPhotoLibraryChangeObserver`; v1.1 candidate).
 - Clustering is geographic-grid based, not screen-distance based.
-- No production ad SDK is integrated. `ScanAdView` is a Debug-only placeholder.
+- 1.1 – 1.1.1 (published): the scan screen closed as soon as the scan finished (a few seconds), before the banner could load, so no ad was ever shown. Fixed on `fix/scan-ad-visibility` → 1.1.2 (banner carried into a slot below the map; test ads confirmed on device 2026-11-26/27). Real (non-test) production fill and paid events (needs impression-level ad revenue on in AdMob) are unverified.
 - No IAP / StoreKit implementation is integrated.
 - The previous onboarding wording issue about current location has been corrected. The app now explains that current location is used to move the map near the user's current location and is not sent to a server.
 - `1.0 (1)` was rejected under Guideline 5.1.1(iv); `1.0 (2)` was approved and released, then distribution was paused. Current work is the `1.0.1 (3)` re-release track in `docs/GO_LIVE_WBS.md`.

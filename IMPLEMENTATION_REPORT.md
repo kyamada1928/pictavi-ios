@@ -1826,3 +1826,60 @@ Results:
 
 - Build processing completion cannot be checked from here (no App Store Connect API key). Confirm in App Store Connect → TestFlight.
 - Review submission is done by the owner; not done here.
+
+### 2026-11-26 - Full Scan Banner Never Shown In 1.1.1 (fix/scan-ad-visibility)
+
+#### Summary
+
+- What changed: after a successful full scan the scan sheet stays up in a completed state (「スキャンが完了しました」, checked count, 「地図を見る」) instead of closing. Results are applied to the map at completion as before. `ScanAdView` keeps its place, so a banner still loading keeps loading. Each ad step is logged with `os.Logger` (category `Ads`): consent result, SDK start, request, loaded/failed (domain, code, message), impression. The QA build no longer holds the progress screen for 10 seconds.
+- Why: in 1.1 – 1.1.1 the sheet was bound to `isFullScanInProgress` and closed when the scan finished (a few seconds), destroying the `BannerView` before consent check + SDK start + first load finished. The QA-only 10-second hold had hidden this.
+
+#### Changed Files
+
+- `MapAlbum/ViewModels/PhotoMapViewModel.swift` (`isShowingFullScanResult`, `dismissFullScanResult()`)
+- `MapAlbum/MapAlbumApp.swift` (sheet binding, swipe-to-close only after completion)
+- `MapAlbum/Views/FullScanProgressView.swift`, `MapAlbum/Views/UIDebugMenuView.swift`
+- `MapAlbum/Views/ScanAdView.swift` (logging)
+- `MapAlbum/Localizable.xcstrings` (3 strings, en)
+- `MapAlbumTests/PhotoMapViewModelTests.swift` (2 tests)
+- `scripts/build_qa_app.sh` (removed the 10-second hold)
+
+#### Verification
+
+- Unit tests: 44/44 pass (simulator iPhone 17).
+- `scripts/verify_submission_build.sh HEAD`: all checks passed.
+- iPhone 16, QA app `com.kokiyamada.PicTrail.v11qa`, no artificial delay:
+  - Test unit: consent status 2 (not required), request → loaded in 1.5 s, impression recorded; owner saw the test banner.
+  - Production App ID / unit `ca-app-pub-8159885307752022/2721263497` with this iPhone as test device (`2c96119ae66c0e711c622d6525638d11`): 2 scans, loaded in 1.8 s and 0.6 s, impressions recorded; owner saw the test banner both times. No load errors.
+
+#### Risks
+
+- Real (non-test) production fill is not verified (would be invalid traffic from a dev device). New apps can get `No fill` for a while; check the `Banner failed` log or AdMob reports after release.
+- Version is still 1.1.1 (1); bump before archiving. Not uploaded or submitted.
+
+### 2026-11-27 - Scan Banner Carried Into The Map Without A Forced Wait (1.1.2)
+
+#### Summary
+
+- Reverted `11e97b7` (「地図を見る」 locked until the banner had been on screen for 5 seconds): the user is never held.
+- `ScanBannerAd` (shared, `@MainActor`) owns one `BannerView`. `beginScanSession()` runs when the scan sheet appears (once per scan): it requests only from idle or after a failure, never while loading or showing, so at most one request per scan start and no automatic retries.
+- The same banner is shown on the scan screen (`ScanAdView`) and, after the sheet closes, in `MapAdSlotView` below the photo tray and above the tab bar (divider, 「広告」 label, 18pt above the tab bar). Only the active host attaches the banner, so closing the sheet neither discards nor re-requests it. The slot keeps its height while loading (nothing shifts under a finger) and disappears on failure, no fill, offline or no consent. The current location button moves up with the slot.
+- Launches that only show the saved index start nothing (no slot, no ad traffic).
+- Logs (`Ads` category): consent, SDK start, request, loaded, failed, impression, and paid event (value, currency, precision) as separate lines. Paid events need impression-level ad revenue turned on in AdMob (unverified).
+
+#### Changed Files
+
+- `MapAlbum/Views/ScanAdView.swift`, `MapAlbum/MapAlbumApp.swift`, `MapAlbum/Views/MapScreen.swift`, `MapAlbum/Utilities/DesignConstants.swift`
+- `MapAlbumTests/AdsConfigurationTests.swift` (`ScanBannerAdTests`, 7 tests)
+- Reverted from `11e97b7`: `ScanResultCloseGate`, its tests and strings, `DesignConstants.ScanAd` timings
+
+#### Verification
+
+- Unit tests: 51/51 pass (simulator iPhone 17).
+- Simulator (Debug, sample unit; QA-only auto scan / auto close patch in a scratch copy): sheet closed 1 s after completion → banner finished loading afterwards and showed below the map; re-scan moved the shown banner into the sheet and back with no new request; saved-index launch: no `Ads` log, no slot; invalid unit → `Publisher data not found`, slot removed, map usable, one retry on the next scan only; `-PicTaviConsentGeography EEA` → consent form over the scan screen at scan start.
+- iPhone 16, QA app (`scripts/build_qa_app.sh`, test unit, Release): launch sent nothing; scan → 「地図を見る」 right away → test banner below the map, no overlap with tray, tabs or location button (owner); background and return: banner kept (owner); re-scan normal (owner); log: 1 request, loaded in 1.5 s, impression, paid event `0 USD` (test ad), later loads are AdMob refreshes; airplane mode + relaunch + scan: no empty slot, everything usable (owner).
+
+#### Risks
+
+- Not verified: tapping the consent form buttons (EEA flow) on a device, real production fill, paid events with real ads, AdMob impression-level ad revenue setting.
+- FUP-20261127-001 (scan error during the consent form), FUP-20261127-002 (Debug menu only).

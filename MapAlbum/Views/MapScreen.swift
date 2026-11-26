@@ -3,6 +3,7 @@ import SwiftUI
 
 struct MapScreen: View {
     @EnvironmentObject private var viewModel: PhotoMapViewModel
+    @ObservedObject private var scanBannerAd: ScanBannerAd = .shared
     @State private var detailPhoto: PhotoAssetItem?
     @State private var trayDetailPhoto: PhotoAssetItem?
     @State private var isShowingLocationError = false
@@ -57,6 +58,7 @@ struct MapScreen: View {
                             trayDetailPhoto = photo
                         }
                     )
+                    MapAdSlotView(isActive: !isScanSheetPresented)
                 }
                 .background(.regularMaterial)
 
@@ -194,6 +196,11 @@ struct MapScreen: View {
             + DesignConstants.Surface.statusEstimatedHeight
             + (viewModel.loadMode == .quick1000 && !viewModel.photos.isEmpty ? 58 : 0)
             + limitedMessageHeight
+            + (MapAdSlotView.isVisible(for: scanBannerAd.status) ? DesignConstants.ScanAd.mapSlotEstimatedHeight : 0)
+    }
+
+    private var isScanSheetPresented: Bool {
+        viewModel.isFullScanInProgress || viewModel.isShowingFullScanResult
     }
 
 }

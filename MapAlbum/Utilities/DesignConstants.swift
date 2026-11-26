@@ -106,6 +106,13 @@ enum DesignConstants {
         static let cardCornerRadius: CGFloat = 8
     }
 
+    enum ScanAd {
+        static let mapSlotTopPadding: CGFloat = 8
+        static let mapSlotBottomPadding: CGFloat = 18
+        /// Divider, label, 50pt banner and padding; keeps the current location button above the slot.
+        static let mapSlotEstimatedHeight: CGFloat = 92
+    }
+
     enum Detail {
         static let contentPadding: CGFloat = 16
         static let contentSpacing: CGFloat = 18

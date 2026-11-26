@@ -39,3 +39,93 @@ final class AdsConfigurationTests: XCTestCase {
         XCTAssertTrue(identifiers.contains("cstr6suwn9.skadnetwork"))
     }
 }
+
+@MainActor
+final class ScanBannerAdTests: XCTestCase {
+    private var requestCount = 0
+
+    private func makeAd(adUnitID: String? = "ca-app-pub-3940256099942544/2435281174") -> ScanBannerAd {
+        ScanBannerAd(adUnitID: adUnitID) { [weak self] _, _ in
+            self?.requestCount += 1
+        }
+    }
+
+    func testNothingIsRequestedBeforeAFullScan() {
+        let ad = makeAd()
+
+        XCTAssertEqual(ad.status, .idle)
+        XCTAssertNil(ad.bannerView)
+        XCTAssertFalse(MapAdSlotView.isVisible(for: ad.status))
+        XCTAssertEqual(requestCount, 0)
+    }
+
+    func testScanStartRequestsOnceAndKeepsTheSlot() {
+        let ad = makeAd()
+
+        ad.beginScanSession()
+
+        XCTAssertEqual(ad.status, .loading)
+        XCTAssertNotNil(ad.bannerView)
+        XCTAssertTrue(MapAdSlotView.isVisible(for: ad.status))
+        XCTAssertEqual(requestCount, 1)
+    }
+
+    func testRescanReusesTheShownBannerWithoutANewRequest() {
+        let ad = makeAd()
+        ad.beginScanSession()
+        let banner = ad.bannerView
+        ad.receiveLoadResult(didLoad: true)
+
+        ad.beginScanSession()
+        ad.beginScanSession()
+
+        XCTAssertEqual(ad.status, .displayed)
+        XCTAssertTrue(ad.bannerView === banner)
+        XCTAssertEqual(requestCount, 1)
+    }
+
+    func testNoRequestWhileOneIsInFlight() {
+        let ad = makeAd()
+        ad.beginScanSession()
+
+        ad.beginScanSession()
+
+        XCTAssertEqual(requestCount, 1)
+    }
+
+    func testFailureRemovesTheSlotAndOnlyTheNextScanTriesAgain() {
+        let ad = makeAd()
+        ad.beginScanSession()
+        let banner = ad.bannerView
+
+        ad.receiveLoadResult(didLoad: false)
+        XCTAssertEqual(ad.status, .unavailable)
+        XCTAssertFalse(MapAdSlotView.isVisible(for: ad.status))
+        XCTAssertEqual(requestCount, 1)
+
+        ad.beginScanSession()
+        XCTAssertEqual(ad.status, .loading)
+        XCTAssertTrue(ad.bannerView === banner)
+        XCTAssertEqual(requestCount, 2)
+    }
+
+    func testFailedRefreshKeepsTheShownBanner() {
+        let ad = makeAd()
+        ad.beginScanSession()
+        ad.receiveLoadResult(didLoad: true)
+
+        ad.receiveLoadResult(didLoad: false)
+
+        XCTAssertEqual(ad.status, .displayed)
+    }
+
+    func testNoAdUnitNeverRequests() {
+        let ad = makeAd(adUnitID: nil)
+
+        ad.beginScanSession()
+
+        XCTAssertEqual(ad.status, .unavailable)
+        XCTAssertNil(ad.bannerView)
+        XCTAssertEqual(requestCount, 0)
+    }
+}

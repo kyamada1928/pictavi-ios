@@ -63,18 +63,26 @@ private struct RootView: View {
         .background(Color(.systemBackground))
         .sheet(
             isPresented: Binding(
-                get: { viewModel.isFullScanInProgress },
+                get: { viewModel.isFullScanInProgress || viewModel.isShowingFullScanResult },
                 set: { isPresented in
-                    if !isPresented, viewModel.isFullScanInProgress {
+                    guard !isPresented else { return }
+                    if viewModel.isFullScanInProgress {
                         viewModel.cancelFullScan()
+                    } else {
+                        viewModel.dismissFullScanResult()
                     }
                 }
             )
         ) {
-            FullScanProgressView(progress: viewModel.scanProgress) {
-                viewModel.cancelFullScan()
-            }
-            .interactiveDismissDisabled()
+            FullScanProgressView(
+                progress: viewModel.scanProgress,
+                isCompleted: viewModel.isShowingFullScanResult,
+                onCancel: { viewModel.cancelFullScan() },
+                onDone: { viewModel.dismissFullScanResult() }
+            )
+            // Each scan start (the sheet appears once per scan); the banner then outlives the sheet.
+            .onAppear { ScanBannerAd.shared.beginScanSession() }
+            .interactiveDismissDisabled(!viewModel.isShowingFullScanResult)
         }
         #if DEBUG
         .overlay(alignment: .topTrailing) {

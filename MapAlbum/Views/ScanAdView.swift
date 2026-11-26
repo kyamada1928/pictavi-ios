@@ -199,11 +199,36 @@ enum AdsConfiguration {
                     finishGatheringConsent()
                     return
                 }
-                ConsentForm.loadAndPresentIfRequired(from: topViewController()) { formError in
-                    if let error = formError as NSError? {
-                        logger.error("Consent form failed: \(error.domain, privacy: .public) \(error.code, privacy: .public) \(error.localizedDescription, privacy: .public)")
+                presentConsentFormIfRequired()
+            }
+        }
+    }
+
+    /// Shows the consent form where it is required. The form is presented from its own window, not from the scan
+    /// screen: if the scan ends (for example with an error) while the form is up, closing the scan screen must not
+    /// take the form with it, or UMP may never call back and the ad slot would wait for the rest of the process.
+    @MainActor
+    private static func presentConsentFormIfRequired() {
+        guard ConsentInformation.shared.consentStatus == .required else {
+            finishGatheringConsent()
+            return
+        }
+        ConsentForm.load { form, loadError in
+            Task { @MainActor in
+                guard let form else {
+                    if let error = loadError as NSError? {
+                        logger.error("Consent form failed to load: \(error.domain, privacy: .public) \(error.code, privacy: .public) \(error.localizedDescription, privacy: .public)")
                     }
+                    finishGatheringConsent()
+                    return
+                }
+                let window = ConsentFormWindow()
+                form.present(from: window.presenter) { formError in
                     Task { @MainActor in
+                        window.close()
+                        if let error = formError as NSError? {
+                            logger.error("Consent form failed: \(error.domain, privacy: .public) \(error.code, privacy: .public) \(error.localizedDescription, privacy: .public)")
+                        }
                         finishGatheringConsent()
                     }
                 }
@@ -329,6 +354,37 @@ enum AdsConfiguration {
     }
 }
 
+/// A transparent window above the app that exists only while the consent form is on screen. Sheets that close
+/// underneath it (the scan screen) do not dismiss the form. It is created only when a form is about to be
+/// presented, so it never blocks touches on the scan screen while the form loads or when no form is needed.
+@MainActor
+private final class ConsentFormWindow {
+    private var window: UIWindow?
+    private weak var previousKeyWindow: UIWindow?
+
+    var presenter: UIViewController? { window?.rootViewController }
+
+    init() {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else {
+            return
+        }
+        previousKeyWindow = scene.windows.first(where: \.isKeyWindow)
+        let window = UIWindow(windowScene: scene)
+        window.windowLevel = .normal + 1
+        let root = UIViewController()
+        root.view.backgroundColor = .clear
+        window.rootViewController = root
+        window.makeKeyAndVisible()
+        self.window = window
+    }
+
+    func close() {
+        window?.isHidden = true
+        window = nil
+        previousKeyWindow?.makeKey()
+    }
+}
 
 /// Shows the shared banner. Only the active host takes the banner into its view, so the scan screen and the map
 /// slot can both exist during the sheet transition without either one creating or discarding a banner.

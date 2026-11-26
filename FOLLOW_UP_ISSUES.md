@@ -132,7 +132,7 @@ Move items into GitHub Issues when they are ready for planning.
 
 ### FUP-20261127-001 - Scan Banner Stuck Loading If The Scan Fails During The Consent Form
 
-- Status: Open
+- Status: Closed (2026-11-27, 1.1.2 (1) rebuild: the consent form is presented from its own window that outlives the scan sheet; verified on the simulator with a forced scan failure, EEA geography, Consent and Do not consent)
 - Source: 1.1.2 scan banner rework (self review)
 - Description: If a full scan fails (error, not completion) while the first-time UMP consent form is on screen, the scan sheet closes and takes the form with it. If UMP then never calls back, `AdsConfiguration` stays in "gathering consent" and the map ad slot keeps an empty, reserved space for the rest of the process. Needs an EEA/UK user, a first scan, and a scan error at the same time.
 - Suggested next step: Present the consent form from a controller that outlives the sheet, or time out the wait and mark the banner unavailable.

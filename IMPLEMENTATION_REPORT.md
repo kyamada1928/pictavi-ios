@@ -1890,3 +1890,40 @@ Results:
 - Unit tests 51/51; `scripts/verify_submission_build.sh 8ae9beb`: all checks passed (production IDs, no test devices, no sample IDs, no QA bundle ID).
 - Archive `~/Library/Developer/Xcode/Archives/2026-11-27/PicTavi-1.1.2-1-8ae9beb.xcarchive` (clean `git archive` source): `com.kokiyamada.PicTrail` 1.1.2 (1), production AdMob IDs, no test devices.
 - Upload to App Store Connect: not done by the agent (tool permission denied). Owner: Xcode Organizer → this archive → Distribute App → App Store Connect → Upload.
+
+### 2026-11-27 - Consent Form Outlives The Scan Sheet (FUP-20261127-001)
+
+#### Summary
+
+- What changed: The first-time UMP consent form is no longer presented from the scan sheet. `AdsConfiguration` checks `consentStatus == .required`, loads the form, and presents it from `ConsentFormWindow`, a transparent window (level normal + 1) created only right before presentation and closed in the form's completion handler (the previous key window is made key again). Where no form is needed, nothing changes and no window is created.
+- Why: If the full scan failed while the form was up, the sheet closed and took the form with it; UMP could then never call back, `isGatheringConsent` stayed true and the map ad slot stayed reserved and empty for the rest of the process.
+
+#### Scope
+
+- In scope: consent form presentation for the scan banner.
+- Out of scope: privacy options form in Settings (unchanged), FUP-20261127-002 (Debug only).
+
+#### Changed Files
+
+- `MapAlbum/Views/ScanAdView.swift`
+
+#### Verification
+
+Commands run:
+
+```sh
+xcodebuild test -project MapAlbum.xcodeproj -scheme MapAlbum -destination 'platform=iOS Simulator,name=iPhone 17'
+# Simulator, Debug, a scratch copy with QA-only patches (forced scan failure after N s, auto scan start, JS click on the form button)
+```
+
+Results:
+
+- Passed: 51/51 unit tests.
+- Passed (simulator, EEA): scan fails while the form is up -> the scan sheet closes, the form stays over the map -> Consent -> `Consent gathered: status 3, canRequestAds true` -> SDK start -> banner loaded in the map slot -> impression -> paid event. Same with Do not consent (non-personalized request, loaded).
+- Passed (simulator, EEA, normal scan): form over the scan screen -> Consent -> banner on the completed scan screen.
+- Passed (simulator, Other): no form, banner loaded as before.
+- Not run: on-device EEA check (needs a test device listed for UMP debug geography).
+
+#### Discovered Requirements
+
+- None

@@ -1883,3 +1883,10 @@ Results:
 
 - Not verified: tapping the consent form buttons (EEA flow) on a device, real production fill, paid events with real ads, AdMob impression-level ad revenue setting.
 - FUP-20261127-001 (scan error during the consent form), FUP-20261127-002 (Debug menu only).
+
+#### Release (2026-11-27)
+
+- Branch `release/1.1.2` from `release/1.1.1`, merged `fix/scan-ad-visibility` (`dcbbc60`), version `8ae9beb`: 1.1.2 (1). No 1.1.2 archive or App Store Connect build known to Xcode beforehand.
+- Unit tests 51/51; `scripts/verify_submission_build.sh 8ae9beb`: all checks passed (production IDs, no test devices, no sample IDs, no QA bundle ID).
+- Archive `~/Library/Developer/Xcode/Archives/2026-11-27/PicTavi-1.1.2-1-8ae9beb.xcarchive` (clean `git archive` source): `com.kokiyamada.PicTrail` 1.1.2 (1), production AdMob IDs, no test devices.
+- Upload to App Store Connect: not done by the agent (tool permission denied). Owner: Xcode Organizer → this archive → Distribute App → App Store Connect → Upload.

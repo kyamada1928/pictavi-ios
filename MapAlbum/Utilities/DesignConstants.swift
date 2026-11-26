@@ -107,9 +107,10 @@ enum DesignConstants {
     }
 
     enum ScanAd {
-        static let mapSlotVerticalPadding: CGFloat = 8
+        static let mapSlotTopPadding: CGFloat = 8
+        static let mapSlotBottomPadding: CGFloat = 18
         /// Divider, label, 50pt banner and padding; keeps the current location button above the slot.
-        static let mapSlotEstimatedHeight: CGFloat = 82
+        static let mapSlotEstimatedHeight: CGFloat = 92
     }
 
     enum Detail {

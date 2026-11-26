@@ -138,7 +138,9 @@ struct MapAdSlotView: View {
                         .frame(width: AdSizeBanner.size.width, height: AdSizeBanner.size.height)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, DesignConstants.ScanAd.mapSlotVerticalPadding)
+                .padding(.top, DesignConstants.ScanAd.mapSlotTopPadding)
+                // Extra room above the tab bar, so a tab tap does not land on the ad.
+                .padding(.bottom, DesignConstants.ScanAd.mapSlotBottomPadding)
                 .opacity(ad.status == .displayed ? 1 : 0)
                 .accessibilityHidden(ad.status != .displayed)
             }

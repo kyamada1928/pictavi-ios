@@ -80,6 +80,8 @@ private struct RootView: View {
                 onCancel: { viewModel.cancelFullScan() },
                 onDone: { viewModel.dismissFullScanResult() }
             )
+            // Each scan start (the sheet appears once per scan); the banner then outlives the sheet.
+            .onAppear { ScanBannerAd.shared.beginScanSession() }
             .interactiveDismissDisabled(!viewModel.isShowingFullScanResult)
         }
         #if DEBUG

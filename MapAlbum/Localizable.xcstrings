@@ -526,16 +526,6 @@
         }
       }
     },
-    "地図を見る（%lld）": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "View Map (%lld)"
-          }
-        }
-      }
-    },
     "広告": {
       "localizations": {
         "en": {

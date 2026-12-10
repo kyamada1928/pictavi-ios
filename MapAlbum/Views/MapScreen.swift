@@ -3,7 +3,9 @@ import SwiftUI
 
 struct MapScreen: View {
     @EnvironmentObject private var viewModel: PhotoMapViewModel
+    @ObservedObject private var scanBannerAd: ScanBannerAd = .shared
     @State private var detailPhoto: PhotoAssetItem?
+    @State private var trayDetailPhoto: PhotoAssetItem?
     @State private var isShowingLocationError = false
 
     var body: some View {
@@ -12,7 +14,7 @@ struct MapScreen: View {
                 Map(position: $viewModel.cameraPosition) {
                     ForEach(viewModel.annotationItems) { item in
                         Annotation("", coordinate: item.coordinate) {
-                            switch item {
+                             switch item {
                             case let .photo(photo):
                                 MapPhotoAnnotationView(
                                     photo: photo,
@@ -48,10 +50,15 @@ struct MapScreen: View {
                     PhotoTrayView(
                         visiblePhotos: viewModel.visiblePhotos,
                         errorMessage: viewModel.errorMessage,
-                        focusedPhotoID: viewModel.focusedPhoto?.id
-                    ) { photo in
-                        viewModel.focusOnPhotoLocation(photo)
-                    }
+                        focusedPhotoID: viewModel.focusedPhoto?.id,
+                        onSelectPhotoLocation: { photo in
+                            viewModel.focusOnPhotoLocation(photo)
+                        },
+                        onShowPhotoDetail: { photo in
+                            trayDetailPhoto = photo
+                        }
+                    )
+                    MapAdSlotView(isActive: !isScanSheetPresented)
                 }
                 .background(.regularMaterial)
 
@@ -67,12 +74,33 @@ struct MapScreen: View {
             .navigationDestination(item: $detailPhoto) { photo in
                 PhotoDetailView(photo: photo)
             }
+            .sheet(item: $trayDetailPhoto) { photo in
+                NavigationStack {
+                    PhotoDetailView(photo: photo)
+                }
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+            }
             .overlay {
                 if viewModel.isLoading {
                     ProgressView("写真を読み込んでいます")
                         .padding(18)
                         .background(.regularMaterial)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
+                }
+            }
+            .task {
+                // Runs again when the map tab reappears; the view model moves only once per launch.
+                await viewModel.moveToCurrentLocationOnLaunchIfAuthorized()
+            }
+            .onChange(of: viewModel.photos) { _, photos in
+                // Close details of photos that are no longer accessible (e.g. removed from a Limited selection).
+                let photoIDs = Set(photos.map(\.id))
+                if let detailPhoto, !photoIDs.contains(detailPhoto.id) {
+                    self.detailPhoto = nil
+                }
+                if let trayDetailPhoto, !photoIDs.contains(trayDetailPhoto.id) {
+                    self.trayDetailPhoto = nil
                 }
             }
             .onChange(of: viewModel.locationErrorMessage) { _, message in
@@ -97,7 +125,7 @@ struct MapScreen: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 14) {
                 Label(photoCountLabel, systemImage: "photo.on.rectangle")
-                Label("この範囲: \(viewModel.visiblePhotos.count)枚", systemImage: "map")
+                Label("この範囲: \(viewModel.visiblePhotoCount)枚", systemImage: "map")
                 Spacer()
             }
 
@@ -129,10 +157,10 @@ struct MapScreen: View {
 
     private var photoCountLabel: String {
         if viewModel.isPhotoFetchLimited {
-            return "位置情報付き写真: \(viewModel.photos.count)枚+"
+            return String(localized: "位置情報付き写真: \(viewModel.photos.count)枚+")
         }
 
-        return "位置情報付き写真: \(viewModel.photos.count)枚"
+        return String(localized: "位置情報付き写真: \(viewModel.photos.count)枚")
     }
 
     private var fullScanPrompt: some View {
@@ -168,6 +196,11 @@ struct MapScreen: View {
             + DesignConstants.Surface.statusEstimatedHeight
             + (viewModel.loadMode == .quick1000 && !viewModel.photos.isEmpty ? 58 : 0)
             + limitedMessageHeight
+            + (MapAdSlotView.isVisible(for: scanBannerAd.status) ? DesignConstants.ScanAd.mapSlotEstimatedHeight : 0)
+    }
+
+    private var isScanSheetPresented: Bool {
+        viewModel.isFullScanInProgress || viewModel.isShowingFullScanResult
     }
 
 }

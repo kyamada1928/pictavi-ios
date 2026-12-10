@@ -9,19 +9,23 @@ struct OnboardingView: View {
             Spacer()
 
             VStack(spacing: 12) {
-                Text("MapAlbum")
+                Text("PicTavi")
                     .font(.largeTitle.bold())
 
-                Text("地図で開く、あなたの写真フォルダ。")
+                Text("思い出を地図でふりかえる")
                     .font(.title3.weight(.semibold))
                     .multilineTextAlignment(.center)
+
+                Text("撮影場所が記録された写真を地図に並べて、旅先や日常の思い出をふりかえれます。地図に表示したい写真だけを選ぶこともできます。")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             VStack(alignment: .leading, spacing: 14) {
-                InfoRow(text: "写真に保存されている撮影場所を使って、写真を地図上に表示します。")
-                InfoRow(text: "写真や位置情報は端末内で処理され、サーバーには送信しません。")
-                InfoRow(text: "現在地は取得しません。")
-                InfoRow(text: "利用には写真ライブラリへのアクセス許可が必要です。")
+                InfoRow(text: "写真本体は保存・アップロードされません。")
+                InfoRow(text: "現在地は地図を現在地付近へ移動するためだけに使い、PicTaviが保存したり、開発者や広告配信事業者へ送ったりすることはありません。")
             }
             .padding(20)
             .background(.thinMaterial)
@@ -32,6 +36,7 @@ struct OnboardingView: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Button {
@@ -43,7 +48,7 @@ struct OnboardingView: View {
                     }
                 }
             } label: {
-                Text(viewModel.authorizationState == .denied || viewModel.authorizationState == .restricted ? "設定を開く" : "写真へのアクセスを許可する")
+                Text(viewModel.authorizationState == .denied || viewModel.authorizationState == .restricted ? LocalizedStringKey("設定を開く") : LocalizedStringKey("続ける"))
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -60,7 +65,7 @@ struct OnboardingView: View {
 }
 
 private struct InfoRow: View {
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {

@@ -4,14 +4,42 @@ import Photos
 @main
 struct MapAlbumApp: App {
     @StateObject private var viewModel = PhotoMapViewModel()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            AppEntryView()
                 .environmentObject(viewModel)
                 .task {
                     await viewModel.refreshAuthorizationStatus()
                 }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            Task {
+                await viewModel.handleScenePhaseChange(phase)
+            }
+        }
+    }
+}
+
+private struct AppEntryView: View {
+    @State private var isShowingLaunchScreen = true
+
+    var body: some View {
+        ZStack {
+            RootView()
+
+            if isShowingLaunchScreen {
+                LaunchScreenView()
+                    .transition(.opacity)
+                    .zIndex(1)
+            }
+        }
+        .task {
+            try? await Task.sleep(nanoseconds: DesignConstants.Launch.displayNanoseconds)
+            withAnimation(.easeOut(duration: 0.24)) {
+                isShowingLaunchScreen = false
+            }
         }
     }
 }
@@ -35,18 +63,26 @@ private struct RootView: View {
         .background(Color(.systemBackground))
         .sheet(
             isPresented: Binding(
-                get: { viewModel.isFullScanInProgress },
+                get: { viewModel.isFullScanInProgress || viewModel.isShowingFullScanResult },
                 set: { isPresented in
-                    if !isPresented, viewModel.isFullScanInProgress {
+                    guard !isPresented else { return }
+                    if viewModel.isFullScanInProgress {
                         viewModel.cancelFullScan()
+                    } else {
+                        viewModel.dismissFullScanResult()
                     }
                 }
             )
         ) {
-            FullScanProgressView(progress: viewModel.scanProgress) {
-                viewModel.cancelFullScan()
-            }
-            .interactiveDismissDisabled()
+            FullScanProgressView(
+                progress: viewModel.scanProgress,
+                isCompleted: viewModel.isShowingFullScanResult,
+                onCancel: { viewModel.cancelFullScan() },
+                onDone: { viewModel.dismissFullScanResult() }
+            )
+            // Each scan start (the sheet appears once per scan); the banner then outlives the sheet.
+            .onAppear { ScanBannerAd.shared.beginScanSession() }
+            .interactiveDismissDisabled(!viewModel.isShowingFullScanResult)
         }
         #if DEBUG
         .overlay(alignment: .topTrailing) {

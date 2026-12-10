@@ -3,3 +3,9 @@ DerivedData/
 *.xcuserstate
 *.xcuserdata/
 UserInterfaceState.xcuserstate
+
+# Build artifacts
+build/
+*.xcarchive
+*.ipa
+*.dSYM.zip

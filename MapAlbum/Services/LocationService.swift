@@ -12,17 +12,19 @@ final class LocationService: NSObject, ObservableObject {
         var errorDescription: String? {
             switch self {
             case .denied:
-                return "現在地の使用が許可されていません。設定アプリで位置情報の使用を許可してください。"
+                return String(localized: "現在地の使用が許可されていません。設定アプリで位置情報の使用を許可してください。")
             case .restricted:
-                return "この端末では現在地を使用できません。"
+                return String(localized: "この端末では現在地を使用できません。")
             case .unavailable:
-                return "現在地を取得できませんでした。時間をおいてもう一度お試しください。"
+                return String(localized: "現在地を取得できませんでした。時間をおいてもう一度お試しください。")
             }
         }
     }
 
     private let manager = CLLocationManager()
-    private var continuation: CheckedContinuation<CLLocationCoordinate2D, Error>?
+    /// Callers waiting for the current location; one `requestLocation()` serves them all
+    /// (e.g. the launch request and the current location button).
+    private var continuations: [CheckedContinuation<CLLocationCoordinate2D, Error>] = []
 
     override init() {
         super.init()
@@ -34,14 +36,26 @@ final class LocationService: NSObject, ObservableObject {
         manager.authorizationStatus
     }
 
+    var isAuthorized: Bool {
+        switch manager.authorizationStatus {
+        case .authorizedWhenInUse, .authorizedAlways:
+            return true
+        default:
+            return false
+        }
+    }
+
     func requestCurrentLocation() async throws -> CLLocationCoordinate2D {
         switch manager.authorizationStatus {
         case .notDetermined:
             manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
             return try await withCheckedThrowingContinuation { continuation in
-                self.continuation = continuation
-                manager.requestLocation()
+                let isAlreadyLocating = !continuations.isEmpty
+                continuations.append(continuation)
+                if !isAlreadyLocating {
+                    manager.requestLocation()
+                }
             }
         case .denied:
             throw LocationError.denied
@@ -52,7 +66,7 @@ final class LocationService: NSObject, ObservableObject {
         }
 
         return try await withCheckedThrowingContinuation { continuation in
-            self.continuation = continuation
+            continuations.append(continuation)
         }
     }
 
@@ -62,14 +76,16 @@ final class LocationService: NSObject, ObservableObject {
     }
 
     private func finish(with result: Result<CLLocationCoordinate2D, Error>) {
-        guard let continuation else { return }
-        self.continuation = nil
+        let waiting = continuations
+        continuations = []
 
-        switch result {
-        case let .success(coordinate):
-            continuation.resume(returning: coordinate)
-        case let .failure(error):
-            continuation.resume(throwing: error)
+        for continuation in waiting {
+            switch result {
+            case let .success(coordinate):
+                continuation.resume(returning: coordinate)
+            case let .failure(error):
+                continuation.resume(throwing: error)
+            }
         }
     }
 }
@@ -83,6 +99,9 @@ extension LocationService: CLLocationManagerDelegate {
             case .restricted:
                 finish(with: .failure(LocationError.restricted))
             case .authorizedWhenInUse, .authorizedAlways:
+                // The delegate also reports the initial status at launch.
+                // Only locate when a caller is waiting (the current location button or the launch request).
+                guard !continuations.isEmpty else { return }
                 manager.requestLocation()
             case .notDetermined:
                 break

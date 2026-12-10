@@ -62,13 +62,14 @@ enum LocationUtils {
         return mapRect.contains(shiftedRight)
     }
 
+    /// Returns up to `limit` photos in view, nearest to `center` first, and how many photos are in view in total.
     static func visiblePhotos(
         from photos: [PhotoAssetItem],
         in mapRect: MKMapRect?,
         fallbackRegion: MKCoordinateRegion?,
         center: CLLocationCoordinate2D?,
         limit: Int
-    ) -> [PhotoAssetItem] {
+    ) -> (photos: [PhotoAssetItem], totalCount: Int) {
         var candidates: [(photo: PhotoAssetItem, distanceScore: Double)] = []
         candidates.reserveCapacity(min(photos.count, limit * 4))
 
@@ -92,7 +93,7 @@ enum LocationUtils {
             return newerFirst(lhs.photo.creationDate, rhs.photo.creationDate)
         }
 
-        return candidates.prefixArray(limit).map(\.photo)
+        return (candidates.prefixArray(limit).map(\.photo), candidates.count)
     }
 
     static func sortedByDistanceThenDate(

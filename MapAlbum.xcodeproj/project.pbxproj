@@ -7,6 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		101B2AF92C27A00100000001 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 101B2AF82C27A00100000001 /* GoogleMobileAds */; };
+		101B2AF42C27A00100000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 101B2AF32C27A00100000001 /* Localizable.xcstrings */; };
+		101B2AF62C27A00100000001 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 101B2AF52C27A00100000001 /* InfoPlist.xcstrings */; };
+		101B2AF12C27A00100000001 /* PhotosUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 101B2AF02C27A00100000001 /* PhotosUI.framework */; };
+		201B2A022C27A00100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 201B2A012C27A00100000001 /* PrivacyInfo.xcprivacy */; };
+		201B2A302C27A00100000001 /* TestDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A202C27A00100000001 /* TestDoubles.swift */; };
+		201B2A312C27A00100000001 /* PhotoMapViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */; };
+		201B2A322C27A00100000001 /* PhotoIndexStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */; };
+		201B2A332C27A00100000001 /* PhotoIndexReconcilerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */; };
+		201B2A342C27A00100000001 /* PhotoLibraryLinkageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A242C27A00100000001 /* PhotoLibraryLinkageTests.swift */; };
+		201B2A362C27A00100000001 /* AdsConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A262C27A00100000001 /* AdsConfigurationTests.swift */; };
+		201B2A352C27A00100000001 /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201B2A252C27A00100000001 /* LocalizationTests.swift */; };
 		101B2AA02C27A00100000001 /* MapAlbumApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A902C27A00100000001 /* MapAlbumApp.swift */; };
 		101B2AA12C27A00100000001 /* PhotoAssetItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A912C27A00100000001 /* PhotoAssetItem.swift */; };
 		101B2AA22C27A00100000001 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A922C27A00100000001 /* PhotoLibraryService.swift */; };
@@ -16,10 +28,10 @@
 		101B2AA62C27A00100000001 /* PhotoThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A962C27A00100000001 /* PhotoThumbnailView.swift */; };
 		101B2AA72C27A00100000001 /* PhotoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A972C27A00100000001 /* PhotoDetailView.swift */; };
 		101B2AA82C27A00100000001 /* LocationUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A982C27A00100000001 /* LocationUtils.swift */; };
+		101B2AA92C27A00100000001 /* PhotoImageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9A2C27A00100000001 /* PhotoImageManager.swift */; };
 		101B2AAA2C27A00100000001 /* DesignConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9B2C27A00100000001 /* DesignConstants.swift */; };
 		101B2AAB2C27A00100000001 /* MockPhotoDataFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */; };
 		101B2AAC2C27A00100000001 /* UIDebugMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */; };
-		101B2AA92C27A00100000001 /* PhotoImageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9A2C27A00100000001 /* PhotoImageManager.swift */; };
 		101B2AAD2C27A00100000001 /* PhotoListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9E2C27A00100000001 /* PhotoListView.swift */; };
 		101B2AAE2C27A00100000001 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2A9F2C27A00100000001 /* LocationService.swift */; };
 		101B2AAF2C27A00100000001 /* MapPhotoAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AA02C27A00100000002 /* MapPhotoAnnotationView.swift */; };
@@ -38,10 +50,34 @@
 		101B2ABC2C27A00100000001 /* ScanAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAD2C27A00100000002 /* ScanAdView.swift */; };
 		101B2ABD2C27A00100000001 /* FullScanProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAE2C27A00100000002 /* FullScanProgressView.swift */; };
 		101B2ABE2C27A00100000001 /* PhotoLoadModeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AAF2C27A00100000002 /* PhotoLoadModeSettingsView.swift */; };
+		101B2ABF2C27A00100000001 /* LaunchScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101B2AB02C27A00100000002 /* LaunchScreenView.swift */; };
+		101B2AC02C27A00100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 101B2AC12C27A00100000001 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		201B2A602C27A00100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 101B2A782C27A00100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 101B2A7F2C27A00100000001;
+			remoteInfo = MapAlbum;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		101B2A802C27A00100000001 /* MapAlbum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapAlbum.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		101B2AF32C27A00100000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		101B2AF52C27A00100000001 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		101B2AF02C27A00100000001 /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
+		201B2A012C27A00100000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		201B2A102C27A00100000001 /* MapAlbumTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MapAlbumTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		201B2A202C27A00100000001 /* TestDoubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestDoubles.swift; sourceTree = "<group>"; };
+		201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMapViewModelTests.swift; sourceTree = "<group>"; };
+		201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIndexStoreTests.swift; sourceTree = "<group>"; };
+		201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIndexReconcilerTests.swift; sourceTree = "<group>"; };
+		201B2A242C27A00100000001 /* PhotoLibraryLinkageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryLinkageTests.swift; sourceTree = "<group>"; };
+		201B2A262C27A00100000001 /* AdsConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsConfigurationTests.swift; sourceTree = "<group>"; };
+		201B2A252C27A00100000001 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
+		101B2A802C27A00100000001 /* PicTavi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PicTavi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		101B2A902C27A00100000001 /* MapAlbumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapAlbumApp.swift; sourceTree = "<group>"; };
 		101B2A912C27A00100000001 /* PhotoAssetItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAssetItem.swift; sourceTree = "<group>"; };
 		101B2A922C27A00100000001 /* PhotoLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryService.swift; sourceTree = "<group>"; };
@@ -52,10 +88,10 @@
 		101B2A972C27A00100000001 /* PhotoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailView.swift; sourceTree = "<group>"; };
 		101B2A982C27A00100000001 /* LocationUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationUtils.swift; sourceTree = "<group>"; };
 		101B2A992C27A00100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		101B2A9A2C27A00100000001 /* PhotoImageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoImageManager.swift; sourceTree = "<group>"; };
 		101B2A9B2C27A00100000001 /* DesignConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignConstants.swift; sourceTree = "<group>"; };
 		101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPhotoDataFactory.swift; sourceTree = "<group>"; };
 		101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIDebugMenuView.swift; sourceTree = "<group>"; };
-		101B2A9A2C27A00100000001 /* PhotoImageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoImageManager.swift; sourceTree = "<group>"; };
 		101B2A9E2C27A00100000001 /* PhotoListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoListView.swift; sourceTree = "<group>"; };
 		101B2A9F2C27A00100000001 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
 		101B2AA02C27A00100000002 /* MapPhotoAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPhotoAnnotationView.swift; sourceTree = "<group>"; };
@@ -74,10 +110,21 @@
 		101B2AAD2C27A00100000002 /* ScanAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanAdView.swift; sourceTree = "<group>"; };
 		101B2AAE2C27A00100000002 /* FullScanProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScanProgressView.swift; sourceTree = "<group>"; };
 		101B2AAF2C27A00100000002 /* PhotoLoadModeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLoadModeSettingsView.swift; sourceTree = "<group>"; };
+		101B2AB02C27A00100000002 /* LaunchScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreenView.swift; sourceTree = "<group>"; };
+		101B2AC12C27A00100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		101B2A7D2C27A00100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				101B2AF12C27A00100000001 /* PhotosUI.framework in Frameworks */,
+				101B2AF92C27A00100000001 /* GoogleMobileAds in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		201B2A412C27A00100000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -91,14 +138,25 @@
 			isa = PBXGroup;
 			children = (
 				101B2A892C27A00100000001 /* MapAlbum */,
+				201B2A112C27A00100000001 /* MapAlbumTests */,
+				101B2AF22C27A00100000001 /* Frameworks */,
 				101B2A812C27A00100000001 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		101B2AF22C27A00100000001 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				101B2AF02C27A00100000001 /* PhotosUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		101B2A812C27A00100000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				101B2A802C27A00100000001 /* MapAlbum.app */,
+				101B2A802C27A00100000001 /* PicTavi.app */,
+				201B2A102C27A00100000001 /* MapAlbumTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -112,7 +170,11 @@
 				101B2A8C2C27A00100000001 /* ViewModels */,
 				101B2A8D2C27A00100000001 /* Views */,
 				101B2A8E2C27A00100000001 /* Utilities */,
+				101B2AC12C27A00100000001 /* Assets.xcassets */,
 				101B2A992C27A00100000001 /* Info.plist */,
+				201B2A012C27A00100000001 /* PrivacyInfo.xcprivacy */,
+				101B2AF32C27A00100000001 /* Localizable.xcstrings */,
+				101B2AF52C27A00100000001 /* InfoPlist.xcstrings */,
 			);
 			path = MapAlbum;
 			sourceTree = "<group>";
@@ -166,6 +228,7 @@
 				101B2AAD2C27A00100000002 /* ScanAdView.swift */,
 				101B2AAE2C27A00100000002 /* FullScanProgressView.swift */,
 				101B2AAF2C27A00100000002 /* PhotoLoadModeSettingsView.swift */,
+				101B2AB02C27A00100000002 /* LaunchScreenView.swift */,
 				101B2A9D2C27A00100000001 /* UIDebugMenuView.swift */,
 			);
 			path = Views;
@@ -180,6 +243,20 @@
 				101B2A9C2C27A00100000001 /* MockPhotoDataFactory.swift */,
 			);
 			path = Utilities;
+			sourceTree = "<group>";
+		};
+		201B2A112C27A00100000001 /* MapAlbumTests */ = {
+			isa = PBXGroup;
+			children = (
+				201B2A202C27A00100000001 /* TestDoubles.swift */,
+				201B2A212C27A00100000001 /* PhotoMapViewModelTests.swift */,
+				201B2A222C27A00100000001 /* PhotoIndexStoreTests.swift */,
+				201B2A232C27A00100000001 /* PhotoIndexReconcilerTests.swift */,
+				201B2A242C27A00100000001 /* PhotoLibraryLinkageTests.swift */,
+				201B2A262C27A00100000001 /* AdsConfigurationTests.swift */,
+				201B2A252C27A00100000001 /* LocalizationTests.swift */,
+			);
+			path = MapAlbumTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -198,9 +275,30 @@
 			dependencies = (
 			);
 			name = MapAlbum;
+			packageProductDependencies = (
+				101B2AF82C27A00100000001 /* GoogleMobileAds */,
+			);
 			productName = MapAlbum;
-			productReference = 101B2A802C27A00100000001 /* MapAlbum.app */;
+			productReference = 101B2A802C27A00100000001 /* PicTavi.app */;
 			productType = "com.apple.product-type.application";
+		};
+		201B2A502C27A00100000001 /* MapAlbumTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 201B2A512C27A00100000001 /* Build configuration list for PBXNativeTarget "MapAlbumTests" */;
+			buildPhases = (
+				201B2A402C27A00100000001 /* Sources */,
+				201B2A412C27A00100000001 /* Frameworks */,
+				201B2A422C27A00100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				201B2A612C27A00100000001 /* PBXTargetDependency */,
+			);
+			name = MapAlbumTests;
+			productName = MapAlbumTests;
+			productReference = 201B2A102C27A00100000001 /* MapAlbumTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -215,6 +313,10 @@
 					101B2A7F2C27A00100000001 = {
 						CreatedOnToolsVersion = 16.0;
 					};
+					201B2A502C27A00100000001 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 101B2A7F2C27A00100000001;
+					};
 				};
 			};
 			buildConfigurationList = 101B2A7B2C27A00100000001 /* Build configuration list for PBXProject "MapAlbum" */;
@@ -223,20 +325,36 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				ja,
 				Base,
 			);
 			mainGroup = 101B2A772C27A00100000001;
+			packageReferences = (
+				101B2AF72C27A00100000001 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
 			productRefGroup = 101B2A812C27A00100000001 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				101B2A7F2C27A00100000001 /* MapAlbum */,
+				201B2A502C27A00100000001 /* MapAlbumTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		101B2A7E2C27A00100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				101B2AC02C27A00100000001 /* Assets.xcassets in Resources */,
+				201B2A022C27A00100000001 /* PrivacyInfo.xcprivacy in Resources */,
+				101B2AF42C27A00100000001 /* Localizable.xcstrings in Resources */,
+				101B2AF62C27A00100000001 /* InfoPlist.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		201B2A422C27A00100000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -276,6 +394,7 @@
 				101B2ABC2C27A00100000001 /* ScanAdView.swift in Sources */,
 				101B2ABD2C27A00100000001 /* FullScanProgressView.swift in Sources */,
 				101B2ABE2C27A00100000001 /* PhotoLoadModeSettingsView.swift in Sources */,
+				101B2ABF2C27A00100000001 /* LaunchScreenView.swift in Sources */,
 				101B2AA82C27A00100000001 /* LocationUtils.swift in Sources */,
 				101B2AAA2C27A00100000001 /* DesignConstants.swift in Sources */,
 				101B2AB12C27A00100000001 /* PerformanceLogger.swift in Sources */,
@@ -284,26 +403,54 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		201B2A402C27A00100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				201B2A302C27A00100000001 /* TestDoubles.swift in Sources */,
+				201B2A312C27A00100000001 /* PhotoMapViewModelTests.swift in Sources */,
+				201B2A322C27A00100000001 /* PhotoIndexStoreTests.swift in Sources */,
+				201B2A332C27A00100000001 /* PhotoIndexReconcilerTests.swift in Sources */,
+				201B2A342C27A00100000001 /* PhotoLibraryLinkageTests.swift in Sources */,
+				201B2A362C27A00100000001 /* AdsConfigurationTests.swift in Sources */,
+				201B2A352C27A00100000001 /* LocalizationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		201B2A612C27A00100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 101B2A7F2C27A00100000001 /* MapAlbum */;
+			targetProxy = 201B2A602C27A00100000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		101B2A842C27A00100000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 557T5YD66D;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				GAD_APPLICATION_IDENTIFIER = "ca-app-pub-3940256099942544~1458002511";
 				INFOPLIST_FILE = MapAlbum/Info.plist;
+				PICTRAIL_FULL_SCAN_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/2934735716";
+				PICTRAIL_AD_TEST_DEVICE_IDENTIFIERS = "";
+				INFOPLIST_KEY_CFBundleDisplayName = PicTrail;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.MapAlbum;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				MARKETING_VERSION = 1.1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail;
+				PRODUCT_MODULE_NAME = MapAlbum;
+				PRODUCT_NAME = PicTavi;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -313,20 +460,26 @@
 		101B2A852C27A00100000001 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 557T5YD66D;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				GAD_APPLICATION_IDENTIFIER = "ca-app-pub-8159885307752022~5623418140";
 				INFOPLIST_FILE = MapAlbum/Info.plist;
+				PICTRAIL_FULL_SCAN_BANNER_AD_UNIT_ID = "ca-app-pub-8159885307752022/2721263497";
+				PICTRAIL_AD_TEST_DEVICE_IDENTIFIERS = "";
+				INFOPLIST_KEY_CFBundleDisplayName = PicTrail;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.MapAlbum;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				MARKETING_VERSION = 1.1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrail;
+				PRODUCT_MODULE_NAME = MapAlbum;
+				PRODUCT_NAME = PicTavi;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -449,6 +602,44 @@
 			};
 			name = Release;
 		};
+		201B2A522C27A00100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 557T5YD66D;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrailTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PicTavi.app/PicTavi";
+			};
+			name = Debug;
+		};
+		201B2A532C27A00100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 557T5YD66D;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kokiyamada.PicTrailTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PicTavi.app/PicTavi";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -470,7 +661,35 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		201B2A512C27A00100000001 /* Build configuration list for PBXNativeTarget "MapAlbumTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				201B2A522C27A00100000001 /* Debug */,
+				201B2A532C27A00100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		101B2AF72C27A00100000001 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = exactVersion;
+				version = 13.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		101B2AF82C27A00100000001 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 101B2AF72C27A00100000001 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 101B2A782C27A00100000001 /* Project object */;
 }

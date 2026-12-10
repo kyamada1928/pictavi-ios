@@ -140,8 +140,9 @@ struct UIDebugMenuView: View {
                                 scannedCount: 4_200,
                                 totalCount: 12_430,
                                 locatedPhotoCount: 1_230
-                            )
-                        ) {}
+                            ),
+                            onCancel: {}
+                        )
                     }
                 }
             }

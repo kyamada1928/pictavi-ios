@@ -18,6 +18,8 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var authorizationStatus: PHAuthorizationStatus = .notDetermined
     @Published private(set) var photos: [PhotoAssetItem] = []
     @Published private(set) var visiblePhotos: [PhotoAssetItem] = []
+    /// All photos in the visible map area; `visiblePhotos` holds only the first few for the tray.
+    @Published private(set) var visiblePhotoCount = 0
     @Published private(set) var annotationItems: [MapAnnotationItem] = []
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
@@ -30,12 +32,15 @@ final class PhotoMapViewModel: ObservableObject {
     @Published private(set) var loadMode: PhotoLoadMode
     @Published private(set) var scanProgress: PhotoScanProgress = .empty
     @Published private(set) var isFullScanInProgress = false
+    /// The scan finished and its results are on the map; the scan screen stays up with a summary until closed,
+    /// so the banner requested at scan start can still appear without the scan itself waiting for it.
+    @Published private(set) var isShowingFullScanResult = false
     @Published private(set) var didLoadFromIndexCache = false
 
-    private let service: PhotoLibraryService
+    private let service: PhotoLibraryProviding
     private let locationService: LocationService
     private let clusterService: PhotoClusterService
-    private let indexStore: PhotoIndexStore
+    private let indexStore: PhotoIndexStoring
     private var settingsStore: PhotoLoadSettingsStore
     private var visibleRegion: MKCoordinateRegion?
     private var visibleMapRect: MKMapRect?
@@ -44,12 +49,23 @@ final class PhotoMapViewModel: ObservableObject {
     private var lastAnnotationItemIDs: [String] = []
     private var lastCameraUpdateRegion: MKCoordinateRegion?
     private var fullScanTask: Task<Void, Never>?
+    /// Incremented whenever the displayed photo set is about to be replaced or invalidated
+    /// (load, full scan start/cancel, photo access change). Async work captures the value
+    /// and only applies its results while it is still current.
+    private var contentGeneration = 0
+    private var hasAppliedInitialAuthorization = false
+    private var hasEnteredBackground = false
+    private var hasPositionedInitialCamera = false
+    /// The launch move to the current location is tried once per process, when the map first appears.
+    private var hasStartedLaunchLocation = false
+    /// Set when the user moves the map (or the app leaves the foreground) before the launch location arrives.
+    private var isLaunchLocationSuperseded = false
 
     init(
-        service: PhotoLibraryService = PhotoLibraryService(),
+        service: PhotoLibraryProviding = PhotoLibraryService(),
         locationService: LocationService? = nil,
         clusterService: PhotoClusterService = PhotoClusterService(),
-        indexStore: PhotoIndexStore = PhotoIndexStore(),
+        indexStore: PhotoIndexStoring = PhotoIndexStore(),
         settingsStore: PhotoLoadSettingsStore = PhotoLoadSettingsStore()
     ) {
         self.service = service
@@ -61,10 +77,10 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     init(
-        service: PhotoLibraryService = PhotoLibraryService(),
+        service: PhotoLibraryProviding = PhotoLibraryService(),
         locationService: LocationService? = nil,
         clusterService: PhotoClusterService = PhotoClusterService(),
-        indexStore: PhotoIndexStore = PhotoIndexStore(),
+        indexStore: PhotoIndexStoring = PhotoIndexStore(),
         settingsStore: PhotoLoadSettingsStore = PhotoLoadSettingsStore(),
         previewPhotos: [PhotoAssetItem],
         visibleRegion: MKCoordinateRegion?,
@@ -100,17 +116,26 @@ final class PhotoMapViewModel: ObservableObject {
         updateVisiblePhotos()
 
         if previewPhotos.isEmpty, errorMessage == nil {
-            self.errorMessage = "位置情報付きの写真が見つかりませんでした。"
+            self.errorMessage = String(localized: "位置情報付きの写真が見つかりませんでした。")
         }
     }
 
     func refreshAuthorizationStatus() async {
         let status = service.currentAuthorizationStatus()
+        hasAppliedInitialAuthorization = true
         applyAuthorizationStatus(status)
 
-        if isPhotoAccessAllowed(status) {
-            await loadPhotos()
+        guard isPhotoAccessAllowed(status) else {
+            // Remove anything left from an earlier grant (e.g. access revoked while the app was not running).
+            clearPhotoData()
+            return
         }
+
+        if status == .limited, loadMode == .quick1000 {
+            // Full scan mode reconciles the index while loading; quick mode does not read it.
+            await pruneIndexToAccessiblePhotos()
+        }
+        await loadPhotos()
     }
 
     func requestPhotoAccess() async {
@@ -122,27 +147,98 @@ final class PhotoMapViewModel: ObservableObject {
         }
     }
 
-    func loadPhotos() async {
-        guard !isLoading else { return }
+    /// Photo access can only change in the Settings app, which sends PicTrail to the background.
+    /// Plain inactive -> active transitions (Notification Center, Control Center, system alerts) are ignored.
+    func handleScenePhaseChange(_ phase: ScenePhase) async {
+        switch phase {
+        case .background:
+            hasEnteredBackground = true
+            // Returning to the app must not jump to the current location.
+            isLaunchLocationSuperseded = true
+        case .active:
+            guard hasEnteredBackground else { return }
+            hasEnteredBackground = false
+            await handleAppDidBecomeActive()
+        default:
+            break
+        }
+    }
 
+    /// Re-checks photo access when the app returns to the foreground.
+    /// The user may have changed access or the Limited selection in the Settings app.
+    func handleAppDidBecomeActive() async {
+        guard hasAppliedInitialAuthorization else { return }
+
+        let previousStatus = authorizationStatus
+        let status = service.currentAuthorizationStatus()
+        applyAuthorizationStatus(status)
+
+        guard isPhotoAccessAllowed(status) else {
+            clearPhotoData()
+            return
+        }
+
+        if status != previousStatus {
+            await reloadAfterPhotoAccessChange()
+        } else if status == .limited, !isFullScanInProgress {
+            // Limited selections can change without a status change. A running scan is left alone:
+            // it resolves its records against the current selection before saving.
+            await reloadAfterPhotoAccessChange()
+        }
+    }
+
+    /// Reloads photos after the accessible set may have changed (Limited picker, Settings app).
+    func reloadAfterPhotoAccessChange() async {
+        guard isPhotoAccessAllowed(authorizationStatus) else { return }
+
+        if isFullScanInProgress {
+            // The running scan was started under the previous access scope; never save its results.
+            stopFullScan()
+        }
+        if loadMode == .quick1000 {
+            await pruneIndexToAccessiblePhotos()
+        }
+        await loadPhotos()
+    }
+
+    func loadPhotos() async {
+        // A running scan delivers fresh results itself; loading now would invalidate it.
+        guard !isFullScanInProgress else { return }
+
+        let generation = beginContentUpdate()
         isLoading = true
         errorMessage = nil
 
         switch loadMode {
         case .quick1000:
-            await loadQuickPhotos()
+            let fetchedPhotos = await fetchQuickPhotos()
+            guard isCurrent(generation) else { return }
+            applyQuickPhotos(fetchedPhotos)
         case .fullScan:
-            let cachedPhotos = await PerformanceLogger.measure("PhotoIndexStore.loadPhotoItems") {
-                await indexStore.loadPhotoItems()
+            let writeToken = indexStore.makeWriteToken()
+            let records = await PerformanceLogger.measure("PhotoIndexStore.loadRecords") {
+                await indexStore.loadRecords()
+            }
+            let resolved = await PerformanceLogger.measure("PhotoLibraryService.resolveIndexRecords") {
+                await service.resolveIndexRecords(records)
+            }
+            guard isCurrent(generation) else { return }
+
+            if resolved.records != records {
+                // Drop deleted, no-longer-accessible and GPS-removed photos; refresh changed GPS/dates.
+                _ = try? await indexStore.save(records: resolved.records, token: writeToken)
+                guard isCurrent(generation) else { return }
             }
 
-            if cachedPhotos.isEmpty {
+            if resolved.items.isEmpty {
                 PerformanceLogger.log("full scan cache is empty; falling back to quick mode display")
                 settingsStore.loadMode = .quick1000
                 loadMode = .quick1000
-                await loadQuickPhotos()
+                let fetchedPhotos = await fetchQuickPhotos()
+                guard isCurrent(generation) else { return }
+                applyQuickPhotos(fetchedPhotos)
             } else {
-                applyLoadedPhotos(cachedPhotos, isLimited: false, loadedFromIndexCache: true)
+                applyLoadedPhotos(resolved.items, isLimited: false, loadedFromIndexCache: true)
             }
         }
 
@@ -154,7 +250,7 @@ final class PhotoMapViewModel: ObservableObject {
 
         switch mode {
         case .quick1000:
-            cancelFullScan()
+            stopFullScan()
             settingsStore.loadMode = .quick1000
             loadMode = .quick1000
             Task {
@@ -169,9 +265,14 @@ final class PhotoMapViewModel: ObservableObject {
         guard !isFullScanInProgress else { return }
 
         fullScanTask?.cancel()
+        // Writes prepared before this scan (e.g. index pruning) must not overwrite its result.
+        indexStore.invalidatePendingWrites()
+        let generation = beginContentUpdate()
+        let writeToken = indexStore.makeWriteToken()
         settingsStore.loadMode = .fullScan
         loadMode = .fullScan
         scanProgress = .empty
+        isShowingFullScanResult = false
         isFullScanInProgress = true
         errorMessage = nil
 
@@ -179,48 +280,59 @@ final class PhotoMapViewModel: ObservableObject {
             do {
                 let records = try await service.scanLocationPhotoIndex { progress in
                     Task { @MainActor in
-                        self.scanProgress = progress
+                        self.applyScanProgress(progress, generation: generation)
                     }
                 }
+                try ensureCurrent(generation)
 
-                try await indexStore.save(records: records)
-                let indexedPhotos = await indexStore.loadPhotoItems()
+                let resolved = await service.resolveIndexRecords(records)
+                try ensureCurrent(generation)
 
-                await MainActor.run {
-                    self.applyLoadedPhotos(indexedPhotos, isLimited: false, loadedFromIndexCache: true)
-                    self.scanProgress = PhotoScanProgress(
-                        scannedCount: self.scanProgress.totalCount,
-                        totalCount: self.scanProgress.totalCount,
-                        locatedPhotoCount: indexedPhotos.count
-                    )
-                    self.isFullScanInProgress = false
-                    self.fullScanTask = nil
+                guard try await indexStore.save(records: resolved.records, token: writeToken) else {
+                    // Cancelled, restarted or access revoked while preparing the write.
+                    throw CancellationError()
                 }
+                try ensureCurrent(generation)
+
+                applyLoadedPhotos(resolved.items, isLimited: false, loadedFromIndexCache: true)
+                scanProgress = PhotoScanProgress(
+                    scannedCount: scanProgress.totalCount,
+                    totalCount: scanProgress.totalCount,
+                    locatedPhotoCount: resolved.items.count
+                )
+                isFullScanInProgress = false
+                isShowingFullScanResult = true
+                fullScanTask = nil
             } catch is CancellationError {
-                await MainActor.run {
-                    self.isFullScanInProgress = false
-                    self.fullScanTask = nil
-                    self.scanProgress = .empty
-                    self.settingsStore.loadMode = .quick1000
-                    self.loadMode = .quick1000
-                }
+                // A newer action (cancel, restart, access change) already owns the state.
+                guard isCurrent(generation) else { return }
+                cancelFullScan()
             } catch {
-                await MainActor.run {
-                    self.isFullScanInProgress = false
-                    self.fullScanTask = nil
-                    self.errorMessage = "全件スキャンに失敗しました。時間をおいて再度お試しください。"
-                }
+                guard isCurrent(generation) else { return }
+                isFullScanInProgress = false
+                fullScanTask = nil
+                errorMessage = String(localized: "全件スキャンに失敗しました。時間をおいて再度お試しください。")
             }
         }
     }
 
+    /// Closes the completed scan screen. The results were already applied when the scan finished.
+    func dismissFullScanResult() {
+        isShowingFullScanResult = false
+    }
+
+    /// Cancels a running full scan and returns to quick mode.
+    /// Nothing from the cancelled scan is saved or shown afterwards.
     func cancelFullScan() {
-        fullScanTask?.cancel()
-        fullScanTask = nil
-        isFullScanInProgress = false
-        scanProgress = .empty
-        settingsStore.loadMode = .quick1000
-        loadMode = .quick1000
+        stopFullScan()
+        // The scan start invalidated any load in flight, and the screen may still show
+        // full-index results, so reload what quick mode should display.
+        let generation = contentGeneration
+        Task {
+            // Skip if the user already started another scan or something else replaced the content.
+            guard isCurrent(generation) else { return }
+            await loadPhotos()
+        }
     }
 
     func openLimitedPhotoPicker() {
@@ -229,7 +341,11 @@ final class PhotoMapViewModel: ObservableObject {
             return
         }
 
-        PHPhotoLibrary.shared().presentLimitedLibraryPicker(from: rootViewController)
+        PHPhotoLibrary.shared().presentLimitedLibraryPicker(from: rootViewController) { [weak self] _ in
+            Task { @MainActor in
+                await self?.reloadAfterPhotoAccessChange()
+            }
+        }
     }
 
     func updateVisibleRegion(_ region: MKCoordinateRegion) {
@@ -262,6 +378,7 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     func focusOnPhotoLocation(_ photo: PhotoAssetItem) {
+        isLaunchLocationSuperseded = true
         focusedPhoto = photo
         selectedPhoto = photo
 
@@ -285,6 +402,7 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     func focusOnCluster(_ cluster: PhotoCluster) {
+        isLaunchLocationSuperseded = true
         focusedPhoto = nil
         selectedPhoto = nil
 
@@ -301,28 +419,46 @@ final class PhotoMapViewModel: ObservableObject {
         guard !isRequestingCurrentLocation else { return }
 
         isRequestingCurrentLocation = true
+        isLaunchLocationSuperseded = true
         locationErrorMessage = nil
 
         do {
             let coordinate = try await locationService.requestCurrentLocation()
-            let region = MKCoordinateRegion(
-                center: coordinate,
-                span: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
-            )
-
-            focusedPhoto = nil
-            selectedPhoto = nil
-            cameraPosition = .region(region)
-            visibleRegion = region
-            visibleMapRect = LocationUtils.mapRectFromRegion(region)
-            visibleCenter = region.center
-            lastCameraUpdateRegion = region
-            updateVisiblePhotos()
+            moveCamera(toCurrentLocation: coordinate)
         } catch {
             locationErrorMessage = error.localizedDescription
         }
 
         isRequestingCurrentLocation = false
+    }
+
+    /// Moves the map near the current location the first time the map appears, if location access
+    /// was already granted. Never asks for permission, never blocks the map, and silently keeps the
+    /// initial display (photos or the default map) when the location is unavailable.
+    func moveToCurrentLocationOnLaunchIfAuthorized() async {
+        guard !hasStartedLaunchLocation else { return }
+        hasStartedLaunchLocation = true
+        guard locationService.isAuthorized else { return }
+
+        #if DEBUG
+        // Debug builds only: `-PicTaviLaunchLocationDelay <seconds>` delays the result so that
+        // moving the map before the location arrives can be tested.
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-PicTaviLaunchLocationDelay"), index + 1 < arguments.count,
+           let seconds = Double(arguments[index + 1]) {
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+        }
+        #endif
+
+        guard let coordinate = try? await locationService.requestCurrentLocation() else { return }
+        // The map writes `positionedByUser` back through the binding when the user pans or zooms.
+        guard !isLaunchLocationSuperseded, !cameraPosition.positionedByUser else {
+            PerformanceLogger.log("launch location skipped; the map was already moved")
+            return
+        }
+
+        PerformanceLogger.log("launch location applied")
+        moveCamera(toCurrentLocation: coordinate)
     }
 
     func clearLocationError() {
@@ -369,10 +505,13 @@ final class PhotoMapViewModel: ObservableObject {
         status == .authorized || status == .limited
     }
 
-    private func loadQuickPhotos() async {
-        let fetchedPhotos = await PerformanceLogger.measure("PhotoLibraryService.fetchLocationPhotos") {
+    private func fetchQuickPhotos() async -> [PhotoAssetItem] {
+        await PerformanceLogger.measure("PhotoLibraryService.fetchLocationPhotos") {
             await service.fetchLocationPhotos(limit: DesignConstants.Performance.photoFetchLimit)
         }
+    }
+
+    private func applyQuickPhotos(_ fetchedPhotos: [PhotoAssetItem]) {
         let isLimited = fetchedPhotos.count >= DesignConstants.Performance.photoFetchLimit
         applyLoadedPhotos(fetchedPhotos, isLimited: isLimited, loadedFromIndexCache: false)
 
@@ -389,16 +528,105 @@ final class PhotoMapViewModel: ObservableObject {
         photos = loadedPhotos
         isPhotoFetchLimited = isLimited
         didLoadFromIndexCache = loadedFromIndexCache
+
+        let loadedIDs = Set(loadedPhotos.map(\.id))
+        if let focusedPhoto, !loadedIDs.contains(focusedPhoto.id) {
+            self.focusedPhoto = nil
+        }
+        if let selectedPhoto, !loadedIDs.contains(selectedPhoto.id) {
+            self.selectedPhoto = nil
+        }
+
+        // Photo equality is ID based; force a refresh so changed coordinates and dates are shown.
+        lastVisiblePhotoIDs = []
+        lastAnnotationItemIDs = []
         updateVisiblePhotos()
         updateInitialCameraIfNeeded()
 
         if loadedPhotos.isEmpty {
-            errorMessage = "位置情報付きの写真が見つかりませんでした。"
+            errorMessage = String(localized: "位置情報付きの写真が見つかりませんでした。")
+        }
+    }
+
+    /// Removes all photo information from memory and disk after photo access was lost.
+    private func clearPhotoData() {
+        // Touch PhotoKit only if photos were shown; before authorization it could trigger the system prompt.
+        let hadPhotoData = !photos.isEmpty || didLoadFromIndexCache
+        fullScanTask?.cancel()
+        fullScanTask = nil
+        beginContentUpdate()
+        indexStore.deleteIndex()
+
+        isFullScanInProgress = false
+        isShowingFullScanResult = false
+        scanProgress = .empty
+        settingsStore.loadMode = .quick1000
+        loadMode = .quick1000
+        photos = []
+        visiblePhotos = []
+        visiblePhotoCount = 0
+        annotationItems = []
+        lastVisiblePhotoIDs = []
+        lastAnnotationItemIDs = []
+        focusedPhoto = nil
+        selectedPhoto = nil
+        isPhotoFetchLimited = false
+        didLoadFromIndexCache = false
+        errorMessage = nil
+        if hadPhotoData {
+            PhotoImageManager.purgeCaches()
+        }
+    }
+
+    /// Drops index records for photos that are no longer accessible (e.g. after narrowing a Limited selection).
+    private func pruneIndexToAccessiblePhotos() async {
+        let writeToken = indexStore.makeWriteToken()
+        let records = await indexStore.loadRecords()
+        guard !records.isEmpty else { return }
+
+        let resolved = await service.resolveIndexRecords(records)
+        guard resolved.records != records else { return }
+
+        _ = try? await indexStore.save(records: resolved.records, token: writeToken)
+    }
+
+    private func stopFullScan() {
+        fullScanTask?.cancel()
+        fullScanTask = nil
+        indexStore.invalidatePendingWrites()
+        beginContentUpdate()
+        isFullScanInProgress = false
+        isShowingFullScanResult = false
+        scanProgress = .empty
+        settingsStore.loadMode = .quick1000
+        loadMode = .quick1000
+    }
+
+    private func applyScanProgress(_ progress: PhotoScanProgress, generation: Int) {
+        guard isCurrent(generation), isFullScanInProgress else { return }
+        scanProgress = progress
+    }
+
+    @discardableResult
+    private func beginContentUpdate() -> Int {
+        contentGeneration += 1
+        // A superseded load never reaches its own `isLoading = false`.
+        isLoading = false
+        return contentGeneration
+    }
+
+    private func isCurrent(_ generation: Int) -> Bool {
+        generation == contentGeneration
+    }
+
+    private func ensureCurrent(_ generation: Int) throws {
+        if Task.isCancelled || !isCurrent(generation) {
+            throw CancellationError()
         }
     }
 
     private func updateVisiblePhotos() {
-        let annotationCandidatePhotos = PerformanceLogger.measure("annotation candidates update photos=\(photos.count)") {
+        let inView = PerformanceLogger.measure("annotation candidates update photos=\(photos.count)") {
             LocationUtils.visiblePhotos(
                 from: photos,
                 in: visibleMapRect,
@@ -406,6 +634,10 @@ final class PhotoMapViewModel: ObservableObject {
                 center: visibleCenter,
                 limit: DesignConstants.Map.Cluster.maxInputPhotos
             )
+        }
+        let annotationCandidatePhotos = inView.photos
+        if visiblePhotoCount != inView.totalCount {
+            visiblePhotoCount = inView.totalCount
         }
         let updatedVisiblePhotos = Array(annotationCandidatePhotos.prefix(DesignConstants.Tray.maxVisiblePhotos))
         let visibleIDs = updatedVisiblePhotos.map(\.id)
@@ -420,12 +652,34 @@ final class PhotoMapViewModel: ObservableObject {
     }
 
     private func updateInitialCameraIfNeeded() {
-        guard visibleRegion == nil, let region = LocationUtils.region(fitting: photos.map(\.coordinate)) else {
+        // Keyed on its own flag, not on `visibleRegion == nil`: the map usually reports its first camera change
+        // before the photos finish loading. Left at `.automatic`, the map re-frames itself after every annotation
+        // update while the annotations are derived from the visible region, and the two can feed each other forever.
+        guard !hasPositionedInitialCamera, let region = LocationUtils.region(fitting: photos.map(\.coordinate)) else {
             return
         }
 
+        hasPositionedInitialCamera = true
         cameraPosition = .region(region)
         visibleRegion = region
+        visibleCenter = region.center
+        lastCameraUpdateRegion = region
+        updateVisiblePhotos()
+    }
+
+    private func moveCamera(toCurrentLocation coordinate: CLLocationCoordinate2D) {
+        let region = MKCoordinateRegion(
+            center: coordinate,
+            span: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
+        )
+
+        // Photos loaded afterwards must not re-frame the map away from here.
+        hasPositionedInitialCamera = true
+        focusedPhoto = nil
+        selectedPhoto = nil
+        cameraPosition = .region(region)
+        visibleRegion = region
+        visibleMapRect = LocationUtils.mapRectFromRegion(region)
         visibleCenter = region.center
         lastCameraUpdateRegion = region
         updateVisiblePhotos()

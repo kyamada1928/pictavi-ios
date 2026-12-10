@@ -62,6 +62,12 @@ enum PhotoImageManager {
         }
     }
 
+    /// Drops in-memory thumbnails, e.g. after photo access was revoked.
+    static func purgeCaches() {
+        thumbnailCache.removeAllObjects()
+        shared.stopCachingImagesForAllAssets()
+    }
+
     static func cancelImageRequest(_ requestID: PHImageRequestID?) {
         guard let requestID, requestID != PHInvalidImageRequestID else { return }
         shared.cancelImageRequest(requestID)

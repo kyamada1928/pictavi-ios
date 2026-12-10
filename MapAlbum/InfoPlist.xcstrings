@@ -1,0 +1,38 @@
+{
+  "sourceLanguage": "ja",
+  "strings": {
+    "NSPhotoLibraryUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PicTavi uses the place where each photo was taken to show your photos on a map. Photos and location information are processed on your device. Photo files are not saved or sent anywhere."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真に保存されている撮影場所をもとに、写真を地図上に表示するために使用します。写真や位置情報は端末内で処理され、写真本体は保存・送信されません。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to move the map near your current location so you can find nearby photos. PicTavi doesn't store your current location or send it to the developer or advertisers."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地図を現在地付近へ移動し、周辺の写真を見つけやすくするために使用します。現在地はPicTaviが保存したり、開発者や広告配信事業者へ送信したりすることはありません。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

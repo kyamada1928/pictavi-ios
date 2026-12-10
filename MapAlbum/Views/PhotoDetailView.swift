@@ -77,7 +77,7 @@ struct PhotoDetailView: View {
 
     private var formattedDate: String {
         guard let creationDate = photo.creationDate else {
-            return "不明"
+            return String(localized: "不明")
         }
 
         return creationDate.formatted(date: .abbreviated, time: .shortened)
@@ -144,7 +144,7 @@ private struct MockDetailImage: View {
 }
 
 private struct DetailRow: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
 
     var body: some View {

@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "101B2A7F2C27A00100000001"
-               BuildableName = "MapAlbum.app"
+               BuildableName = "PicTavi.app"
                BlueprintName = "MapAlbum"
                ReferencedContainer = "container:MapAlbum.xcodeproj">
             </BuildableReference>
@@ -29,6 +29,16 @@
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "201B2A502C27A00100000001"
+               BuildableName = "MapAlbumTests.xctest"
+               BlueprintName = "MapAlbumTests"
+               ReferencedContainer = "container:MapAlbum.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
@@ -46,7 +56,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "101B2A7F2C27A00100000001"
-            BuildableName = "MapAlbum.app"
+            BuildableName = "PicTavi.app"
             BlueprintName = "MapAlbum"
             ReferencedContainer = "container:MapAlbum.xcodeproj">
          </BuildableReference>
@@ -63,7 +73,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "101B2A7F2C27A00100000001"
-            BuildableName = "MapAlbum.app"
+            BuildableName = "PicTavi.app"
             BlueprintName = "MapAlbum"
             ReferencedContainer = "container:MapAlbum.xcodeproj">
          </BuildableReference>

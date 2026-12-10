@@ -1,35 +1,32 @@
-# PicTavi — 思い出を地図でふりかえる iOS アプリ
+# PicTavi（ピクタビ）
 
-写真ライブラリの位置情報を使って、撮った写真を地図の上に並べる iOS アプリです。App Store で配信しています（1.0 で公開し、現在は 1.1.2）。
+**iPhone の写真を、撮った場所ごとに地図の上に並べて見られるアプリ**です。旅行の写真を地図でふりかえる、といった使い方を想定しています。App Store で配信しています（現在 1.1.2）。
 
-- 写真と位置情報の処理はすべて端末内で行います。サーバー、ログイン、クラウド同期はありません。
-- リポジトリ・Xcode プロジェクト・ターゲット名は開発初期の `MapAlbum` のままです（アプリ名は PicTrail → PicTavi と変わりましたが、名前の変更に伴うリスクを避けるため据え置いています）。
+## できること
 
-## 主な機能
+- 写真の位置情報を読み取り、地図の上にまとめて表示する
+- 地図の場所をタップすると、そこで撮った写真の一覧と詳細を見られる
+- 「選択した写真だけ許可」の状態でも使える（写真を追加で選ぶ画面に案内する）
+- 写真ライブラリ全体を一度スキャンして保存し、次からは変わった分だけ読み込む
+- 日本語と英語に対応
 
-- 写真を地図上にクラスタ表示し、写真一覧・詳細へ移動
-- PhotoKit の権限状態（未決定・許可・**限定アクセス**・拒否・制限）すべてに対応。限定アクセス時は写真選択画面への導線を表示
-- 写真ライブラリ全体のスキャンと、結果を JSON にキャッシュした差分更新（バックグラウンドから戻ったときの再確認、権限を外されたときのキャッシュ削除）
-- 日本語・英語の2言語対応
-- 1.1 からスキャン中のバナー広告（Google AdMob）と同意フォーム（UMP）
+## プライバシー
+
+写真と位置情報は iPhone の中だけで処理します。サーバーへの送信、ログイン、クラウド同期はありません。写真へのアクセスを取り消すと、保存したデータも消します。
 
 ## 技術
 
-Swift / SwiftUI、PhotoKit、PhotosUI、MapKit、iOS 17+、XCTest、Google Mobile Ads SDK
+Swift / SwiftUI、PhotoKit、MapKit、iOS 17 以降、XCTest。1.1 から広告（Google AdMob）と、広告の同意画面を入れています。
 
-構成は `MapAlbum/` 以下に Models / Services / ViewModels / Views / Utilities を分けています。
+## 開発のしかた
 
-## 開発の進め方
+AI（Codex）と一緒に開発しています。AI への作業ルールは [AGENTS.md](AGENTS.md) にあり、毎回の作業記録や判断を残しています。
 
-AI コーディングエージェント（Codex）と一緒に開発しています。作業ルールは [AGENTS.md](AGENTS.md)、流れは [docs/AI_DEV_WORKFLOW.md](docs/AI_DEV_WORKFLOW.md) にあります。
-
-- 設計判断の記録：[DECISIONS.md](DECISIONS.md)
 - 現在の状態と既知の問題：[PROJECT_STATE.md](PROJECT_STATE.md)
-- 写真取得・クラスタリングの方針：[docs/PHOTO_FETCH_STRATEGY.md](docs/PHOTO_FETCH_STRATEGY.md)、[docs/PHOTO_CLUSTERING_STRATEGY.md](docs/PHOTO_CLUSTERING_STRATEGY.md)
-- プライバシーの確認：[docs/PRIVACY_REVIEW.md](docs/PRIVACY_REVIEW.md)
-- 実機 QA の手順：[docs/V1_1_DEVICE_QA_PROCEDURE.md](docs/V1_1_DEVICE_QA_PROCEDURE.md)
+- 判断の記録：[DECISIONS.md](DECISIONS.md)
+- 写真の読み込み方・まとめ方：[docs/PHOTO_FETCH_STRATEGY.md](docs/PHOTO_FETCH_STRATEGY.md)、[docs/PHOTO_CLUSTERING_STRATEGY.md](docs/PHOTO_CLUSTERING_STRATEGY.md)
 
-TestFlight の実機確認で見つかった起動時のハングや、限定アクセス画面でのクラッシュの原因と対処も、PROJECT_STATE.md に残しています。
+実機テスト（TestFlight）で見つかった「起動時に固まる」「写真選択画面で落ちる」問題の原因と直し方も、PROJECT_STATE.md に書いています。
 
 ## ビルドとテスト
 
@@ -38,4 +35,4 @@ xcodebuild -project MapAlbum.xcodeproj -scheme MapAlbum \
   -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
 
-単体テストは `MapAlbumTests/`（51件）にあります。
+テストは51件です（`MapAlbumTests/`）。Xcode のプロジェクト名は開発初期の `MapAlbum` のままです。
